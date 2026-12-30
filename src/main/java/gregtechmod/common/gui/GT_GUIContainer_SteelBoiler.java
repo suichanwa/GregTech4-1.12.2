@@ -33,8 +33,8 @@ public class GT_GUIContainer_SteelBoiler extends GT_GUIContainerMetaTile_Machine
         	if (tScale > 0) drawTexturedModalRect(x + 83, y + 25 + 54-tScale, 204, 54-tScale, 10, tScale);
         	tScale = ((GT_Container_SteelBoiler)mContainer).mTemperature.get();
         	if (tScale > 0) drawTexturedModalRect(x + 96, y + 25 + 54-tScale, 214, 54-tScale, 10, tScale);
-        	tScale = ((GT_Container_SteelBoiler)mContainer).mProcessingEnergy.get();
-        	if (tScale > 0) drawTexturedModalRect(x +117, y + 44 + 14-tScale, 177, 14-tScale, 15, tScale+1);
+        	tScale = Math.min(14, Math.max(0, ((GT_Container_SteelBoiler)mContainer).mProcessingEnergy.get()));
+        	if (tScale > 0) drawTexturedModalRect(x + 117, y + 44 + 14 - tScale, 177, 15 - tScale, 15, tScale + 1);
         }
     }
 }

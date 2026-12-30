@@ -99,10 +99,26 @@ public abstract class BaseTileEntity extends TileEntity implements IHasWorldObje
 	@Override public final IInventory getIInventoryOffset(int aX, int aY, int aZ) { TileEntity tTileEntity = getTileEntityOffset(aX, aY, aZ); if (tTileEntity instanceof IInventory) return (IInventory) tTileEntity; return null; }
 	@Override public final IInventory getIInventoryAtSide(byte aSide) { TileEntity tTileEntity = getTileEntityAtSide(aSide); if (tTileEntity instanceof IInventory) return (IInventory) tTileEntity; return null; }
 	@Override public final IInventory getIInventoryAtSideAndDistance(byte aSide, int aDistance) { TileEntity tTileEntity = getTileEntityAtSideAndDistance(aSide, aDistance); if (tTileEntity instanceof IInventory) return (IInventory) tTileEntity; return null; }
-	@Override public final IFluidHandler getITankContainer(int aX, int aY, int aZ) { TileEntity tTileEntity = getTileEntity(aX, aY, aZ); if (tTileEntity instanceof IFluidHandler) return (IFluidHandler) tTileEntity; return null; }
-	@Override public final IFluidHandler getITankContainerOffset(int aX, int aY, int aZ) { TileEntity tTileEntity = getTileEntityOffset(aX, aY, aZ); if (tTileEntity instanceof IFluidHandler) return (IFluidHandler) tTileEntity; return null; }
-	@Override public final IFluidHandler getITankContainerAtSide(byte aSide) { TileEntity tTileEntity = getTileEntityAtSide(aSide); if (tTileEntity instanceof IFluidHandler) return (IFluidHandler) tTileEntity; return null; }
-	@Override public final IFluidHandler getITankContainerAtSideAndDistance(byte aSide, int aDistance) { TileEntity tTileEntity = getTileEntityAtSideAndDistance(aSide, aDistance); if (tTileEntity instanceof IFluidHandler) return (IFluidHandler) tTileEntity; return null; }
+	private IFluidHandler asCompatFluidHandler(TileEntity tTileEntity, net.minecraft.util.EnumFacing side) {
+		if (tTileEntity == null) return null;
+		if (tTileEntity instanceof IFluidHandler) return (IFluidHandler) tTileEntity;
+		if (tTileEntity.hasCapability(net.minecraftforge.fluids.capability.CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, side)) {
+			net.minecraftforge.fluids.capability.IFluidHandler cap = tTileEntity.getCapability(net.minecraftforge.fluids.capability.CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, side);
+			if (cap != null) return new gregtechmod.common.compat.GT_ForgeCapabilities.CompatFluidHandlerWrapper(cap);
+		}
+		return null;
+	}
+
+	@Override public final IFluidHandler getITankContainer(int aX, int aY, int aZ) { return asCompatFluidHandler(getTileEntity(aX, aY, aZ), null); }
+	@Override public final IFluidHandler getITankContainerOffset(int aX, int aY, int aZ) { return asCompatFluidHandler(getTileEntityOffset(aX, aY, aZ), null); }
+	@Override public final IFluidHandler getITankContainerAtSide(byte aSide) {
+		net.minecraft.util.EnumFacing opp = net.minecraft.util.EnumFacing.getFront(ForgeDirection.getOrientation(aSide).getOpposite().ordinal());
+		return asCompatFluidHandler(getTileEntityAtSide(aSide), opp);
+	}
+	@Override public final IFluidHandler getITankContainerAtSideAndDistance(byte aSide, int aDistance) {
+		net.minecraft.util.EnumFacing opp = net.minecraft.util.EnumFacing.getFront(ForgeDirection.getOrientation(aSide).getOpposite().ordinal());
+		return asCompatFluidHandler(getTileEntityAtSideAndDistance(aSide, aDistance), opp);
+	}
 	@Override public final IGregTechTileEntity getIGregTechTileEntity(int aX, int aY, int aZ) { TileEntity tTileEntity = getTileEntity(aX, aY, aZ); if (tTileEntity instanceof IGregTechTileEntity) return (IGregTechTileEntity) tTileEntity; return null; }
 	@Override public final IGregTechTileEntity getIGregTechTileEntityOffset(int aX, int aY, int aZ) { TileEntity tTileEntity = getTileEntityOffset(aX, aY, aZ); if (tTileEntity instanceof IGregTechTileEntity) return (IGregTechTileEntity) tTileEntity; return null; }
 	@Override public final IGregTechTileEntity getIGregTechTileEntityAtSide(byte aSide) { TileEntity tTileEntity = getTileEntityAtSide(aSide); if (tTileEntity instanceof IGregTechTileEntity) return (IGregTechTileEntity) tTileEntity; return null; }

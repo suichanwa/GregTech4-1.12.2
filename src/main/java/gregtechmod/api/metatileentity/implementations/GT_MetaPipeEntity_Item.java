@@ -67,11 +67,14 @@ public abstract class GT_MetaPipeEntity_Item extends MetaPipeEntity {
 								continue;
 							}
 						}
-		    			if (((IGregTechTileEntity)tTileEntity).getMetaTileEntity().connectsToItemPipe(GT_Utility.getOppositeSide(i))) {
+		    			if (((IGregTechTileEntity)tTileEntity).getMetaTileEntity() != null && ((IGregTechTileEntity)tTileEntity).getMetaTileEntity().connectsToItemPipe(GT_Utility.getOppositeSide(i))) {
 		    				mConnections |= (1<<i);
 		    				continue;
 		    			}
     				}
+		    		if (tTileEntity.hasCapability(net.minecraftforge.items.CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, net.minecraft.util.EnumFacing.getFront(GT_Utility.getOppositeSide(i)))) {
+		    			temp = true;
+		    		}
 		    		if (tTileEntity instanceof IInventory) {
 		    			temp = true;
 			    		if (((IInventory)tTileEntity).getSizeInventory() <= 0) {

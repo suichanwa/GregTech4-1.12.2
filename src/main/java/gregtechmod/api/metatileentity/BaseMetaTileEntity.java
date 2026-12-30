@@ -1699,4 +1699,51 @@ public class BaseMetaTileEntity extends BaseTileEntity implements IGregTechTileE
         return canExtractItem(index, stack, side == null ? 0 : side.ordinal());
     }
 
+    @Override
+    public boolean hasCapability(net.minecraftforge.common.capabilities.Capability<?> capability, net.minecraft.util.EnumFacing facing) {
+        if (hasValidMetaTileEntity()) {
+            if (capability == net.minecraftforge.items.CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) {
+                if (getSizeInventory() > 0 && (facing == null || getAccessibleSlotsFromSide(facing.getIndex()).length > 0)) return true;
+            }
+            if (capability == net.minecraftforge.fluids.capability.CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY) {
+                ForgeDirection fd = facing == null ? ForgeDirection.UNKNOWN : ForgeDirection.getOrientation(facing.getIndex());
+                if (getTankInfo(fd).length > 0) return true;
+            }
+            if (capability == net.minecraftforge.energy.CapabilityEnergy.ENERGY && GregTech_API.RF_ENERGY_COMPATIBILITY) {
+                byte side = facing == null ? 6 : (byte) facing.getIndex();
+                boolean in = mMetaTileEntity.isEnetInput() && (side == 6 || inputEnergyFrom(side));
+                boolean out = mMetaTileEntity.isEnetOutput() && (side == 6 || outputsEnergyTo(side));
+                if (in || out) return true;
+            }
+        }
+        return super.hasCapability(capability, facing);
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public <T> T getCapability(net.minecraftforge.common.capabilities.Capability<T> capability, net.minecraft.util.EnumFacing facing) {
+        if (hasValidMetaTileEntity()) {
+            if (capability == net.minecraftforge.items.CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) {
+                if (getSizeInventory() > 0 && (facing == null || getAccessibleSlotsFromSide(facing.getIndex()).length > 0)) {
+                    return (T) new gregtechmod.common.compat.GT_ForgeCapabilities.ItemHandlerAdapter(this, facing);
+                }
+            }
+            if (capability == net.minecraftforge.fluids.capability.CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY) {
+                ForgeDirection fd = facing == null ? ForgeDirection.UNKNOWN : ForgeDirection.getOrientation(facing.getIndex());
+                if (getTankInfo(fd).length > 0) {
+                    return (T) new gregtechmod.common.compat.GT_ForgeCapabilities.FluidHandlerAdapter(this, facing);
+                }
+            }
+            if (capability == net.minecraftforge.energy.CapabilityEnergy.ENERGY && GregTech_API.RF_ENERGY_COMPATIBILITY) {
+                byte side = facing == null ? 6 : (byte) facing.getIndex();
+                boolean in = mMetaTileEntity.isEnetInput() && (side == 6 || inputEnergyFrom(side));
+                boolean out = mMetaTileEntity.isEnetOutput() && (side == 6 || outputsEnergyTo(side));
+                if (in || out) {
+                    return (T) new gregtechmod.common.compat.GT_ForgeCapabilities.EnergyStorageAdapter(this, facing);
+                }
+            }
+        }
+        return super.getCapability(capability, facing);
+    }
+
 }

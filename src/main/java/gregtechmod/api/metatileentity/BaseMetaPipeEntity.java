@@ -1194,4 +1194,35 @@ public class BaseMetaPipeEntity extends BaseTileEntity implements IGregTechTileE
 		return canExtractItem(index, stack, side == null ? 0 : side.ordinal());
 	}
 
+	@Override
+	public boolean hasCapability(net.minecraftforge.common.capabilities.Capability<?> capability, net.minecraft.util.EnumFacing facing) {
+		if (hasValidMetaTileEntity()) {
+			if (capability == net.minecraftforge.items.CapabilityItemHandler.ITEM_HANDLER_CAPABILITY
+				&& mMetaTileEntity instanceof gregtechmod.api.metatileentity.implementations.GT_MetaPipeEntity_Item) {
+				return true;
+			}
+			if (capability == net.minecraftforge.fluids.capability.CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY
+				&& mMetaTileEntity instanceof gregtechmod.api.metatileentity.implementations.GT_MetaPipeEntity_Fluid) {
+				return true;
+			}
+		}
+		return super.hasCapability(capability, facing);
+	}
+
+	@Override
+	@SuppressWarnings("unchecked")
+	public <T> T getCapability(net.minecraftforge.common.capabilities.Capability<T> capability, net.minecraft.util.EnumFacing facing) {
+		if (hasValidMetaTileEntity()) {
+			if (capability == net.minecraftforge.items.CapabilityItemHandler.ITEM_HANDLER_CAPABILITY
+				&& mMetaTileEntity instanceof gregtechmod.api.metatileentity.implementations.GT_MetaPipeEntity_Item) {
+				return (T) new gregtechmod.common.compat.GT_ForgeCapabilities.ItemHandlerAdapter(this, facing);
+			}
+			if (capability == net.minecraftforge.fluids.capability.CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY
+				&& mMetaTileEntity instanceof gregtechmod.api.metatileentity.implementations.GT_MetaPipeEntity_Fluid) {
+				return (T) new gregtechmod.common.compat.GT_ForgeCapabilities.FluidHandlerAdapter(this, facing);
+			}
+		}
+		return super.getCapability(capability, facing);
+	}
+
 }

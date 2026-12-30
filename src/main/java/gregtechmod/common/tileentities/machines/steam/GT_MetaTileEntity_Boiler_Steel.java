@@ -17,7 +17,7 @@ import gregtechmod.compat.net.minecraftforge.fluids.IFluidHandler;
 
 public class GT_MetaTileEntity_Boiler_Steel extends GT_MetaTileEntity_BasicTank {
 	
-	public int mTemperature = 20, mProcessingEnergy = 0, mLossTimer = 0;
+	public int mTemperature = 20, mProcessingEnergy = 0, mMaxProcessingEnergy = 640, mLossTimer = 0;
 	public FluidStack mSteam = null;
 	public boolean mHadNoWater = false;
 	
@@ -77,6 +77,7 @@ public class GT_MetaTileEntity_Boiler_Steel extends GT_MetaTileEntity_BasicTank 
     	aNBT.setInteger("mLossTimer", mLossTimer);
     	aNBT.setInteger("mTemperature", mTemperature);
     	aNBT.setInteger("mProcessingEnergy", mProcessingEnergy);
+    	aNBT.setInteger("mMaxProcessingEnergy", mMaxProcessingEnergy);
 		if (mSteam != null) {
 			try {
 				aNBT.setTag("mSteam", mSteam.writeToNBT(new NBTTagCompound()));
@@ -90,6 +91,8 @@ public class GT_MetaTileEntity_Boiler_Steel extends GT_MetaTileEntity_BasicTank 
 		mLossTimer = aNBT.getInteger("mLossTimer");
 		mTemperature = aNBT.getInteger("mTemperature");
 		mProcessingEnergy = aNBT.getInteger("mProcessingEnergy");
+		mMaxProcessingEnergy = aNBT.getInteger("mMaxProcessingEnergy");
+		if (mMaxProcessingEnergy <= 0) mMaxProcessingEnergy = 640;
 		mSteam = FluidStack.loadFluidStackFromNBT(aNBT.getCompoundTag("mSteam"));
 	}
 	
@@ -156,6 +159,7 @@ public class GT_MetaTileEntity_Boiler_Steel extends GT_MetaTileEntity_BasicTank 
     			if (mInventory[2] != null) {
     				if (mInventory[2].getItem() == Items.COAL) {
     					mProcessingEnergy += 160;
+    					mMaxProcessingEnergy = 160;
     					getBaseMetaTileEntity().decrStackSize(2, 1);
     					if (getBaseMetaTileEntity().getRandomNumber(3) == 0) {
 	    					if (mInventory[3] == null) {
@@ -170,6 +174,7 @@ public class GT_MetaTileEntity_Boiler_Steel extends GT_MetaTileEntity_BasicTank 
     					}
     				} else if (GT_OreDictUnificator.isItemStackInstanceOf(mInventory[2], "fuelCoke")) {
     					mProcessingEnergy += 640;
+    					mMaxProcessingEnergy = 640;
     					getBaseMetaTileEntity().decrStackSize(2, 1);
     					if (getBaseMetaTileEntity().getRandomNumber(2) == 0) {
 	    					if (mInventory[3] == null) {
