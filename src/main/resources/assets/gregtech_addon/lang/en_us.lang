@@ -1648,6 +1648,8 @@ oreprefixes.pipeHuge=Huge %s Pipe
 oreprefixes.pipe=%s Pipe
 oreprefixes.gearGt=%s Gear
 
+nei.multiblocks=Multiblock Structures
+
 # Advancements
 advancement.gregtech_addon.root.title=GregTech 4
 advancement.gregtech_addon.root.description=Begin your industrial progression from flint to fusion.
