@@ -9,9 +9,9 @@ import net.minecraft.inventory.Container;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
-import net.minecraftforge.fluids.FluidContainerRegistry;
+import gregtechmod.compat.net.minecraftforge.fluids.FluidContainerRegistry;
 import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.IFluidContainerItem;
+import gregtechmod.compat.net.minecraftforge.fluids.IFluidContainerItem;
 
 public class GT_Container_Item_Destructopack extends Container {
 	

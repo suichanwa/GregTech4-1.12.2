@@ -21,7 +21,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.world.World;
-import net.minecraftforge.common.util.ForgeDirection;
+import gregtechmod.compat.net.minecraftforge.common.util.ForgeDirection;
 
 public class GT_Spray_Ice_Item extends GT_Tool_Item {
 	public GT_Spray_Ice_Item(String aUnlocalized, int aMaxDamage, int aEntityDamage) {

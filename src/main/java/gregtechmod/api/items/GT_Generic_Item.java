@@ -6,7 +6,7 @@ import gregtechmod.api.util.*;
 
 import java.util.List;
 
-import net.minecraft.client.renderer.texture.IIconRegister;
+import gregtechmod.compat.net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
@@ -15,7 +15,7 @@ import net.minecraft.util.ActionResult;
 import net.minecraft.util.EnumActionResult;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumHand;
-import net.minecraft.util.IIcon;
+import gregtechmod.compat.net.minecraft.util.IIcon;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;

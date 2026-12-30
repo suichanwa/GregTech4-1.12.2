@@ -15,8 +15,8 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
-import net.minecraftforge.common.util.ForgeDirection;
-import net.minecraftforge.fluids.IFluidHandler;
+import gregtechmod.compat.net.minecraftforge.common.util.ForgeDirection;
+import gregtechmod.compat.net.minecraftforge.fluids.IFluidHandler;
 
 /**
  * Functions shared by the old tile entities and {@link BaseMetaTileEntity}.

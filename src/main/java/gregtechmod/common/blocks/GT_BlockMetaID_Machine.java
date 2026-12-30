@@ -6,7 +6,7 @@ import java.util.Random;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.util.GT_Config;
 import gregtechmod.api.util.GT_Log;
-import net.minecraft.client.renderer.texture.IIconRegister;
+import gregtechmod.compat.net.minecraft.client.renderer.texture.IIconRegister;
 import gregtechmod.api.interfaces.IMetaTileEntity;
 import gregtechmod.api.interfaces.ICoverable;
 import gregtechmod.common.GT_FluidRegistry;
@@ -49,14 +49,14 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.Explosion;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
-import net.minecraftforge.common.util.ForgeDirection;
+import gregtechmod.compat.net.minecraftforge.common.util.ForgeDirection;
 
 /**
  * Machine block. Metadata stays 0-15. Icons are registered on the client texture stitch.
  */
 public class GT_BlockMetaID_Machine extends BlockContainer implements IDebugableBlock {
 	public static final PropertyInteger META = PropertyInteger.create("meta", 0, 15);
-	public static net.minecraft.util.IIcon[] mIcons = new net.minecraft.util.IIcon[420];
+	public static gregtechmod.compat.net.minecraft.util.IIcon[] mIcons = new gregtechmod.compat.net.minecraft.util.IIcon[420];
 
 	@net.minecraftforge.fml.relauncher.SideOnly(net.minecraftforge.fml.relauncher.Side.CLIENT)
 	public void registerBlockIcons(IIconRegister aIconRegister) {
@@ -567,7 +567,55 @@ public class GT_BlockMetaID_Machine extends BlockContainer implements IDebugable
 
 	@Override
 	protected BlockStateContainer createBlockState() {
-		return new net.minecraftforge.common.property.ExtendedBlockState(this, new net.minecraft.block.properties.IProperty[]{META}, new net.minecraftforge.common.property.IUnlistedProperty[]{gregtechmod.common.render.GT_IconState.ICONS});
+		return new net.minecraftforge.common.property.ExtendedBlockState(this, new net.minecraft.block.properties.IProperty[]{META}, new net.minecraftforge.common.property.IUnlistedProperty[]{gregtechmod.common.render.GT_IconState.ICONS, gregtechmod.common.render.GT_IconState.PIPE_INFO});
+	}
+
+	@Override
+	public net.minecraft.util.BlockRenderLayer getBlockLayer() {
+		return net.minecraft.util.BlockRenderLayer.CUTOUT_MIPPED;
+	}
+
+	@Override
+	public net.minecraft.util.math.AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess world, BlockPos pos) {
+		TileEntity tile = world.getTileEntity(pos);
+		if (tile instanceof BaseMetaPipeEntity) {
+			BaseMetaPipeEntity pipe = (BaseMetaPipeEntity) tile;
+			float thickness = pipe.getThickNess();
+			if ((pipe.mConnections & 192) != 0 || thickness >= 1.0F || thickness <= 0.0F) return FULL_BLOCK_AABB;
+			float sp = (1.0F - thickness) * 0.5F;
+			int conn = pipe.mConnections & 63;
+			float minX = (conn & (1 << 4)) != 0 ? 0.0F : sp;
+			float maxX = (conn & (1 << 5)) != 0 ? 1.0F : 1.0F - sp;
+			float minY = (conn & (1 << 0)) != 0 ? 0.0F : sp;
+			float maxY = (conn & (1 << 1)) != 0 ? 1.0F : 1.0F - sp;
+			float minZ = (conn & (1 << 2)) != 0 ? 0.0F : sp;
+			float maxZ = (conn & (1 << 3)) != 0 ? 1.0F : 1.0F - sp;
+			return new net.minecraft.util.math.AxisAlignedBB(minX, minY, minZ, maxX, maxY, maxZ);
+		}
+		return FULL_BLOCK_AABB;
+	}
+
+	@Override
+	public void addCollisionBoxToList(IBlockState state, World world, BlockPos pos, net.minecraft.util.math.AxisAlignedBB entityBox, java.util.List<net.minecraft.util.math.AxisAlignedBB> collidingBoxes, @javax.annotation.Nullable Entity entity, boolean isActualState) {
+		TileEntity tile = world.getTileEntity(pos);
+		if (tile instanceof BaseMetaPipeEntity) {
+			BaseMetaPipeEntity pipe = (BaseMetaPipeEntity) tile;
+			float thickness = pipe.getThickNess();
+			if ((pipe.mConnections & 192) == 0 && thickness > 0.0F && thickness < 1.0F) {
+				float sp = (1.0F - thickness) * 0.5F;
+				float hi = 1.0F - sp;
+				int conn = pipe.mConnections & 63;
+				addCollisionBoxToList(pos, entityBox, collidingBoxes, new net.minecraft.util.math.AxisAlignedBB(sp, sp, sp, hi, hi, hi));
+				if ((conn & (1 << 0)) != 0) addCollisionBoxToList(pos, entityBox, collidingBoxes, new net.minecraft.util.math.AxisAlignedBB(sp, 0.0F, sp, hi, sp, hi));
+				if ((conn & (1 << 1)) != 0) addCollisionBoxToList(pos, entityBox, collidingBoxes, new net.minecraft.util.math.AxisAlignedBB(sp, hi, sp, hi, 1.0F, hi));
+				if ((conn & (1 << 2)) != 0) addCollisionBoxToList(pos, entityBox, collidingBoxes, new net.minecraft.util.math.AxisAlignedBB(sp, sp, 0.0F, hi, hi, sp));
+				if ((conn & (1 << 3)) != 0) addCollisionBoxToList(pos, entityBox, collidingBoxes, new net.minecraft.util.math.AxisAlignedBB(sp, sp, hi, hi, hi, 1.0F));
+				if ((conn & (1 << 4)) != 0) addCollisionBoxToList(pos, entityBox, collidingBoxes, new net.minecraft.util.math.AxisAlignedBB(0.0F, sp, sp, sp, hi, hi));
+				if ((conn & (1 << 5)) != 0) addCollisionBoxToList(pos, entityBox, collidingBoxes, new net.minecraft.util.math.AxisAlignedBB(hi, sp, sp, 1.0F, hi, hi));
+				return;
+			}
+		}
+		super.addCollisionBoxToList(state, world, pos, entityBox, collidingBoxes, entity, isActualState);
 	}
 
 	@Override
@@ -893,11 +941,11 @@ public class GT_BlockMetaID_Machine extends BlockContainer implements IDebugable
 		if (tile instanceof BaseTileEntity) ((BaseTileEntity) tile).onAdjacentBlockChange(neighbor.getX(), neighbor.getY(), neighbor.getZ());
 	}
 
-	public net.minecraft.util.IIcon getIcon(net.minecraft.world.IBlockAccess world, int x, int y, int z, int side) {
+	public gregtechmod.compat.net.minecraft.util.IIcon getIcon(net.minecraft.world.IBlockAccess world, int x, int y, int z, int side) {
 		net.minecraft.util.math.BlockPos pos = new net.minecraft.util.math.BlockPos(x, y, z);
 		int meta = getMetaFromState(world.getBlockState(pos));
 		net.minecraft.tileentity.TileEntity tile = world.getTileEntity(pos);
-		net.minecraft.util.IIcon icon = null;
+		gregtechmod.compat.net.minecraft.util.IIcon icon = null;
 		int index = -1;
 		if (tile == null) {
 			index = -2;
@@ -923,9 +971,9 @@ public class GT_BlockMetaID_Machine extends BlockContainer implements IDebugable
 		return icon;
 	}
 
-	public net.minecraft.util.IIcon getIcon(int side, int meta) {
+	public gregtechmod.compat.net.minecraft.util.IIcon getIcon(int side, int meta) {
 		if (meta < 0 || meta >= gregtechmod.api.GregTech_API.MAXIMUM_METATILE_IDS) return gregtechmod.api.GregTech_API.FAIL_ICON;
-		net.minecraft.util.IIcon icon = null;
+		gregtechmod.compat.net.minecraft.util.IIcon icon = null;
 		int index = -1;
 		try {
 			if (meta == 12) {

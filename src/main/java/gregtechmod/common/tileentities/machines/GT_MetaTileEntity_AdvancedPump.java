@@ -14,7 +14,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.world.ChunkPosition;
+import gregtechmod.compat.net.minecraft.world.ChunkPosition;
 import net.minecraftforge.fluids.IFluidBlock;
 
 public class GT_MetaTileEntity_AdvancedPump extends GT_MetaTileEntity_BasicTank {

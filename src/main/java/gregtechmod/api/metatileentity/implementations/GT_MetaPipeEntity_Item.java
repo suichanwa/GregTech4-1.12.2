@@ -80,7 +80,7 @@ public abstract class GT_MetaPipeEntity_Item extends MetaPipeEntity {
 	    			}
 		    		if (tTileEntity instanceof ISidedInventory) {
 		    			temp = true;
-			    		int[] tSlots = ((ISidedInventory)tTileEntity).getSlotsForFace(net.minecraftforge.common.util.ForgeDirection.getOrientation(GT_Utility.getOppositeSide(i)).getFacing());
+			    		int[] tSlots = ((ISidedInventory)tTileEntity).getSlotsForFace(gregtechmod.compat.net.minecraftforge.common.util.ForgeDirection.getOrientation(GT_Utility.getOppositeSide(i)).getFacing());
 			    		if (tSlots == null || tSlots.length <= 0) {
 			    			continue;
 			    		}

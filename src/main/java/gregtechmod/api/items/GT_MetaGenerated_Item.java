@@ -15,7 +15,7 @@ import ic2.api.item.ISpecialElectricItem;
 
 import java.util.*;
 
-import net.minecraft.client.renderer.texture.IIconRegister;
+import gregtechmod.compat.net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLivingBase;
@@ -25,7 +25,7 @@ import net.minecraft.item.EnumAction;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.IIcon;
+import gregtechmod.compat.net.minecraft.util.IIcon;
 import net.minecraft.util.text.translation.I18n;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;

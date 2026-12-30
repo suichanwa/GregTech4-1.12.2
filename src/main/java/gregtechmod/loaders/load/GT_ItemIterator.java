@@ -31,7 +31,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemFood;
 import net.minecraft.item.ItemStack;
-import net.minecraftforge.fluids.IFluidContainerItem;
+import gregtechmod.compat.net.minecraftforge.fluids.IFluidContainerItem;
 
 public class GT_ItemIterator implements Runnable {
 	private static boolean sBCWrenchLogged;
@@ -144,7 +144,7 @@ public class GT_ItemIterator implements Runnable {
 		RecipeMaps.CANNING.factory().EUt(1).duration(300).inputs(new ItemStack(Items.MUSHROOM_STEW, 1, GregTech_API.ITEM_WILDCARD_DAMAGE), GT_Items.IC2_Food_Can_Empty.get(3L)).output(GT_Items.IC2_Food_Can_Filled.get(3)).output(new ItemStack(Items.BOWL, 1)).buildAndRegister();
 		
         if (Loader.isModLoaded("appliedenergistics2")) {
-        	Optional<ItemStack> opt = appeng.api.AEApi.instance().definitions().blocks().quartz().maybeStack(1);
+        	Optional<ItemStack> opt = appeng.api.AEApi.instance().definitions().blocks().quartzBlock().maybeStack(1);
         	if (opt.isPresent()) 
         		GT_OreDictUnificator.add(OrePrefixes.block, Materials.CertusQuartz, opt.get());
         }

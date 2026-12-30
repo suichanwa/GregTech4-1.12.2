@@ -2,8 +2,8 @@ package gregtechmod.api.interfaces;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.IIcon;
-import net.minecraftforge.fluids.IFluidHandler;
+import gregtechmod.compat.net.minecraft.util.IIcon;
+import gregtechmod.compat.net.minecraftforge.fluids.IFluidHandler;
 
 /**
  * A simple compound Interface for all my TileEntities.

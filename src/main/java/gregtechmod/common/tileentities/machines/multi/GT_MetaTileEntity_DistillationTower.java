@@ -15,7 +15,7 @@ import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraftforge.common.util.ForgeDirection;
+import gregtechmod.compat.net.minecraftforge.common.util.ForgeDirection;
 
 public class GT_MetaTileEntity_DistillationTower extends BaseMultiWorkable {
 

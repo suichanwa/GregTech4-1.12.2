@@ -3,8 +3,8 @@ package gregtechmod.api.enums;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IIconContainer;
 import gregtechmod.api.util.GT_Config;
-import net.minecraft.client.renderer.texture.IIconRegister;
-import net.minecraft.util.IIcon;
+import gregtechmod.compat.net.minecraft.client.renderer.texture.IIconRegister;
+import gregtechmod.compat.net.minecraft.util.IIcon;
 
 public class GT_ItemTextures implements Runnable {
 	public GT_ItemTextures() {

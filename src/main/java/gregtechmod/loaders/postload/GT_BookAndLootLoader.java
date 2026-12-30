@@ -9,8 +9,8 @@ import gregtechmod.api.util.GT_OreDictUnificator;
 import gregtechmod.api.util.GT_Utility;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.WeightedRandomChestContent;
-import net.minecraftforge.common.ChestGenHooks;
+import gregtechmod.compat.net.minecraft.util.WeightedRandomChestContent;
+import gregtechmod.compat.net.minecraftforge.common.ChestGenHooks;
 
 public class GT_BookAndLootLoader implements Runnable {
 	@Override

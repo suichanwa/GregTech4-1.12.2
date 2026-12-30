@@ -4,17 +4,20 @@ import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.Map;
 
+import gregtechmod.api.interfaces.IMetaTileEntity;
+import gregtechmod.api.metatileentity.BaseMetaPipeEntity;
+import gregtechmod.common.blocks.GT_BlockMetaID_Machine;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
-import net.minecraft.util.IIcon;
+import gregtechmod.compat.net.minecraft.util.IIcon;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraftforge.common.property.IExtendedBlockState;
 import net.minecraftforge.common.property.IUnlistedProperty;
 
 /**
- * Per-face icons for the 1.12 block model. The 1.7 renderer asked the block
- * for an icon per side. The model reads the array this property holds.
+ * Per-face icons and pipe geometry metadata for the 1.12 block model.
  */
 public final class GT_IconState {
 	public static final IUnlistedProperty<IIcon[]> ICONS = new IUnlistedProperty<IIcon[]>() {
@@ -24,6 +27,31 @@ public final class GT_IconState {
 		@Override public String valueToString(IIcon[] value) { return "icons"; }
 	};
 
+	public static final IUnlistedProperty<PipeInfo> PIPE_INFO = new IUnlistedProperty<PipeInfo>() {
+		@Override public String getName() { return "gtpipe"; }
+		@Override public boolean isValid(PipeInfo value) { return true; }
+		@Override public Class<PipeInfo> getType() { return PipeInfo.class; }
+		@Override public String valueToString(PipeInfo value) { return value == null ? "none" : ("t=" + value.thickness + ",c=" + value.connections); }
+	};
+
+	public static final class PipeInfo {
+		public final float thickness;
+		public final byte connections;
+		public final boolean renderInside;
+		public final int[] covers;
+		public final IIcon sideIcon;
+		public final IIcon[] icons;
+
+		public PipeInfo(float thickness, byte connections, boolean renderInside, int[] covers, IIcon sideIcon, IIcon[] icons) {
+			this.thickness = thickness;
+			this.connections = connections;
+			this.renderInside = renderInside;
+			this.covers = covers;
+			this.sideIcon = sideIcon;
+			this.icons = icons;
+		}
+	}
+
 	private static final Map<Class<?>, Method> WORLD = new HashMap<Class<?>, Method>();
 	private static final Map<Class<?>, Method> SIDE_META = new HashMap<Class<?>, Method>();
 
@@ -32,8 +60,26 @@ public final class GT_IconState {
 	public static IBlockState extend(Block block, IBlockState state, IBlockAccess world, BlockPos pos) {
 		IIcon[] icons = new IIcon[6];
 		for (int side = 0; side < 6; side++) icons[side] = worldIcon(block, world, pos, side);
-		if (state instanceof IExtendedBlockState) return ((IExtendedBlockState) state).withProperty(ICONS, icons);
-		return state;
+		if (!(state instanceof IExtendedBlockState)) return state;
+		IExtendedBlockState extended = ((IExtendedBlockState) state).withProperty(ICONS, icons);
+		TileEntity tile = world.getTileEntity(pos);
+		if (tile instanceof BaseMetaPipeEntity) {
+			BaseMetaPipeEntity pipe = (BaseMetaPipeEntity) tile;
+			IMetaTileEntity mte = pipe.getMetaTileEntity();
+			if (mte != null) {
+				int[] covers = new int[6];
+				for (byte side = 0; side < 6; side++) covers[side] = pipe.getCoverIDAtSide(side);
+				IIcon sideIcon = mte.getTextureIcon((byte) 2, (byte) 0, false, false);
+				if (sideIcon == null) {
+					int idx = mte.getTextureIndex((byte) 2, (byte) 0, false, false);
+					if (idx >= 0 && idx < GT_BlockMetaID_Machine.mIcons.length) sideIcon = GT_BlockMetaID_Machine.mIcons[idx];
+				}
+				if (sideIcon == null) sideIcon = icons[2];
+				PipeInfo info = new PipeInfo(pipe.getThickNess(), pipe.mConnections, pipe.renderInside(), covers, sideIcon, icons);
+				extended = extended.withProperty(PIPE_INFO, info);
+			}
+		}
+		return extended;
 	}
 
 	public static IIcon worldIcon(Block block, IBlockAccess world, BlockPos pos, int side) {

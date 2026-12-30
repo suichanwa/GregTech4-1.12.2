@@ -54,8 +54,11 @@ import net.minecraft.world.WorldServer;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraftforge.common.DimensionManager;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.common.util.ForgeDirection;
+import gregtechmod.compat.net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.*;
+import gregtechmod.compat.net.minecraftforge.fluids.FluidContainerRegistry;
+import gregtechmod.compat.net.minecraftforge.fluids.IFluidContainerItem;
+import gregtechmod.compat.net.minecraftforge.fluids.IFluidHandler;
 
 import net.minecraftforge.fml.common.FMLCommonHandler;
 

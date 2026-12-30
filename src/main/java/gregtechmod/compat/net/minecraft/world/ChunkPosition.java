@@ -1,4 +1,4 @@
-package net.minecraft.world;
+package gregtechmod.compat.net.minecraft.world;
 
 /**
  * 1.7.10 position type. 1.12.2 uses {@link net.minecraft.util.math.BlockPos}.

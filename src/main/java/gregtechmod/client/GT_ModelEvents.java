@@ -13,20 +13,26 @@ import org.lwjgl.util.vector.Vector3f;
 import gregtechmod.GT_Mod;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IIconContainer;
+import gregtechmod.api.interfaces.IMetaTileEntity;
 import gregtechmod.api.items.GT_MetaGenerated_Item;
+import gregtechmod.api.metatileentity.MetaPipeEntity;
 import gregtechmod.api.util.GT_Utility;
+import gregtechmod.common.blocks.GT_BlockMetaID_Machine;
 import gregtechmod.common.render.GT_IconState;
+import gregtechmod.common.render.GT_IconState.PipeInfo;
+import gregtechmod.compat.net.minecraft.util.IIcon;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemMeshDefinition;
-import net.minecraft.client.renderer.block.model.ModelBakery;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.BlockFaceUV;
 import net.minecraft.client.renderer.block.model.BlockPartFace;
 import net.minecraft.client.renderer.block.model.IBakedModel;
 import net.minecraft.client.renderer.block.model.ItemCameraTransforms;
 import net.minecraft.client.renderer.block.model.ItemOverrideList;
+import net.minecraft.client.renderer.block.model.ItemTransformVec3f;
+import net.minecraft.client.renderer.block.model.ModelBakery;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.client.renderer.block.model.ModelRotation;
 import net.minecraft.client.renderer.block.statemap.StateMapperBase;
@@ -38,13 +44,11 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumFacing;
-import net.minecraft.util.IIcon;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 import net.minecraftforge.client.event.ColorHandlerEvent;
 import net.minecraftforge.client.event.ModelRegistryEvent;
 import net.minecraftforge.client.event.TextureStitchEvent;
-import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.client.model.ICustomModelLoader;
 import net.minecraftforge.client.model.IModel;
 import net.minecraftforge.client.model.ItemLayerModel;
@@ -53,13 +57,14 @@ import net.minecraftforge.client.model.ModelLoaderRegistry;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.model.TRSRTransformation;
 import net.minecraftforge.common.property.IExtendedBlockState;
+import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 
 /**
- * One dynamic item model and one dynamic block model for every GregTech
- * registry name. Icons still come from the 1.7 registerIcons methods.
+ * Dynamic 3D block/pipe models and 2D item models for every GregTech registry name.
+ * Icons still come from the 1.7 registerIcons methods.
  */
 @Mod.EventBusSubscriber(modid = GT_Mod.MODID, value = Side.CLIENT)
 public final class GT_ModelEvents {
@@ -69,6 +74,19 @@ public final class GT_ModelEvents {
 	static final Map<String, BakedQuad> QUAD_CACHE = new HashMap<String, BakedQuad>();
 	private static final FaceBakeryHolder BAKERY = new FaceBakeryHolder();
 	private static boolean proofRegistered;
+
+	// Standard vanilla 1.12.2 block/block.json camera transforms.
+	@SuppressWarnings("deprecation")
+	static final ItemCameraTransforms BLOCK_TRANSFORMS = new ItemCameraTransforms(
+		new ItemTransformVec3f(new Vector3f(75F, 225F, 0F), new Vector3f(0F, 0.15625F, 0F), new Vector3f(0.375F, 0.375F, 0.375F)), // thirdperson_left
+		new ItemTransformVec3f(new Vector3f(75F, 45F, 0F), new Vector3f(0F, 0.15625F, 0F), new Vector3f(0.375F, 0.375F, 0.375F)),  // thirdperson_right
+		new ItemTransformVec3f(new Vector3f(0F, 225F, 0F), new Vector3f(0F, 0F, 0F), new Vector3f(0.4F, 0.4F, 0.4F)),             // firstperson_left
+		new ItemTransformVec3f(new Vector3f(0F, 45F, 0F), new Vector3f(0F, 0F, 0F), new Vector3f(0.4F, 0.4F, 0.4F)),              // firstperson_right
+		ItemTransformVec3f.DEFAULT,                                                                                                  // head
+		new ItemTransformVec3f(new Vector3f(30F, 225F, 0F), new Vector3f(0F, 0F, 0F), new Vector3f(0.625F, 0.625F, 0.625F)),      // gui
+		new ItemTransformVec3f(new Vector3f(0F, 0F, 0F), new Vector3f(0F, 0.1875F, 0F), new Vector3f(0.25F, 0.25F, 0.25F)),       // ground
+		new ItemTransformVec3f(new Vector3f(0F, 0F, 0F), new Vector3f(0F, 0F, 0F), new Vector3f(0.5F, 0.5F, 0.5F))                // fixed
+	);
 
 	private GT_ModelEvents() {}
 
@@ -135,7 +153,7 @@ public final class GT_ModelEvents {
 		Class<?> cursor = target.getClass();
 		while (cursor != null && cursor != Object.class) {
 			try {
-				Method method = cursor.getDeclaredMethod(methodName, net.minecraft.client.renderer.texture.IIconRegister.class);
+				Method method = cursor.getDeclaredMethod(methodName, gregtechmod.compat.net.minecraft.client.renderer.texture.IIconRegister.class);
 				method.setAccessible(true);
 				method.invoke(target, register);
 				return;
@@ -188,6 +206,15 @@ public final class GT_ModelEvents {
 		return icon;
 	}
 
+	private static IIcon resolveMteIcon(IMetaTileEntity mte, int side, byte facing, boolean active, boolean redstone) {
+		IIcon icon = mte.getTextureIcon((byte) side, facing, active, redstone);
+		if (icon == null) {
+			int idx = mte.getTextureIndex((byte) side, facing, active, redstone);
+			if (idx >= 0 && idx < GT_BlockMetaID_Machine.mIcons.length) icon = GT_BlockMetaID_Machine.mIcons[idx];
+		}
+		return icon == null ? GregTech_API.FAIL_ICON : icon;
+	}
+
 	private static IIcon invokeIcon(Object target, String name, Class<?>[] params, Object[] args) {
 		Class<?> cursor = target.getClass();
 		while (cursor != null && cursor != Object.class) {
@@ -222,6 +249,16 @@ public final class GT_ModelEvents {
 		return null;
 	}
 
+	static TextureAtlasSprite spriteOf(IIcon icon) {
+		if (icon instanceof GT_SpriteIcon && ((GT_SpriteIcon) icon).sprite != null) {
+			return ((GT_SpriteIcon) icon).sprite;
+		}
+		if (GregTech_API.FAIL_ICON instanceof GT_SpriteIcon && ((GT_SpriteIcon) GregTech_API.FAIL_ICON).sprite != null) {
+			return ((GT_SpriteIcon) GregTech_API.FAIL_ICON).sprite;
+		}
+		return Minecraft.getMinecraft().getTextureMapBlocks().getMissingSprite();
+	}
+
 	static BakedQuad quad(EnumFacing face, IIcon icon) {
 		if (!(icon instanceof GT_SpriteIcon) || ((GT_SpriteIcon) icon).sprite == null) return null;
 		GT_SpriteIcon spriteIcon = (GT_SpriteIcon) icon;
@@ -233,6 +270,164 @@ public final class GT_ModelEvents {
 		BakedQuad baked = BAKERY.baker.makeBakedQuad(new Vector3f(0, 0, 0), new Vector3f(16, 16, 16), part, spriteIcon.sprite, face, ModelRotation.X0_Y0, null, false, true);
 		QUAD_CACHE.put(key, baked);
 		return baked;
+	}
+
+	static BakedQuad boxQuad(Vector3f from, Vector3f to, EnumFacing face, IIcon icon) {
+		TextureAtlasSprite sprite = spriteOf(icon);
+		if (sprite == null) return null;
+		BlockFaceUV uv = new BlockFaceUV(new float[] { 0, 0, 16, 16 }, 0);
+		BlockPartFace part = new BlockPartFace(null, -1, "", uv);
+		return BAKERY.baker.makeBakedQuad(from, to, part, sprite, face, ModelRotation.X0_Y0, null, false, true);
+	}
+
+	static BakedQuad reverseQuad(BakedQuad src) {
+		int[] d = src.getVertexData().clone();
+		int stride = d.length / 4;
+		// Swap vertex 1 and vertex 3 to flip winding order for inward-facing frame quads.
+		for (int i = 0; i < stride; i++) {
+			int tmp = d[stride + i];
+			d[stride + i] = d[stride * 3 + i];
+			d[stride * 3 + i] = tmp;
+		}
+		return new BakedQuad(d, src.getTintIndex(), src.getFace().getOpposite(), src.getSprite(), src.shouldApplyDiffuseLighting(), src.getFormat());
+	}
+
+	static void addBoxFace(List<BakedQuad> out, float x0, float y0, float z0, float x1, float y1, float z1, EnumFacing face, IIcon icon, boolean alsoInside) {
+		BakedQuad q = boxQuad(new Vector3f(x0, y0, z0), new Vector3f(x1, y1, z1), face, icon);
+		if (q == null) return;
+		out.add(q);
+		if (alsoInside) out.add(reverseQuad(q));
+	}
+
+	static void addBox(List<BakedQuad> out, float x0, float y0, float z0, float x1, float y1, float z1, IIcon sideIcon, IIcon[] faceIcons, int skipMask, boolean alsoInside) {
+		for (EnumFacing face : EnumFacing.VALUES) {
+			int idx = face.getIndex();
+			if ((skipMask & (1 << idx)) != 0) continue;
+			IIcon icon = (faceIcons != null && faceIcons[idx] != null) ? faceIcons[idx] : sideIcon;
+			addBoxFace(out, x0, y0, z0, x1, y1, z1, face, icon, alsoInside);
+		}
+	}
+
+	static void buildPipeQuads(List<BakedQuad> out, float thickness, byte connections, boolean renderInside, IIcon sideIcon, IIcon[] faceIcons, int[] covers) {
+		if ((connections & 192) != 0) {
+			// Concrete foam or concrete encased pipe: full 1x1x1 cube.
+			addBox(out, 0, 0, 0, 16, 16, 16, sideIcon, faceIcons, 0, false);
+			return;
+		}
+		if (thickness >= 1.0F) {
+			// Frames: full cube with inward faces when renderInside is true.
+			addBox(out, 0, 0, 0, 16, 16, 16, sideIcon, faceIcons, 0, renderInside);
+			return;
+		}
+		float sp = (1.0F - thickness) * 0.5F;
+		float lo = sp * 16.0F;
+		float hi = 16.0F - lo;
+		int conn = connections & 63;
+
+		// Center hub: skip faces that extend into a connected arm.
+		addBox(out, lo, lo, lo, hi, hi, hi, sideIcon, faceIcons, conn, false);
+
+		// Connected arms: sleeve faces use sideIcon, end cap uses faceIcons[d].
+		if ((conn & (1 << 0)) != 0) { // DOWN (-Y)
+			addBox(out, lo, 0, lo, hi, lo, hi, sideIcon, null, 1 << 1 | 1 << 0, false);
+			addBoxFace(out, lo, 0, lo, hi, lo, hi, EnumFacing.DOWN, faceIcons[0] != null ? faceIcons[0] : sideIcon, false);
+		}
+		if ((conn & (1 << 1)) != 0) { // UP (+Y)
+			addBox(out, lo, hi, lo, hi, 16, hi, sideIcon, null, 1 << 0 | 1 << 1, false);
+			addBoxFace(out, lo, hi, lo, hi, 16, hi, EnumFacing.UP, faceIcons[1] != null ? faceIcons[1] : sideIcon, false);
+		}
+		if ((conn & (1 << 2)) != 0) { // NORTH (-Z)
+			addBox(out, lo, lo, 0, hi, hi, lo, sideIcon, null, 1 << 3 | 1 << 2, false);
+			addBoxFace(out, lo, lo, 0, hi, hi, lo, EnumFacing.NORTH, faceIcons[2] != null ? faceIcons[2] : sideIcon, false);
+		}
+		if ((conn & (1 << 3)) != 0) { // SOUTH (+Z)
+			addBox(out, lo, lo, hi, hi, hi, 16, sideIcon, null, 1 << 2 | 1 << 3, false);
+			addBoxFace(out, lo, lo, hi, hi, hi, 16, EnumFacing.SOUTH, faceIcons[3] != null ? faceIcons[3] : sideIcon, false);
+		}
+		if ((conn & (1 << 4)) != 0) { // WEST (-X)
+			addBox(out, 0, lo, lo, lo, hi, hi, sideIcon, null, 1 << 5 | 1 << 4, false);
+			addBoxFace(out, 0, lo, lo, lo, hi, hi, EnumFacing.WEST, faceIcons[4] != null ? faceIcons[4] : sideIcon, false);
+		}
+		if ((conn & (1 << 5)) != 0) { // EAST (+X)
+			addBox(out, hi, lo, lo, 16, hi, hi, sideIcon, null, 1 << 4 | 1 << 5, false);
+			addBoxFace(out, hi, lo, lo, 16, hi, hi, EnumFacing.EAST, faceIcons[5] != null ? faceIcons[5] : sideIcon, false);
+		}
+
+		// Covers flush at block faces.
+		if (covers != null) {
+			if (covers[0] != 0) addBox(out, 0, 0, 0, 16, 1, 16, faceIcons[0], null, 0, false);
+			if (covers[1] != 0) addBox(out, 0, 15, 0, 16, 16, 16, faceIcons[1], null, 0, false);
+			if (covers[2] != 0) addBox(out, 0, 0, 0, 16, 16, 1, faceIcons[2], null, 0, false);
+			if (covers[3] != 0) addBox(out, 0, 0, 15, 16, 16, 16, faceIcons[3], null, 0, false);
+			if (covers[4] != 0) addBox(out, 0, 0, 0, 1, 16, 16, faceIcons[4], null, 0, false);
+			if (covers[5] != 0) addBox(out, 15, 0, 0, 16, 16, 16, faceIcons[5], null, 0, false);
+		}
+	}
+
+	private static IBakedModel bakeBlockItemModel(ItemStack stack) {
+		ItemBlock itemBlock = (ItemBlock) stack.getItem();
+		Block block = itemBlock.getBlock();
+		int meta = stack.getItemDamage();
+		String key = "block3d:" + block.getRegistryName() + ":" + meta;
+		IBakedModel cached = ITEM_CACHE.get(key);
+		if (cached != null) return cached;
+
+		List<BakedQuad> quads = new ArrayList<BakedQuad>();
+		IIcon[] icons = new IIcon[6];
+		if (block instanceof GT_BlockMetaID_Machine && meta >= 16 && meta < GregTech_API.mMetaTileList.length && GregTech_API.mMetaTileList[meta] != null) {
+			IMetaTileEntity mte = GregTech_API.mMetaTileList[meta];
+			if (mte instanceof MetaPipeEntity) {
+				MetaPipeEntity pipe = (MetaPipeEntity) mte;
+				float thickness = pipe.getThickNess();
+				if (thickness < 1.0F) {
+					// Render pipe vertically so top bore and metal body are both clear in GUI/hand.
+					IIcon side = resolveMteIcon(pipe, 2, (byte) 3, false, false);
+					IIcon end = resolveMteIcon(pipe, 1, (byte) 3, true, false);
+					icons[0] = end;
+					icons[1] = end;
+					icons[2] = side;
+					icons[3] = side;
+					icons[4] = side;
+					icons[5] = side;
+					buildPipeQuads(quads, thickness, (byte) 3, false, side, icons, null);
+				} else {
+					for (int side = 0; side < 6; side++) icons[side] = resolveMteIcon(pipe, side, (byte) 0, false, false);
+					addBox(quads, 0, 0, 0, 16, 16, 16, icons[2], icons, 0, pipe.renderInside());
+				}
+			} else {
+				// Use facing=2 (NORTH) so machine fronts face forward in MC's standard [30,225,0] GUI transform.
+				for (int side = 0; side < 6; side++) icons[side] = resolveMteIcon(mte, side, (byte) 2, false, false);
+				addBox(quads, 0, 0, 0, 16, 16, 16, icons[2], icons, 0, false);
+			}
+		} else {
+			for (int side = 0; side < 6; side++) {
+				IIcon icon = GT_IconState.sideMetaIcon(block, side, meta);
+				icons[side] = icon != null ? icon : GregTech_API.FAIL_ICON;
+			}
+			addBox(quads, 0, 0, 0, 16, 16, 16, icons[2], icons, 0, false);
+		}
+		TextureAtlasSprite particle = spriteOf(icons[0] != null ? icons[0] : GregTech_API.FAIL_ICON);
+		IBakedModel model = new BakedBlockItemModel(Collections.unmodifiableList(quads), particle);
+		ITEM_CACHE.put(key, model);
+		return model;
+	}
+
+	private static final class BakedBlockItemModel implements IBakedModel {
+		private final List<BakedQuad> quads;
+		private final TextureAtlasSprite particle;
+
+		BakedBlockItemModel(List<BakedQuad> quads, TextureAtlasSprite particle) {
+			this.quads = quads;
+			this.particle = particle;
+		}
+
+		@Override public List<BakedQuad> getQuads(IBlockState state, EnumFacing side, long rand) { return side == null ? quads : Collections.<BakedQuad>emptyList(); }
+		@Override public boolean isAmbientOcclusion() { return true; }
+		@Override public boolean isGui3d() { return true; }
+		@Override public boolean isBuiltInRenderer() { return false; }
+		@Override public TextureAtlasSprite getParticleTexture() { return particle; }
+		@Override public ItemCameraTransforms getItemCameraTransforms() { return BLOCK_TRANSFORMS; }
+		@Override public ItemOverrideList getOverrides() { return ItemOverrideList.NONE; }
 	}
 
 	private static final class FaceBakeryHolder {
@@ -258,6 +453,9 @@ public final class GT_ModelEvents {
 		private final ItemOverrideList overrides = new ItemOverrideList(Collections.<net.minecraft.client.renderer.block.model.ItemOverride>emptyList()) {
 			@Override
 			public IBakedModel handleItemState(IBakedModel original, ItemStack stack, World world, EntityLivingBase entity) {
+				if (stack.getItem() instanceof ItemBlock) {
+					return bakeBlockItemModel(stack);
+				}
 				List<GT_SpriteIcon> layers = itemLayers(stack);
 				if (layers.isEmpty()) return missing();
 				StringBuilder keyBuilder = new StringBuilder();
@@ -294,7 +492,15 @@ public final class GT_ModelEvents {
 	public static final class BlockModel implements IBakedModel {
 		@Override
 		public List<BakedQuad> getQuads(IBlockState state, EnumFacing side, long rand) {
-			if (side == null || state == null) return Collections.emptyList();
+			if (state == null) return Collections.emptyList();
+			PipeInfo pipe = (state instanceof IExtendedBlockState) ? ((IExtendedBlockState) state).getValue(GT_IconState.PIPE_INFO) : null;
+			if (pipe != null && (pipe.connections & 192) == 0) {
+				if (side != null) return Collections.emptyList();
+				List<BakedQuad> quads = new ArrayList<BakedQuad>(24);
+				buildPipeQuads(quads, pipe.thickness, pipe.connections, pipe.renderInside, pipe.sideIcon, pipe.icons, pipe.covers);
+				return quads;
+			}
+			if (side == null) return Collections.emptyList();
 			IIcon icon = null;
 			if (state instanceof IExtendedBlockState) {
 				IIcon[] icons = ((IExtendedBlockState) state).getValue(GT_IconState.ICONS);
@@ -314,8 +520,8 @@ public final class GT_ModelEvents {
 		@Override public boolean isAmbientOcclusion() { return true; }
 		@Override public boolean isGui3d() { return true; }
 		@Override public boolean isBuiltInRenderer() { return false; }
-		@Override public TextureAtlasSprite getParticleTexture() { return Minecraft.getMinecraft().getTextureMapBlocks().getMissingSprite(); }
-		@Override public ItemCameraTransforms getItemCameraTransforms() { return ItemCameraTransforms.DEFAULT; }
+		@Override public TextureAtlasSprite getParticleTexture() { return spriteOf(GregTech_API.FAIL_ICON); }
+		@Override public ItemCameraTransforms getItemCameraTransforms() { return BLOCK_TRANSFORMS; }
 		@Override public ItemOverrideList getOverrides() { return ItemOverrideList.NONE; }
 	}
 

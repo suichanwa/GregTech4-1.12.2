@@ -1,7 +1,7 @@
 package gregtechmod.loaders.postload;
 
 import gregtechmod.GT_Mod;
-import net.minecraftforge.common.ChestGenHooks;
+import gregtechmod.compat.net.minecraftforge.common.ChestGenHooks;
 import net.minecraftforge.event.LootTableLoadEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;

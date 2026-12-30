@@ -73,19 +73,22 @@ public class GT_TileEntityPacket extends GT_Packet {
 	@Override
 	public IMessage handle(MessageContext context) {
 		if (context.side == Side.CLIENT) {
-			if (Minecraft.getMinecraft().player != null && Minecraft.getMinecraft().player.world != null) {
-				String name = Minecraft.getMinecraft().player.getName();
-				if (GregTech_API.DEBUG_MODE && (name.equals("Player") || name.equals("GregoriusT") || name.equals("The_DnK")))
-					GT_Log.log.info(String.format("Received initial MetaTileEntity Data: %s Bytes @ (%d;%d;%d) during Tick: %s", data.capacity(), aX, aY, aZ, GregTech_API.sClientTickCounter));
-				TileEntity tTile = Minecraft.getMinecraft().player.world.getTileEntity(new net.minecraft.util.math.BlockPos(aX, aY, aZ));
-				if (tTile != null) {
-					if (tTile instanceof BaseMetaTileEntity) {
-						((BaseMetaTileEntity) tTile).receiveMetaTileEntityData(aID, aCovers, aTextureData, aUpdateData, aRedstoneData, aColorData);
-					} else if (tTile instanceof BaseMetaPipeEntity) {
-						((BaseMetaPipeEntity) tTile).receiveMetaTileEntityData(aID, aCovers, aTextureData, aUpdateData, aRedstoneData, aColorData);
+			Minecraft mc = Minecraft.getMinecraft();
+			mc.addScheduledTask(() -> {
+				if (mc.player != null && mc.player.world != null) {
+					String name = mc.player.getName();
+					if (GregTech_API.DEBUG_MODE && (name.equals("Player") || name.equals("GregoriusT") || name.equals("The_DnK")))
+						GT_Log.log.info(String.format("Received initial MetaTileEntity Data: %s Bytes @ (%d;%d;%d) during Tick: %s", data.capacity(), aX, aY, aZ, GregTech_API.sClientTickCounter));
+					TileEntity tTile = mc.player.world.getTileEntity(new net.minecraft.util.math.BlockPos(aX, aY, aZ));
+					if (tTile != null) {
+						if (tTile instanceof BaseMetaTileEntity) {
+							((BaseMetaTileEntity) tTile).receiveMetaTileEntityData(aID, aCovers, aTextureData, aUpdateData, aRedstoneData, aColorData);
+						} else if (tTile instanceof BaseMetaPipeEntity) {
+							((BaseMetaPipeEntity) tTile).receiveMetaTileEntityData(aID, aCovers, aTextureData, aUpdateData, aRedstoneData, aColorData);
+						}
 					}
 				}
-			}
+			});
 		}
 		
 		return null;

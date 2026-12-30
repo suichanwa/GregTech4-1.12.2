@@ -17,8 +17,8 @@ import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.item.ItemStack;
-import net.minecraftforge.fluids.FluidContainerRegistry;
-import net.minecraftforge.fluids.IFluidContainerItem;
+import gregtechmod.compat.net.minecraftforge.fluids.FluidContainerRegistry;
+import gregtechmod.compat.net.minecraftforge.fluids.IFluidContainerItem;
 
 
 public class GT_GUIContainer_Destructopack extends GT_GUIContainer {

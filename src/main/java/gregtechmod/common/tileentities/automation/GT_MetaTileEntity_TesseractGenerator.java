@@ -20,11 +20,11 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.text.TextComponentTranslation;
-import net.minecraftforge.common.util.ForgeDirection;
+import gregtechmod.compat.net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidTankInfo;
-import net.minecraftforge.fluids.IFluidHandler;
+import gregtechmod.compat.net.minecraftforge.fluids.IFluidHandler;
 
 public class GT_MetaTileEntity_TesseractGenerator extends MetaTileEntity {
 	
@@ -235,7 +235,7 @@ public class GT_MetaTileEntity_TesseractGenerator extends MetaTileEntity {
 	public int[] getAccessibleSlotsFromSide(int aSide) {
 		IInventory tTileEntity = getBaseMetaTileEntity().getIInventoryAtSide(getBaseMetaTileEntity().getBackFacing());
 		if (tTileEntity == null || !getBaseMetaTileEntity().isAllowedToWork()) return new int[0];
-		if (tTileEntity instanceof ISidedInventory) return ((ISidedInventory)tTileEntity).getSlotsForFace(net.minecraftforge.common.util.ForgeDirection.getOrientation(aSide).getFacing());
+		if (tTileEntity instanceof ISidedInventory) return ((ISidedInventory)tTileEntity).getSlotsForFace(gregtechmod.compat.net.minecraftforge.common.util.ForgeDirection.getOrientation(aSide).getFacing());
 		int[] rArray = new int[getSizeInventory()];
 		for (int i = 0; i < getSizeInventory(); i++) rArray[i] = i;
 		return rArray;
@@ -244,14 +244,14 @@ public class GT_MetaTileEntity_TesseractGenerator extends MetaTileEntity {
 	public boolean canInsertItem(int aIndex, ItemStack aStack, int aSide) {
 		IInventory tTileEntity = getBaseMetaTileEntity().getIInventoryAtSide(getBaseMetaTileEntity().getBackFacing());
 		if (tTileEntity == null || !getBaseMetaTileEntity().isAllowedToWork()) return false;
-		if (tTileEntity instanceof ISidedInventory) return ((ISidedInventory)tTileEntity).canInsertItem(aIndex, aStack, net.minecraftforge.common.util.ForgeDirection.getOrientation(aSide).getFacing());
+		if (tTileEntity instanceof ISidedInventory) return ((ISidedInventory)tTileEntity).canInsertItem(aIndex, aStack, gregtechmod.compat.net.minecraftforge.common.util.ForgeDirection.getOrientation(aSide).getFacing());
 		return true;
 	}
 	
 	public boolean canExtractItem(int aIndex, ItemStack aStack, int aSide) {
 		IInventory tTileEntity = getBaseMetaTileEntity().getIInventoryAtSide(getBaseMetaTileEntity().getBackFacing());
 		if (tTileEntity == null || !getBaseMetaTileEntity().isAllowedToWork()) return false;
-		if (tTileEntity instanceof ISidedInventory) return ((ISidedInventory)tTileEntity).canExtractItem(aIndex, aStack, net.minecraftforge.common.util.ForgeDirection.getOrientation(aSide).getFacing());
+		if (tTileEntity instanceof ISidedInventory) return ((ISidedInventory)tTileEntity).canExtractItem(aIndex, aStack, gregtechmod.compat.net.minecraftforge.common.util.ForgeDirection.getOrientation(aSide).getFacing());
 		return true;
 	}
 	

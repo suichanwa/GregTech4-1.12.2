@@ -31,13 +31,13 @@ import net.minecraft.util.ITickable;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.text.ITextComponent;
-import net.minecraft.util.IIcon;
+import gregtechmod.compat.net.minecraft.util.IIcon;
 import net.minecraft.world.EnumSkyBlock;
-import net.minecraftforge.common.util.ForgeDirection;
+import gregtechmod.compat.net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidTankInfo;
-import net.minecraftforge.fluids.IFluidHandler;
+import gregtechmod.compat.net.minecraftforge.fluids.IFluidHandler;
 
 /**
  * NEVER INCLUDE THIS FILE IN YOUR MOD!!!
@@ -528,6 +528,11 @@ public class BaseMetaTileEntity extends BaseTileEntity implements IGregTechTileE
     	mWorkUpdate = mInventoryChanged = mRunningThroughTick = false;
     }
 	
+	@Override
+	public NBTTagCompound getUpdateTag() {
+		return writeToNBT(new NBTTagCompound());
+	}
+
 	@Override
 	public void onDataPacket(NetworkManager manager, SPacketUpdateTileEntity packet) {
 		NBTTagCompound data = packet.getNbtCompound();

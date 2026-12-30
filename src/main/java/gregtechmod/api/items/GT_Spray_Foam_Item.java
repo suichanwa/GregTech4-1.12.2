@@ -19,7 +19,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
-import net.minecraftforge.common.util.ForgeDirection;
+import gregtechmod.compat.net.minecraftforge.common.util.ForgeDirection;
 
 public class GT_Spray_Foam_Item extends GT_Tool_Item {
 	public GT_Spray_Foam_Item(String aUnlocalized, int aMaxDamage, int aEntityDamage) {

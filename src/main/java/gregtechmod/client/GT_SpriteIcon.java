@@ -1,7 +1,7 @@
 package gregtechmod.client;
 
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.util.IIcon;
+import gregtechmod.compat.net.minecraft.util.IIcon;
 import net.minecraft.util.ResourceLocation;
 
 /** 1.7 icon backed by a stitched 1.12 sprite. */

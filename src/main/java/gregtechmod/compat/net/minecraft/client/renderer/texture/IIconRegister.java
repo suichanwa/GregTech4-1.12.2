@@ -1,6 +1,6 @@
-package net.minecraft.client.renderer.texture;
+package gregtechmod.compat.net.minecraft.client.renderer.texture;
 
-import net.minecraft.util.IIcon;
+import gregtechmod.compat.net.minecraft.util.IIcon;
 
 /**
  * Stand-in for the 1.7.10 icon register. Phase 6 replaces every use.

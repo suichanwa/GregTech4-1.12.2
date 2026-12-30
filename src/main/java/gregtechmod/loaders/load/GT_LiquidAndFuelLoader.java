@@ -14,8 +14,8 @@ import gregtechmod.common.recipe.RecipeMaps;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
-import net.minecraftforge.fluids.FluidContainerRegistry;
-import net.minecraftforge.fluids.FluidContainerRegistry.FluidContainerData;
+import gregtechmod.compat.net.minecraftforge.fluids.FluidContainerRegistry;
+import gregtechmod.compat.net.minecraftforge.fluids.FluidContainerRegistry.FluidContainerData;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
 

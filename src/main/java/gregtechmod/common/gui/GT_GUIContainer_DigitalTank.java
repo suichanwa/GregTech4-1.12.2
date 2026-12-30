@@ -4,6 +4,7 @@ import net.minecraft.entity.player.*;
 import gregtechmod.api.interfaces.*;
 import gregtechmod.api.gui.*;
 import net.minecraft.util.*;
+import gregtechmod.compat.net.minecraft.util.IIcon;
 import net.minecraft.util.text.translation.I18n;
 import gregtechmod.api.util.*;
 

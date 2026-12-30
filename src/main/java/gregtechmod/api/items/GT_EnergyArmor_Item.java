@@ -10,7 +10,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import net.minecraft.client.renderer.texture.IIconRegister;
+import gregtechmod.compat.net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLivingBase;
@@ -36,7 +36,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
 public class GT_EnergyArmor_Item extends ItemArmor implements ISpecialArmor {
 	public int mCharge, mTransfer, mTier, mDamageEnergyCost, mSpecials;
-	public net.minecraft.util.IIcon mIcon;
+	public gregtechmod.compat.net.minecraft.util.IIcon mIcon;
 	public boolean mChargeProvider;
 	public double mArmorAbsorbtionPercentage;
 	

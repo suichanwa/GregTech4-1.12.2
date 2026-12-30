@@ -1,4 +1,4 @@
-package net.minecraft.util;
+package gregtechmod.compat.net.minecraft.util;
 
 /**
  * Stand-in for the 1.7.10 coordinate tuple. 1.12.2 uses {@link BlockPos}.

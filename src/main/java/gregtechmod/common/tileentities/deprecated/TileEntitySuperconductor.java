@@ -15,8 +15,8 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.IIcon;
-import net.minecraftforge.common.util.ForgeDirection;
+import gregtechmod.compat.net.minecraft.util.IIcon;
+import gregtechmod.compat.net.minecraftforge.common.util.ForgeDirection;
 
 public class TileEntitySuperconductor extends BaseTileEntity implements IEnergyConductor, ITexturesTileEntity, IWrenchable {
 

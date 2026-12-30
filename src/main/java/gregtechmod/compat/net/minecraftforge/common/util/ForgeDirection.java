@@ -1,4 +1,4 @@
-package net.minecraftforge.common.util;
+package gregtechmod.compat.net.minecraftforge.common.util;
 
 import net.minecraft.util.EnumFacing;
 

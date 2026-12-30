@@ -24,12 +24,12 @@ import net.minecraft.network.NetworkManager;
 import net.minecraft.network.Packet;
 import net.minecraft.network.play.server.SPacketUpdateTileEntity;
 import net.minecraft.util.text.TextComponentTranslation;
-import net.minecraft.util.IIcon;
-import net.minecraftforge.common.util.ForgeDirection;
+import gregtechmod.compat.net.minecraft.util.IIcon;
+import gregtechmod.compat.net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidTankInfo;
-import net.minecraftforge.fluids.IFluidHandler;
+import gregtechmod.compat.net.minecraftforge.fluids.IFluidHandler;
 
 /**
  * NEVER INCLUDE THIS FILE IN YOUR MOD!!!
@@ -304,6 +304,11 @@ public class BaseMetaPipeEntity extends BaseTileEntity implements IGregTechTileE
     }
 	
 	@Override
+	public NBTTagCompound getUpdateTag() {
+		return writeToNBT(new NBTTagCompound());
+	}
+
+	@Override
 	public void onDataPacket(NetworkManager manager, SPacketUpdateTileEntity packet) {
 		NBTTagCompound data = packet.getNbtCompound();
 		this.receiveMetaTileEntityData(data.getShort("mID"),
@@ -348,7 +353,7 @@ public class BaseMetaPipeEntity extends BaseTileEntity implements IGregTechTileE
 				((mSidedRedstone[3] > 0) ? 8 : 0)   |
 				((mSidedRedstone[4] > 0) ? 16 : 0)  |
 				((mSidedRedstone[5] > 0) ? 32 : 0)));
-		tOut.aRedstoneData = (oColor = mColor);
+		tOut.aColorData = (oColor = mColor);
 		return tOut;
 	}
 	

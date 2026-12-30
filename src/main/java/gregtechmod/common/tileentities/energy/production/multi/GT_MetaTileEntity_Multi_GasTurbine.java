@@ -10,7 +10,7 @@ import gregtechmod.common.blocks.GT_BlockMetaID_Block;
 import gregtechmod.common.recipe.RecipeMaps;
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.IIcon;
+import gregtechmod.compat.net.minecraft.util.IIcon;
 
 public class GT_MetaTileEntity_Multi_GasTurbine extends AbstractTurbine {
 	

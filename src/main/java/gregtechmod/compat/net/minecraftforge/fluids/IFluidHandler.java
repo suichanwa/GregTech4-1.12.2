@@ -1,6 +1,11 @@
-package net.minecraftforge.fluids;
+package gregtechmod.compat.net.minecraftforge.fluids;
 
-import net.minecraftforge.common.util.ForgeDirection;
+import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidTankInfo;
+import net.minecraftforge.fluids.FluidUtil;
+
+import gregtechmod.compat.net.minecraftforge.common.util.ForgeDirection;
 
 /**
  * Stand-in for the 1.7.10 tile-entity fluid interface.

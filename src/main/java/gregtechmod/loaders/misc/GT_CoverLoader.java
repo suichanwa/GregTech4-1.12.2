@@ -9,7 +9,7 @@ import gregtechmod.common.items.GT_MetaItem_Material;
 
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.IIcon;
+import gregtechmod.compat.net.minecraft.util.IIcon;
 
 public class GT_CoverLoader implements Runnable {
 	@Override

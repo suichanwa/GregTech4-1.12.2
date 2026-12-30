@@ -1,4 +1,4 @@
-package net.minecraft.util;
+package gregtechmod.compat.net.minecraft.util;
 
 /**
  * Stand-in for the 1.7.10 icon type. Phase 6 replaces every use with a model.

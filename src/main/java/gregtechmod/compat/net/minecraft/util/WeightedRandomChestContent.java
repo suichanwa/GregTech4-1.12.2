@@ -1,4 +1,4 @@
-package net.minecraft.util;
+package gregtechmod.compat.net.minecraft.util;
 
 import net.minecraft.item.ItemStack;
 

@@ -1,6 +1,6 @@
 package gregtechmod.api.interfaces;
 
-import net.minecraft.util.IIcon;
+import gregtechmod.compat.net.minecraft.util.IIcon;
 
 public interface IIconContainer {
 	/**

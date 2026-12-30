@@ -10,7 +10,7 @@ import gregtechmod.common.recipe.RecipeMaps;
 
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.IIcon;
+import gregtechmod.compat.net.minecraft.util.IIcon;
 
 /**
  * @author TheDarkDnKTv

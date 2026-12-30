@@ -9,7 +9,7 @@ import gregtechmod.api.util.GT_Utility;
 import gregtechmod.api.util.InventoryHandler;
 
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraftforge.common.util.ForgeDirection;
+import gregtechmod.compat.net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
 

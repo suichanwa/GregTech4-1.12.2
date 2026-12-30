@@ -15,7 +15,7 @@ import net.minecraft.inventory.ISidedInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.text.TextComponentTranslation;
-import net.minecraftforge.common.util.ForgeDirection;
+import gregtechmod.compat.net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidTankInfo;
@@ -212,14 +212,14 @@ public class GT_MetaTileEntity_TesseractTerminal extends MetaTileEntity {
 	public boolean canInsertItem(int aIndex, ItemStack aStack, int aSide) {
 		GT_MetaTileEntity_TesseractGenerator tTileEntity = getTesseract(mFrequency, false);
 		if (tTileEntity == null || !getBaseMetaTileEntity().isAllowedToWork()) return false;
-		if (tTileEntity instanceof ISidedInventory) return ((ISidedInventory)tTileEntity).canInsertItem(aIndex, aStack, net.minecraftforge.common.util.ForgeDirection.getOrientation(aSide).getFacing());
+		if (tTileEntity instanceof ISidedInventory) return ((ISidedInventory)tTileEntity).canInsertItem(aIndex, aStack, gregtechmod.compat.net.minecraftforge.common.util.ForgeDirection.getOrientation(aSide).getFacing());
 		return true;
 	}
 	
 	public boolean canExtractItem(int aIndex, ItemStack aStack, int aSide) {
 		GT_MetaTileEntity_TesseractGenerator tTileEntity = getTesseract(mFrequency, false);
 		if (tTileEntity == null || !getBaseMetaTileEntity().isAllowedToWork()) return false;
-		if (tTileEntity instanceof ISidedInventory) return ((ISidedInventory)tTileEntity).canExtractItem(aIndex, aStack, net.minecraftforge.common.util.ForgeDirection.getOrientation(aSide).getFacing());
+		if (tTileEntity instanceof ISidedInventory) return ((ISidedInventory)tTileEntity).canExtractItem(aIndex, aStack, gregtechmod.compat.net.minecraftforge.common.util.ForgeDirection.getOrientation(aSide).getFacing());
 		return true;
 	}
 	
