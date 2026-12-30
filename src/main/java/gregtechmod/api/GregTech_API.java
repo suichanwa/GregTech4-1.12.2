@@ -866,36 +866,36 @@ public class GregTech_API {
 		sDimensionalList.add( 0);
 		sDimensionalList.add( 1);
 		
-		sSoundList.put(  0, "minecraft:random.break");
-		sSoundList.put(  1, "minecraft:random.anvil_use");
-		sSoundList.put(  2, "minecraft:random.anvil_break");
-		sSoundList.put(  3, "minecraft:random.click");
-		sSoundList.put(  4, "minecraft:random.fizz");
-		sSoundList.put(  5, "minecraft:random.explode");
+		sSoundList.put(  0, "minecraft:entity.item.break");
+		sSoundList.put(  1, "minecraft:block.anvil.use");
+		sSoundList.put(  2, "minecraft:block.anvil.destroy");
+		sSoundList.put(  3, "minecraft:ui.button.click");
+		sSoundList.put(  4, "minecraft:block.fire.extinguish");
+		sSoundList.put(  5, "minecraft:entity.generic.explode");
 		
-		sSoundList.put(100, GregTech_API.IC2_MOD_ID + ":" + "tools.Wrench");
-		sSoundList.put(101, GregTech_API.IC2_MOD_ID + ":" + "tools.RubberTrampoline");
-		sSoundList.put(102, GregTech_API.IC2_MOD_ID + ":" + "tools.Painter");
-		sSoundList.put(103, GregTech_API.IC2_MOD_ID + ":" + "tools.BatteryUse");
-		sSoundList.put(104, GregTech_API.IC2_MOD_ID + ":" + "tools.chainsaw.ChainsawUseOne");
-		sSoundList.put(105, GregTech_API.IC2_MOD_ID + ":" + "tools.chainsaw.ChainsawUseTwo");
-		sSoundList.put(106, GregTech_API.IC2_MOD_ID + ":" + "tools.drill.DrillSoft");
-		sSoundList.put(107, GregTech_API.IC2_MOD_ID + ":" + "tools.drill.DrillHard");
-		sSoundList.put(108, GregTech_API.IC2_MOD_ID + ":" + "tools.ODScanner");
+		sSoundList.put(100, GregTech_API.MOD_ID + ":" + "tools.wrench");
+		sSoundList.put(101, GregTech_API.MOD_ID + ":" + "tools.rubbertrampoline");
+		sSoundList.put(102, GregTech_API.MOD_ID + ":" + "tools.painter");
+		sSoundList.put(103, GregTech_API.MOD_ID + ":" + "tools.batteryuse");
+		sSoundList.put(104, GregTech_API.MOD_ID + ":" + "tools.chainsaw.chainsawuseone");
+		sSoundList.put(105, GregTech_API.MOD_ID + ":" + "tools.chainsaw.chainsawusetwo");
+		sSoundList.put(106, GregTech_API.MOD_ID + ":" + "tools.drill.drillsoft");
+		sSoundList.put(107, GregTech_API.MOD_ID + ":" + "tools.drill.drillhard");
+		sSoundList.put(108, GregTech_API.MOD_ID + ":" + "tools.odscanner");
 		
-		sSoundList.put(200, GregTech_API.IC2_MOD_ID + ":" + "machines.ExtractorOp");
-		sSoundList.put(201, GregTech_API.IC2_MOD_ID + ":" + "machines.MaceratorOp");
-		sSoundList.put(202, GregTech_API.IC2_MOD_ID + ":" + "machines.InductionLoop");
-		sSoundList.put(203, GregTech_API.IC2_MOD_ID + ":" + "machines.CompressorOp");
-		sSoundList.put(204, GregTech_API.IC2_MOD_ID + ":" + "machines.RecyclerOp");
-		sSoundList.put(205, GregTech_API.IC2_MOD_ID + ":" + "machines.MinerOp");
-		sSoundList.put(206, GregTech_API.IC2_MOD_ID + ":" + "machines.PumpOp");
-		sSoundList.put(207, GregTech_API.IC2_MOD_ID + ":" + "machines.ElectroFurnaceLoop");
-		sSoundList.put(208, GregTech_API.IC2_MOD_ID + ":" + "machines.InductionLoop");
-		sSoundList.put(209, GregTech_API.IC2_MOD_ID + ":" + "machines.MachineOverload");
-		sSoundList.put(210, GregTech_API.IC2_MOD_ID + ":" + "machines.InterruptOne");
-		sSoundList.put(211, GregTech_API.IC2_MOD_ID + ":" + "machines.KaChing");
-		sSoundList.put(212, GregTech_API.IC2_MOD_ID + ":" + "machines.MagnetizerLoop");
+		sSoundList.put(200, GregTech_API.MOD_ID + ":" + "machines.extractorop");
+		sSoundList.put(201, GregTech_API.MOD_ID + ":" + "machines.maceratorop");
+		sSoundList.put(202, GregTech_API.MOD_ID + ":" + "machines.inductionloop");
+		sSoundList.put(203, GregTech_API.MOD_ID + ":" + "machines.compressorop");
+		sSoundList.put(204, GregTech_API.MOD_ID + ":" + "machines.recyclerop");
+		sSoundList.put(205, GregTech_API.MOD_ID + ":" + "machines.minerop");
+		sSoundList.put(206, GregTech_API.MOD_ID + ":" + "machines.pumpop");
+		sSoundList.put(207, GregTech_API.MOD_ID + ":" + "machines.electrofurnaceloop");
+		sSoundList.put(208, GregTech_API.MOD_ID + ":" + "machines.inductionloop");
+		sSoundList.put(209, GregTech_API.MOD_ID + ":" + "machines.machineoverload");
+		sSoundList.put(210, GregTech_API.MOD_ID + ":" + "machines.interruptone");
+		sSoundList.put(211, GregTech_API.MOD_ID + ":" + "machines.kaching");
+		sSoundList.put(212, GregTech_API.MOD_ID + ":" + "machines.magnetizerloop");
 	}
 
 	/**

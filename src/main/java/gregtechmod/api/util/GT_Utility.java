@@ -841,8 +841,16 @@ public class GT_Utility {
 	}
 	
 	public static void sendPacketToAllPlayersInRange(World aWorld, GT_Packet aPacket, int aX, int aZ) {
-		// No network channel until the machines that send packets are ported.
-		// GT_NetworkHandler.sendPacket drops the packet.
+		if (aWorld == null || aWorld.isRemote || aPacket == null) return;
+		for (EntityPlayer tPlayer : aWorld.playerEntities) {
+			if (tPlayer instanceof EntityPlayerMP) {
+				double dx = tPlayer.posX - (aX + 0.5D);
+				double dz = tPlayer.posZ - (aZ + 0.5D);
+				if (dx * dx + dz * dz <= 64.0D * 64.0D) {
+					GT_NetworkHandler.sendPacket(aPacket, (EntityPlayerMP) tPlayer);
+				}
+			}
+		}
 	}
 	
 	public static String parseChanceString(int chance) {
@@ -1474,7 +1482,7 @@ public class GT_Utility {
 
 	public static void playNamedSound(World world, double x, double y, double z, String name, float volume, float pitch) {
 		if (world == null || name == null || name.isEmpty()) return;
-		net.minecraft.util.SoundEvent sound = net.minecraft.util.SoundEvent.REGISTRY.getObject(new net.minecraft.util.ResourceLocation(name));
+		net.minecraft.util.SoundEvent sound = net.minecraft.util.SoundEvent.REGISTRY.getObject(new net.minecraft.util.ResourceLocation(name.toLowerCase(java.util.Locale.ROOT)));
 		if (sound != null) world.playSound(x, y, z, sound, net.minecraft.util.SoundCategory.BLOCKS, volume, pitch, false);
 	}
 }

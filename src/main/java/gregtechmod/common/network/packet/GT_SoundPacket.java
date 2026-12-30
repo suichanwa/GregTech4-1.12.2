@@ -51,8 +51,13 @@ public class GT_SoundPacket extends GT_Packet {
 
 	@Override
 	public IMessage handle(MessageContext context) {
-		if (context.side == Side.CLIENT && Minecraft.getMinecraft().player != null) {
-			GT_Utility.doSoundAtClient(soundName, 0, soundStrength, soundModulation, x, y, z);
+		if (context.side == Side.CLIENT) {
+			final Minecraft mc = Minecraft.getMinecraft();
+			mc.addScheduledTask(() -> {
+				if (mc.player != null) {
+					GT_Utility.doSoundAtClient(soundName, 0, soundStrength, soundModulation, x + 0.5D, y + 0.5D, z + 0.5D);
+				}
+			});
 		}
 		
 		return null;

@@ -1,0 +1,314 @@
+{
+  "tools.wrench": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "ic2:tools/wrench"
+      }
+    ]
+  },
+  "tools.rubbertrampoline": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "ic2:tools/rubbertrampoline"
+      }
+    ]
+  },
+  "tools.painter": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "ic2:tools/painter"
+      }
+    ]
+  },
+  "tools.batteryuse": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "ic2:tools/batteryuse"
+      }
+    ]
+  },
+  "tools.chainsaw.chainsawuseone": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "ic2:tools/chainsaw/chainsawuseone"
+      }
+    ]
+  },
+  "tools.chainsaw.chainsawusetwo": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "ic2:tools/chainsaw/chainsawusetwo"
+      }
+    ]
+  },
+  "tools.drill.drillsoft": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "ic2:tools/drill/drillsoft"
+      }
+    ]
+  },
+  "tools.drill.drillhard": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "ic2:tools/drill/drillhard"
+      }
+    ]
+  },
+  "tools.odscanner": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "ic2:tools/odscanner"
+      }
+    ]
+  },
+  "machines.extractorop": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "ic2:machines/extractorop"
+      }
+    ]
+  },
+  "machines.maceratorop": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "ic2:machines/maceratorop"
+      }
+    ]
+  },
+  "machines.inductionloop": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "ic2:machines/inductionloop"
+      }
+    ]
+  },
+  "machines.compressorop": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "ic2:machines/compressorop"
+      }
+    ]
+  },
+  "machines.recyclerop": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "ic2:machines/recyclerop"
+      }
+    ]
+  },
+  "machines.minerop": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "ic2:machines/minerop"
+      }
+    ]
+  },
+  "machines.pumpop": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "ic2:machines/pumpop"
+      }
+    ]
+  },
+  "machines.electrofurnaceloop": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "ic2:machines/electrofurnaceloop"
+      }
+    ]
+  },
+  "machines.machineoverload": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "ic2:machines/machineoverload"
+      }
+    ]
+  },
+  "machines.interruptone": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "ic2:machines/interruptone"
+      }
+    ]
+  },
+  "machines.kaching": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "ic2:machines/kaching"
+      }
+    ]
+  },
+  "machines.magnetizerloop": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "ic2:machines/magnetizerloop"
+      }
+    ]
+  },
+  "jetpackfire": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "ic2:tools/jetpack/jetpackfire"
+      }
+    ]
+  },
+  "jetpackloop": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "ic2:tools/jetpack/jetpackloop"
+      }
+    ]
+  },
+  "mininglaser": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "ic2:tools/mininglaser/mininglaser"
+      }
+    ]
+  },
+  "mininglaserexplosive": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "ic2:tools/mininglaser/mininglaserexplosive"
+      }
+    ]
+  },
+  "mininglaserlongrange": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "ic2:tools/mininglaser/mininglaserlongrange"
+      }
+    ]
+  },
+  "mininglaserlowfocus": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "ic2:tools/mininglaser/mininglaserlowfocus"
+      }
+    ]
+  },
+  "mininglaserscatter": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "ic2:tools/mininglaser/mininglaserscatter"
+      }
+    ]
+  },
+  "nanosabreidle": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "ic2:tools/nanosabre/nanosabreidle"
+      }
+    ]
+  },
+  "nanosabrepowerup": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "ic2:tools/nanosabre/nanosabrepowerup"
+      }
+    ]
+  },
+  "nanosabreswing1": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "ic2:tools/nanosabre/nanosabreswing1"
+      }
+    ]
+  },
+  "nanosabreswing2": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "ic2:tools/nanosabre/nanosabreswing2"
+      }
+    ]
+  },
+  "nanosabreswing3": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "ic2:tools/nanosabre/nanosabreswing3"
+      }
+    ]
+  },
+  "helmetloop": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "ic2:tools/quantumsuit/helmetloop"
+      }
+    ]
+  },
+  "quantumsuitboots": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "ic2:tools/quantumsuit/quantumsuitboots"
+      }
+    ]
+  },
+  "dynamiteomote": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "ic2:tools/dynamiteomote"
+      }
+    ]
+  },
+  "insulationcutters": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "ic2:tools/insulationcutters"
+      }
+    ]
+  },
+  "nukeexplosion": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "ic2:tools/nukeexplosion"
+      }
+    ]
+  },
+  "treetap": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "ic2:tools/treetap"
+      }
+    ]
+  }
+}
