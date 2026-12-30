@@ -127,9 +127,15 @@ public class GregTech_API {
 	public static final Set<String> sHiddenMetaItemPrefixes = new HashSet<String>();
 	public static final Set<String> sHiddenMaterials = new HashSet<String>();
 
+	private static final Set<String> UNUSED_MATERIALS = new HashSet<String>(java.util.Arrays.asList(
+		"americium", "cerium", "dysprosium", "erbium", "europium", "gadolinium",
+		"holmium", "lanthanum", "lutetium", "neodymium", "praseodymium", "promethium",
+		"samarium", "scandium", "terbium", "thulium", "ytterbium", "yttrium"
+	));
+
 	public static boolean isMetaItemHidden(gregtechmod.api.enums.OrePrefixes aPrefix, Materials aMaterial) {
-		if (aPrefix != null) {
-			if (sHideUnusedIngotVariants) {
+		if (sHideUnusedIngotVariants) {
+			if (aPrefix != null) {
 				switch (aPrefix) {
 					case ingotDouble:
 					case ingotTriple:
@@ -139,13 +145,26 @@ public class GregTech_API {
 					case plateTriple:
 					case plateQuadruple:
 					case plateQuintuple:
+					case round:
+					case bolt:
+					case screw:
+					case lense:
 						return true;
+					case ring:
+						if (aMaterial != Materials.Steel) return true;
+						break;
+					case plateDense:
+						if (aMaterial != Materials.Copper) return true;
+						break;
 					default:
 						break;
 				}
 			}
-			if (sHiddenMetaItemPrefixes.contains(aPrefix.name().toLowerCase(Locale.ROOT))) return true;
+			if (aMaterial != null && UNUSED_MATERIALS.contains(aMaterial.name().toLowerCase(Locale.ROOT))) {
+				return true;
+			}
 		}
+		if (aPrefix != null && sHiddenMetaItemPrefixes.contains(aPrefix.name().toLowerCase(Locale.ROOT))) return true;
 		if (aMaterial != null && sHiddenMaterials.contains(aMaterial.name().toLowerCase(Locale.ROOT))) return true;
 		return false;
 	}

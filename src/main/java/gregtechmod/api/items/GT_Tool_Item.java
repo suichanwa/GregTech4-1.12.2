@@ -387,42 +387,97 @@ public class GT_Tool_Item extends GT_Generic_Item {
 	
 	private final boolean isEffectiveAgainst(Block aBlock, int aMeta) {
 		if (mToolStrength > 1 && GT_Utility.isBlockValid(aBlock)) {
-			String mTool = aBlock.getHarvestTool(aBlock.getStateFromMeta(aMeta == -1 ? 0 : aMeta));
-			if (mToolClasses != null) for (String tToolClass : mToolClasses) {
-				if (tToolClass.equalsIgnoreCase(mTool)) {
-					int tHarvestLevel = aBlock.getHarvestLevel(aBlock.getStateFromMeta(aMeta == -1 ? 0 : aMeta));
-					if (tHarvestLevel >= 0 && tHarvestLevel <= mToolQuality) return true;
-				}
-			}
-			if (mEffectiveMaterialsList.contains(aBlock.getDefaultState().getMaterial())) return true;
-			if (mEffectiveBlocksList.contains(aBlock)) return true;
-			for (String tString : mEffectiveOreDictList) if (GT_OreDictUnificator.isItemStackInstanceOf(new ItemStack(aBlock, 1, aMeta==-1?GregTech_API.ITEM_WILDCARD_DAMAGE:aMeta), tString)) return true;
+			return isEffectiveAgainst(aBlock.getStateFromMeta(aMeta == -1 ? 0 : aMeta));
 		}
 		return false;
 	}
+
+	private final boolean isEffectiveAgainst(net.minecraft.block.state.IBlockState state) {
+		if (mToolStrength <= 1 || state == null) return false;
+		Block aBlock = state.getBlock();
+		if (!GT_Utility.isBlockValid(aBlock)) return false;
+		String mTool = aBlock.getHarvestTool(state);
+		if (mToolClasses != null && mTool != null) {
+			for (String tToolClass : mToolClasses) {
+				if (tToolClass.equalsIgnoreCase(mTool)) {
+					int tHarvestLevel = aBlock.getHarvestLevel(state);
+					if (tHarvestLevel <= mToolQuality) return true;
+				}
+			}
+		}
+		if (mEffectiveMaterialsList.contains(state.getMaterial())) return true;
+		if (mEffectiveBlocksList.contains(aBlock)) return true;
+		int meta = aBlock.getMetaFromState(state);
+		for (String tString : mEffectiveOreDictList) {
+			if (GT_OreDictUnificator.isItemStackInstanceOf(new ItemStack(aBlock, 1, meta), tString)) return true;
+		}
+		return false;
+	}
+
+	@Override
+	public java.util.Set<String> getToolClasses(ItemStack stack) {
+		if (mToolClasses == null || mToolClasses.length == 0) return java.util.Collections.emptySet();
+		java.util.Set<String> set = new java.util.HashSet<String>();
+		for (String cls : mToolClasses) {
+			if (cls != null && !cls.isEmpty()) set.add(cls);
+		}
+		return set;
+	}
+
+	@Override
+	public int getHarvestLevel(ItemStack stack, String toolClass, EntityPlayer player, net.minecraft.block.state.IBlockState blockState) {
+		if (mToolClasses != null && toolClass != null && (!GT_ModHandler.isElectricItem(stack) || GT_ModHandler.canUseElectricItem(stack, mEUperBrokenBlock < 0 ? getDamagePerBlockBreak() * 1000 : mEUperBrokenBlock))) {
+			for (String cls : mToolClasses) {
+				if (toolClass.equalsIgnoreCase(cls)) return mToolQuality;
+			}
+		}
+		return -1;
+	}
+
+	@Override
+	public boolean canHarvestBlock(net.minecraft.block.state.IBlockState state) {
+		return mToolStrength > 1 && isEffectiveAgainst(state);
+	}
+
+	@Override
+	public boolean canHarvestBlock(net.minecraft.block.state.IBlockState state, ItemStack stack) {
+		return canHarvestBlock(state) && (!GT_ModHandler.isElectricItem(stack) || GT_ModHandler.canUseElectricItem(stack, mEUperBrokenBlock < 0 ? getDamagePerBlockBreak() * 1000 : mEUperBrokenBlock));
+	}
 	
     public final boolean canHarvestBlock(Block aBlock, ItemStack aStack) {
-		return canHarvestBlock(aBlock.getDefaultState()) && (!GT_ModHandler.isElectricItem(aStack) || GT_ModHandler.canUseElectricItem(aStack, mEUperBrokenBlock < 0 ? getDamagePerBlockBreak() * 1000 : mEUperBrokenBlock));
+		return canHarvestBlock(aBlock.getDefaultState(), aStack);
     }
 	
     public final boolean func_150897_b(Block aBlock) {
-		return mToolStrength > 1 && isEffectiveAgainst(aBlock, -1);
+		return canHarvestBlock(aBlock.getDefaultState());
     }
+
+	@Override
+	public float getDestroySpeed(ItemStack aStack, net.minecraft.block.state.IBlockState state) {
+		checkEnchantmentEffects(aStack);
+		if (mToolStrength <= 1 || !isEffectiveAgainst(state) || (GT_ModHandler.isElectricItem(aStack) && !GT_ModHandler.canUseElectricItem(aStack, mEUperBrokenBlock < 0 ? getDamagePerBlockBreak() * 1000 : mEUperBrokenBlock))) {
+			return 1.0F;
+		}
+		return mToolStrength;
+	}
     
     public float getDigSpeed(ItemStack aStack, Block aBlock, int aMeta) {
-		checkEnchantmentEffects(aStack);
-    	if (mToolStrength <= 1 || !isEffectiveAgainst(aBlock, aMeta) || (GT_ModHandler.isElectricItem(aStack) && !GT_ModHandler.canUseElectricItem(aStack, mEUperBrokenBlock < 0 ? getDamagePerBlockBreak() * 1000 : mEUperBrokenBlock))) return 1.0F;
-        return mToolStrength;
+		return getDestroySpeed(aStack, aBlock.getStateFromMeta(aMeta == -1 ? 0 : aMeta));
     }
+
+	@Override
+	public boolean onBlockDestroyed(ItemStack aStack, World aWorld, net.minecraft.block.state.IBlockState state, net.minecraft.util.math.BlockPos pos, EntityLivingBase aPlayer) {
+		GT_Utility.sendSoundToPlayers(aWorld, mBlockBreakSound, mBlockBreakSoundStrength, -1, pos.getX(), pos.getY(), pos.getZ());
+		checkEnchantmentEffects(aStack);
+		if (mToolStrength > 1 && state.getBlockHardness(aWorld, pos) != 0.0F) {
+			GT_ModHandler.damageOrDechargeItem(aStack, getDamagePerBlockBreak(), mEUperBrokenBlock < 0 ? getDamagePerBlockBreak() * 1000 : mEUperBrokenBlock, aPlayer);
+			checkEnchantmentEffects(aStack);
+		}
+		return true;
+	}
     
     public final boolean onBlockDestroyed(ItemStack aStack, World aWorld, Block aBlock, int aX, int aY, int aZ, EntityLivingBase aPlayer) {
-		GT_Utility.sendSoundToPlayers(aWorld, mBlockBreakSound, mBlockBreakSoundStrength, -1, aX, aY, aZ);
-		checkEnchantmentEffects(aStack);
-		if (mToolStrength > 1 && aBlock.getBlockHardness(aWorld.getBlockState(new net.minecraft.util.math.BlockPos(aX, aY, aZ)), aWorld, new net.minecraft.util.math.BlockPos(aX, aY, aZ)) != 0.0) {
-        	GT_ModHandler.damageOrDechargeItem(aStack, getDamagePerBlockBreak(), mEUperBrokenBlock < 0 ? getDamagePerBlockBreak() * 1000 : mEUperBrokenBlock, aPlayer);
-    		checkEnchantmentEffects(aStack);
-        }
-        return true;
+		return onBlockDestroyed(aStack, aWorld, aWorld.getBlockState(new net.minecraft.util.math.BlockPos(aX, aY, aZ)), new net.minecraft.util.math.BlockPos(aX, aY, aZ), aPlayer);
     }
     
     public final boolean doesContainerItemLeaveCraftingGrid(ItemStack aStack) {
