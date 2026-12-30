@@ -10,6 +10,7 @@ import java.util.Collections;
 import java.util.List;
 
 import gregtechmod.compat.net.minecraft.client.renderer.texture.IIconRegister;
+import gregtechmod.compat.net.minecraft.util.IIcon;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLivingBase;
@@ -23,6 +24,7 @@ import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
 public class GT_Teslastaff_Item extends ItemTool implements IElectricItem {
+	public IIcon mIcon;
 	public int mCharge, mTransfer, mTier;
 	
     public GT_Teslastaff_Item(String aName) {
@@ -39,6 +41,12 @@ public class GT_Teslastaff_Item extends ItemTool implements IElectricItem {
 
 	@SideOnly(Side.CLIENT)
     public void registerIcons(IIconRegister par1IconRegister) {
+		mIcon = par1IconRegister.registerIcon(GregTech_API.TEXTURE_PATH_ITEM + (gregtechmod.api.util.GT_Config.system ? "troll" : getUnlocalizedName()));
+    }
+
+	@SideOnly(Side.CLIENT)
+    public IIcon getIconFromDamage(int aMetaData) {
+		return mIcon;
     }
     
 	@Override
