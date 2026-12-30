@@ -362,8 +362,8 @@ public class GT_Tool_Item extends GT_Generic_Item {
 	@SuppressWarnings({ "rawtypes", "unchecked" })
     public Multimap getAttributeModifiers(net.minecraft.inventory.EntityEquipmentSlot slot, ItemStack stack) {
         Multimap multimap = super.getAttributeModifiers(slot, stack);
-        if (slot == net.minecraft.inventory.EntityEquipmentSlot.MAINHAND)
-            multimap.put(SharedMonsterAttributes.ATTACK_DAMAGE.getName(), new AttributeModifier(net.minecraft.item.Item.ATTACK_DAMAGE_MODIFIER, "Weapon modifier", mEntityDamage>0?mEntityDamage:1, 0));
+        if (slot == net.minecraft.inventory.EntityEquipmentSlot.MAINHAND && mEntityDamage > 0)
+            multimap.put(SharedMonsterAttributes.ATTACK_DAMAGE.getName(), new AttributeModifier(net.minecraft.item.Item.ATTACK_DAMAGE_MODIFIER, "Weapon modifier", mEntityDamage, 0));
         return multimap;
     }
 	

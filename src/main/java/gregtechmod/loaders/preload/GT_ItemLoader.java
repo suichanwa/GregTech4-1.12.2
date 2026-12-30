@@ -337,10 +337,10 @@ public class GT_ItemLoader implements Runnable {
 		
 		GT_Items.Tool_Crowbar_Iron.set((GregTech_API.sItemList[64] = GregTech_API.constructCrowbarItem("GT_Crowbar", 256, 6)));
 	    GT_Items.Tool_Screwdriver_Iron.set((GregTech_API.sItemList[65] = new GT_Screwdriver_Item("GT_Screwdriver", 256, 4, -1)));
-	    GT_Items.Tool_Wrench_Steel.set((GregTech_API.sItemList[66] = GregTech_API.constructWrenchItem("GT_Wrench_Steel", 1280, 8, -1)));
-	    GT_Items.Tool_Wrench_Iron.set((GregTech_API.sItemList[67] = GregTech_API.constructWrenchItem("GT_Wrench_Iron", 128, 4, -1)));
-	    GT_Items.Tool_Wrench_TungstenSteel.set((GregTech_API.sItemList[68] = GregTech_API.constructWrenchItem("GT_Wrench_TungstenSteel", 5120, 10, -1)));
-	    GT_Items.Tool_Wrench_Bronze.set((GregTech_API.sItemList[69] = GregTech_API.constructWrenchItem("GT_Wrench_Bronze", 256, 6, -1)));
+	    GT_Items.Tool_Wrench_Steel.set((GregTech_API.sItemList[66] = GregTech_API.constructWrenchItem("GT_Wrench_Steel", 1280, 0, -1)));
+	    GT_Items.Tool_Wrench_Iron.set((GregTech_API.sItemList[67] = GregTech_API.constructWrenchItem("GT_Wrench_Iron", 128, 0, -1)));
+	    GT_Items.Tool_Wrench_TungstenSteel.set((GregTech_API.sItemList[68] = GregTech_API.constructWrenchItem("GT_Wrench_TungstenSteel", 5120, 0, -1)));
+	    GT_Items.Tool_Wrench_Bronze.set((GregTech_API.sItemList[69] = GregTech_API.constructWrenchItem("GT_Wrench_Bronze", 256, 0, -1)));
 	    GT_Items.Tool_Wrench_Electric.set((GregTech_API.sItemList[70] = GregTech_API.constructElectricWrenchItem("GT_Wrench_Electric", 16, 0, 112)));
 	    GT_Items.Tool_Wrench_Advanced.set((GregTech_API.sItemList[71] = GregTech_API.constructElectricWrenchItem("GT_Wrench_Advanced", 128, 0, 113)));
 	    GT_Items.Tool_Hammer_Rubber.set((GregTech_API.sItemList[72] = new GT_SoftHammer_Item("GT_Hammer_Rubber", 128, 4)));

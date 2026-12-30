@@ -155,7 +155,7 @@ public class GT_Wrench_Item extends GT_Tool_Item {
 		    	}
 	    		return true;
 	    	}
-	    	if (aBlock == Blocks.PUMPKIN || aBlock == Blocks.LIT_PUMPKIN || aBlock == Blocks.FURNACE || aBlock == Blocks.LIT_PUMPKIN || aBlock == Blocks.CHEST || aBlock == Blocks.TRAPPED_CHEST) {
+	    	if (aBlock == Blocks.PUMPKIN || aBlock == Blocks.LIT_PUMPKIN || aBlock == Blocks.FURNACE || aBlock == Blocks.LIT_FURNACE || aBlock == Blocks.CHEST || aBlock == Blocks.TRAPPED_CHEST) {
 				if (aTargetSide > 1 && GT_ModHandler.damageOrDechargeItem(aStack, 1, 1000, aPlayer)) {
 					aWorld.setBlockState(new net.minecraft.util.math.BlockPos(aX, aY, aZ), aWorld.getBlockState(new net.minecraft.util.math.BlockPos(aX, aY, aZ)).getBlock().getStateFromMeta(aTargetSide), 3);
 					GT_Utility.sendSoundToPlayers(aWorld, GregTech_API.sSoundList.get(100), 1.0F, -1, aX, aY, aZ);
@@ -171,11 +171,15 @@ public class GT_Wrench_Item extends GT_Tool_Item {
 	    	}
     	}
     	
-    	if (Arrays.asList(aBlock.getValidRotations(aWorld, new net.minecraft.util.math.BlockPos(aX, aY, aZ))).contains(ForgeDirection.getOrientation(aTargetSide))) {
+    	net.minecraft.util.math.BlockPos pos = new net.minecraft.util.math.BlockPos(aX, aY, aZ);
+    	net.minecraft.util.EnumFacing targetFacing = ForgeDirection.getOrientation(aTargetSide).getFacing();
+    	net.minecraft.util.EnumFacing[] validRotations = aBlock.getValidRotations(aWorld, pos);
+    	if (targetFacing != null && validRotations != null && Arrays.asList(validRotations).contains(targetFacing)) {
     		if (!GT_ModHandler.isElectricItem(aStack) || GT_ModHandler.canUseElectricItem(aStack, 1000)) {
-    			if (ForgeDirection.getOrientation(aTargetSide).getFacing() != null && aBlock.rotateBlock(aWorld, new net.minecraft.util.math.BlockPos(aX, aY, aZ), ForgeDirection.getOrientation(aTargetSide).getFacing())) {
+    			if (aBlock.rotateBlock(aWorld, pos, targetFacing)) {
     				GT_ModHandler.damageOrDechargeItem(aStack, 1, 1000, aPlayer);
     				GT_Utility.sendSoundToPlayers(aWorld, GregTech_API.sSoundList.get(100), 1.0F, -1, aX, aY, aZ);
+    				return true;
     			}
     		}
     	}
