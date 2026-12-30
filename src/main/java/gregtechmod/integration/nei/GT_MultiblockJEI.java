@@ -28,6 +28,8 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import org.lwjgl.opengl.GL11;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.TextFormatting;
 
 /**
@@ -36,8 +38,9 @@ import net.minecraft.util.text.TextFormatting;
  */
 public final class GT_MultiblockJEI {
 	public static final String UID = "gregtech_addon.multiblocks";
-	private static final int WIDTH = 166;
+	private static final int WIDTH = 156;
 	private static final int HEIGHT = 148;
+	private static final ResourceLocation TAB_ICON = new ResourceLocation("gregtech_addon", "textures/gui/multiblock_icon.png");
 
 	private GT_MultiblockJEI() {}
 
@@ -372,16 +375,16 @@ public final class GT_MultiblockJEI {
 
 		@Override
 		public boolean handleClick(Minecraft minecraft, int mouseX, int mouseY, int mouseButton) {
-			if (mouseY >= 92 && mouseY <= 104) {
+			if (mouseY >= 92 && mouseY <= 105) {
 				if (mouseX >= 4 && mouseX <= 22) {
 					layer = (layer <= -1) ? def.layers() - 1 : layer - 1;
 					return true;
 				}
-				if (mouseX >= 25 && mouseX <= 50) {
+				if (mouseX >= 25 && mouseX <= 51) {
 					layer = -1;
 					return true;
 				}
-				if (mouseX >= 53 && mouseX <= 71) {
+				if (mouseX >= 54 && mouseX <= 72) {
 					layer = (layer >= def.layers() - 1) ? -1 : layer + 1;
 					return true;
 				}
@@ -393,25 +396,27 @@ public final class GT_MultiblockJEI {
 		public void drawInfo(Minecraft mc, int recipeWidth, int recipeHeight, int mouseX, int mouseY) {
 			FontRenderer font = mc.fontRenderer;
 			// Title
-			font.drawString(TextFormatting.DARK_GRAY + def.name, 4, 2, 0xFF202020);
+			font.drawString(def.name, 4, 2, 0xFF202020);
 			// Preview box
-			Gui.drawRect(3, 13, WIDTH - 3, 90, 0xFF262626);
-			Gui.drawRect(4, 14, WIDTH - 4, 89, 0xFF3A3A3A);
+			Gui.drawRect(3, 13, WIDTH - 3, 90, 0xFF1F1F1F);
+			Gui.drawRect(4, 14, WIDTH - 4, 89, 0xFF353535);
 
-			// Compute isometric bounding box & auto-scale
+			// Compute tight isometric bounding box & auto-scale
 			int spanX = Math.max(1, def.maxX - def.minX + 1);
 			int spanZ = Math.max(1, def.maxZ - def.minZ + 1);
 			int spanY = Math.max(1, def.maxY - def.minY + 1);
-			double isoW = (spanX + spanZ) * 8.0D;
-			double isoH = (spanX + spanZ) * 4.0D + spanY * 8.5D;
-			double scale = Math.min(1.0D, Math.min(146.0D / (isoW + 16.0D), 66.0D / (isoH + 16.0D)));
-			if (spanX >= 10) scale = Math.min(scale, 0.48D);
+			final double stepX = 6.5D;
+			final double stepY = 7.8D;
+			double isoW = (spanX + spanZ) * stepX;
+			double isoH = (spanX + spanZ) * (stepX * 0.5D) + spanY * stepY;
+			double scale = Math.min(1.0D, Math.min((WIDTH - 24.0D) / (isoW + 12.0D), 66.0D / (isoH + 12.0D)));
+			if (spanX >= 10) scale = Math.min(scale, 0.46D);
 
 			double midX = (def.minX + def.maxX) * 0.5D;
 			double midY = (def.minY + def.maxY) * 0.5D;
 			double midZ = (def.minZ + def.maxZ) * 0.5D;
 			double cx = WIDTH * 0.5D;
-			double cy = 51.0D;
+			double cy = 52.0D;
 
 			RenderHelper.enableGUIStandardItemLighting();
 			GlStateManager.pushMatrix();
@@ -426,10 +431,11 @@ public final class GT_MultiblockJEI {
 				double rx = e.x - midX;
 				double ry = e.y - midY;
 				double rz = e.z - midZ;
-				double sx = cx + (rx - rz) * 8.0D * scale - 8.0D * scale;
-				double sy = cy + (rx + rz) * 4.0D * scale - ry * 8.5D * scale - 8.0D * scale;
+				double sx = cx + (rx - rz) * stepX * scale - 8.0D * scale;
+				double sy = cy + (rx + rz) * (stepX * 0.5D) * scale - ry * stepY * scale - 8.0D * scale;
+				GL11.glClear(GL11.GL_DEPTH_BUFFER_BIT);
 				GlStateManager.pushMatrix();
-				GlStateManager.translate(sx, sy, 10.0D + (e.x + e.z) * 2.0D + e.y * 0.5D);
+				GlStateManager.translate(sx, sy, 100.0D);
 				GlStateManager.scale(scale, scale, scale);
 				mc.getRenderItem().renderItemIntoGUI(e.stack, 0, 0);
 				GlStateManager.popMatrix();
@@ -440,31 +446,44 @@ public final class GT_MultiblockJEI {
 			GlStateManager.popMatrix();
 			RenderHelper.disableStandardItemLighting();
 
-			// Layer buttons
-			drawBtn(font, 4, 92, 18, 12, "<");
-			drawBtn(font, 25, 92, 25, 12, "All");
-			drawBtn(font, 53, 92, 18, 12, ">");
+			// Beveled layer buttons with hover + active states
+			boolean hPrev = mouseY >= 92 && mouseY <= 105 && mouseX >= 4 && mouseX <= 22;
+			boolean hAll  = mouseY >= 92 && mouseY <= 105 && mouseX >= 25 && mouseX <= 51;
+			boolean hNext = mouseY >= 92 && mouseY <= 105 && mouseX >= 54 && mouseX <= 72;
+			drawBtn(font, 4, 92, 18, 13, "<", hPrev, false);
+			drawBtn(font, 25, 92, 26, 13, "All", hAll, layer < 0);
+			drawBtn(font, 54, 92, 18, 13, ">", hNext, false);
 			String label = layer < 0 ? ("All (" + def.layers() + "L)") : ("Layer " + (layer + 1) + "/" + def.layers());
-			font.drawString(label, 76, 94, 0xFF404040);
+			font.drawString(label, 76, 95, 0xFF333333);
 
-			// Notes
-			font.drawString(def.note1, 4, 106, 0xFF404040);
-			font.drawString(def.note2, 4, 115, 0xFF606060);
+			// Notes scaled slightly so they never touch HEI scroll buttons
+			GlStateManager.pushMatrix();
+			GlStateManager.scale(0.8F, 0.8F, 1.0F);
+			font.drawString(def.note1, 5, 135, 0xFF333333);
+			font.drawString(def.note2, 5, 146, 0xFF555555);
+			GlStateManager.popMatrix();
 
 			// BOM slot frames
 			int maxSlots = Math.min(8, def.bom.size());
 			for (int i = 0; i < maxSlots; i++) {
-				int sx = 3 + i * 20;
-				Gui.drawRect(sx, 127, sx + 18, 145, 0xFF555555);
+				int sx = 3 + i * 19;
+				Gui.drawRect(sx, 127, sx + 18, 145, 0xFF373737);
+				Gui.drawRect(sx + 1, 128, sx + 18, 145, 0xFFFFFFFF);
 				Gui.drawRect(sx + 1, 128, sx + 17, 144, 0xFF8B8B8B);
 			}
 		}
 
-		private static void drawBtn(FontRenderer font, int x, int y, int w, int h, String txt) {
-			Gui.drawRect(x, y, x + w, y + h, 0xFF555555);
-			Gui.drawRect(x + 1, y + 1, x + w - 1, y + h - 1, 0xFFC6C6C6);
+		private static void drawBtn(FontRenderer font, int x, int y, int w, int h, String txt, boolean hover, boolean active) {
+			int face = active ? 0xFF9FB8D0 : (hover ? 0xFFDADADA : 0xFFC6C6C6);
+			Gui.drawRect(x, y, x + w, y + h, 0xFF373737);
+			Gui.drawRect(x + 1, y + 1, x + w - 1, y + h - 1, face);
+			// Bevel highlight (top/left) and shadow (bottom/right)
+			Gui.drawRect(x + 1, y + 1, x + w - 2, y + 2, 0xFFF2F2F2);
+			Gui.drawRect(x + 1, y + 1, x + 2, y + h - 2, 0xFFF2F2F2);
+			Gui.drawRect(x + 2, y + h - 2, x + w - 1, y + h - 1, 0xFF6E6E6E);
+			Gui.drawRect(x + w - 2, y + 2, x + w - 1, y + h - 1, 0xFF6E6E6E);
 			int tw = font.getStringWidth(txt);
-			font.drawString(txt, x + (w - tw) / 2, y + 2, 0xFF202020);
+			font.drawString(txt, x + (w - tw) / 2, y + (h - 7) / 2, 0xFF202020);
 		}
 	}
 
@@ -475,8 +494,7 @@ public final class GT_MultiblockJEI {
 
 		Category(IGuiHelper gui) {
 			this.background = gui.createBlankDrawable(WIDTH, HEIGHT);
-			ItemStack ibf = machineStack(29, 1);
-			this.icon = ibf.isEmpty() ? null : gui.createDrawableIngredient(ibf);
+			this.icon = gui.drawableBuilder(TAB_ICON, 0, 0, 16, 16).setTextureSize(16, 16).build();
 			String key = I18n.format("nei.multiblocks");
 			this.title = key.equals("nei.multiblocks") ? "Multiblock Structures" : key;
 		}
@@ -492,7 +510,7 @@ public final class GT_MultiblockJEI {
 			IGuiItemStackGroup items = recipeLayout.getItemStacks();
 			int maxSlots = Math.min(8, wrapper.def.bom.size());
 			for (int i = 0; i < maxSlots; i++) {
-				int x = 4 + i * 20;
+				int x = 4 + i * 19;
 				int y = 128;
 				items.init(i, true, x, y);
 				items.set(i, wrapper.def.bom.get(i));
