@@ -387,6 +387,13 @@ public class GT_JEIPlugin implements IModPlugin {
 		return NumberFormat.getIntegerInstance(Locale.US).format(value);
 	}
 
+	private static String fmtTime(int ticks) {
+		String s = String.format(Locale.US, "%.2f", ticks / 20.0D);
+		if (s.endsWith(".00")) return s.substring(0, s.length() - 3);
+		if (s.endsWith("0")) return s.substring(0, s.length() - 1);
+		return s;
+	}
+
 	public static final class GTRecipe implements IRecipeWrapper {
 		final Recipe recipe;
 		final Layout layout;
@@ -426,7 +433,7 @@ public class GT_JEIPlugin implements IModPlugin {
 			int eut = recipe.getEUt();
 			int dur = recipe.getDuration();
 			long total = (long) Math.abs(eut) * dur;
-			String timeStr = String.format(Locale.US, "%.2f", dur / 20.0D);
+			String timeStr = fmtTime(dur);
 
 			if (layout.isFuel) {
 				long eu = total > 0 ? total : Math.abs(eut);
