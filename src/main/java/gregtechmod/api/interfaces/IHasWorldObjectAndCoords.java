@@ -14,7 +14,13 @@ import gregtechmod.compat.net.minecraftforge.fluids.IFluidHandler;
  * This is a bunch of Functions my TileEntities provide, to make life much easier, and to get rid of internal TileEntity stuff.
  */
 public interface IHasWorldObjectAndCoords {
-	public World getWorld();
+	/**
+	 * Default bridge so reobfJar renaming TileEntity.getWorld() to func_145831_w()
+	 * does not cause AbstractMethodError when callers invoke getWorld() on this interface.
+	 */
+	public default World getWorld() {
+		return this instanceof TileEntity ? ((TileEntity) this).getWorld() : null;
+	}
 	public int getXCoord();
 	public short getYCoord();
 	public int getZCoord();
