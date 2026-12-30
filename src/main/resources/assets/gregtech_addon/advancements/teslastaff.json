@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "item": "gregtech_addon:teslastaff"
+    },
+    "title": {
+      "translate": "advancement.gregtech_addon.teslastaff.title"
+    },
+    "description": {
+      "translate": "advancement.gregtech_addon.teslastaff.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "gregtech_addon:teslastaff"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ],
+  "parent": "gregtech_addon:fusion_computer"
+}

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "item": "gregtech_addon:dataorb"
+    },
+    "title": {
+      "translate": "advancement.gregtech_addon.data_orb.title"
+    },
+    "description": {
+      "translate": "advancement.gregtech_addon.data_orb.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "gregtech_addon:dataorb"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ],
+  "parent": "gregtech_addon:assembler"
+}

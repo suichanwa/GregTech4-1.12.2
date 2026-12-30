@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "item": "gregtech_addon:metaitem_1",
+      "data": 11084
+    },
+    "title": {
+      "translate": "advancement.gregtech_addon.iridium.title"
+    },
+    "description": {
+      "translate": "advancement.gregtech_addon.iridium.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "gregtech_addon:metaitem_1",
+            "data": 11084
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ],
+  "parent": "gregtech_addon:implosion_compressor"
+}

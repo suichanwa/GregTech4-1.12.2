@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "item": "gregtech_addon:iron_wrench"
+    },
+    "title": {
+      "translate": "advancement.gregtech_addon.root.title"
+    },
+    "description": {
+      "translate": "advancement.gregtech_addon.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "gregtech_addon:textures/blocks/tile.blockmetaid_stone1/0.png"
+  },
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "requirements": [
+    [
+      "tick"
+    ]
+  ]
+}

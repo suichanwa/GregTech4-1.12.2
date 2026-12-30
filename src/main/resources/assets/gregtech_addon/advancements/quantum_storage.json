@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "item": "gregtech_addon:machine",
+      "data": 49
+    },
+    "title": {
+      "translate": "advancement.gregtech_addon.quantum_storage.title"
+    },
+    "description": {
+      "translate": "advancement.gregtech_addon.quantum_storage.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "gregtech_addon:machine",
+            "data": 49
+          }
+        ]
+      }
+    },
+    "has_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "gregtech_addon:machine",
+            "data": 30
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_0",
+      "has_1"
+    ]
+  ],
+  "parent": "gregtech_addon:iridium"
+}

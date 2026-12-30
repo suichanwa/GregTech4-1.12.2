@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "item": "gregtech_addon:machine",
+      "data": 32
+    },
+    "title": {
+      "translate": "advancement.gregtech_addon.industrial_sawmill.title"
+    },
+    "description": {
+      "translate": "advancement.gregtech_addon.industrial_sawmill.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "gregtech_addon:machine",
+            "data": 32
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ],
+  "parent": "gregtech_addon:aluminium"
+}

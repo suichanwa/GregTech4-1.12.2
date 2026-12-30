@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "item": "gregtech_addon:machine",
+      "data": 44
+    },
+    "title": {
+      "translate": "advancement.gregtech_addon.distillation_tower.title"
+    },
+    "description": {
+      "translate": "advancement.gregtech_addon.distillation_tower.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "gregtech_addon:machine",
+            "data": 44
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ],
+  "parent": "gregtech_addon:stainless_steel"
+}

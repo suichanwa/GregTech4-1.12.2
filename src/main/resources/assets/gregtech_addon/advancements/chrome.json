@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "item": "gregtech_addon:metaitem_1",
+      "data": 11030
+    },
+    "title": {
+      "translate": "advancement.gregtech_addon.chrome.title"
+    },
+    "description": {
+      "translate": "advancement.gregtech_addon.chrome.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "gregtech_addon:metaitem_1",
+            "data": 11030
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ],
+  "parent": "gregtech_addon:electrolyzer"
+}
