@@ -27,7 +27,8 @@ public class GT_CoreMod implements IFMLLoadingPlugin {
 		// The 1.7 transformers target IC2 2.2 class shapes and stay unloaded.
 		return new String[] {
 				"gregtechmod.common.asm.GT_MaxSourceTierTransformer",
-				"gregtechmod.common.asm.GT_JeiAdvancedHandlerTransformer"
+				"gregtechmod.common.asm.GT_JeiAdvancedHandlerTransformer",
+				"gregtechmod.common.asm.GT_JeiRecipeFocusTransformer"
 		};
 	}
 

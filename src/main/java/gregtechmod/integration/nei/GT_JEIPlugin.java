@@ -38,8 +38,10 @@ import gregtechmod.common.gui.GT_GUIContainer_ImplosionCompressor;
 import gregtechmod.common.gui.GT_GUIContainer_Sawmill;
 import gregtechmod.common.gui.GT_GUIContainer_VacuumFreezer;
 import mezz.jei.api.IGuiHelper;
+import mezz.jei.api.IJeiRuntime;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.IModRegistry;
+import mezz.jei.api.ISubtypeRegistry;
 import mezz.jei.api.JEIPlugin;
 import mezz.jei.api.gui.IDrawable;
 import mezz.jei.api.gui.IDrawableAnimated;
@@ -56,6 +58,7 @@ import mezz.jei.api.recipe.VanillaRecipeCategoryUid;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.resources.I18n;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.TextFormatting;
@@ -78,6 +81,7 @@ public class GT_JEIPlugin implements IModPlugin {
 
 	private static void addCatalysts(IModRegistry registry, String uid, int... ids) {
 		for (int id : ids) {
+			GT_MachineRecipeFocus.bind(id, uid);
 			ItemStack cat = machineStack(id);
 			if (!cat.isEmpty()) registry.addRecipeCatalyst(cat, uid);
 		}
@@ -88,6 +92,25 @@ public class GT_JEIPlugin implements IModPlugin {
 			return GregTech_API.mMetaTileList[id].getStackForm(1);
 		}
 		return ItemStack.EMPTY;
+	}
+
+	@Override
+	public void onRuntimeAvailable(IJeiRuntime runtime) {
+		if (runtime != null) GT_MachineRecipeFocus.setRegistry(runtime.getRecipeRegistry());
+	}
+
+	@Override
+	public void registerItemSubtypes(ISubtypeRegistry subtypeRegistry) {
+		if (GregTech_API.sBlockList == null || GregTech_API.sBlockList.length < 2 || GregTech_API.sBlockList[1] == null) return;
+		Item machine = Item.getItemFromBlock(GregTech_API.sBlockList[1]);
+		if (machine == null) return;
+		// One item, many metas. Without this, JEI treats every machine as the same ingredient.
+		subtypeRegistry.registerSubtypeInterpreter(machine, new ISubtypeRegistry.ISubtypeInterpreter() {
+			@Override
+			public String apply(ItemStack stack) {
+				return Integer.toString(stack.getItemDamage());
+			}
+		});
 	}
 
 	@Override
@@ -119,6 +142,7 @@ public class GT_JEIPlugin implements IModPlugin {
 			Layout layout = LAYOUTS.get(handler.name);
 			if (layout != null) {
 				for (int id : layout.catalystIds) {
+					GT_MachineRecipeFocus.bind(id, uid);
 					ItemStack cat = machineStack(id);
 					if (!cat.isEmpty()) registry.addRecipeCatalyst(cat, uid);
 				}
