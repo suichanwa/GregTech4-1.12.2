@@ -54,9 +54,12 @@ import net.minecraftforge.client.model.IModel;
 import net.minecraftforge.client.model.ItemLayerModel;
 import net.minecraftforge.client.model.ModelLoader;
 import net.minecraftforge.client.model.ModelLoaderRegistry;
+import net.minecraftforge.client.model.PerspectiveMapWrapper;
+import net.minecraftforge.client.model.pipeline.UnpackedBakedQuad;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.model.TRSRTransformation;
 import net.minecraftforge.common.property.IExtendedBlockState;
+import net.minecraft.client.renderer.vertex.VertexFormatElement;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
@@ -86,6 +89,32 @@ public final class GT_ModelEvents {
 		new ItemTransformVec3f(new Vector3f(30F, 225F, 0F), new Vector3f(0F, 0F, 0F), new Vector3f(0.625F, 0.625F, 0.625F)),      // gui
 		new ItemTransformVec3f(new Vector3f(0F, 0F, 0F), new Vector3f(0F, 0.1875F, 0F), new Vector3f(0.25F, 0.25F, 0.25F)),       // ground
 		new ItemTransformVec3f(new Vector3f(0F, 0F, 0F), new Vector3f(0F, 0F, 0F), new Vector3f(0.5F, 0.5F, 0.5F))                // fixed
+	);
+
+	// Standard vanilla 1.12.2 item/generated.json camera transforms.
+	@SuppressWarnings("deprecation")
+	static final ItemCameraTransforms GENERATED_TRANSFORMS = new ItemCameraTransforms(
+		new ItemTransformVec3f(new Vector3f(0F, 0F, 0F), new Vector3f(0F, 0.1875F, 0.0625F), new Vector3f(0.55F, 0.55F, 0.55F)),            // thirdperson_left
+		new ItemTransformVec3f(new Vector3f(0F, 0F, 0F), new Vector3f(0F, 0.1875F, 0.0625F), new Vector3f(0.55F, 0.55F, 0.55F)),            // thirdperson_right
+		new ItemTransformVec3f(new Vector3f(0F, 90F, -25F), new Vector3f(0.070625F, 0.2F, 0.070625F), new Vector3f(0.68F, 0.68F, 0.68F)),   // firstperson_left
+		new ItemTransformVec3f(new Vector3f(0F, -90F, 25F), new Vector3f(0.070625F, 0.2F, 0.070625F), new Vector3f(0.68F, 0.68F, 0.68F)),   // firstperson_right
+		new ItemTransformVec3f(new Vector3f(0F, 180F, 0F), new Vector3f(0F, 0.8125F, 0.4375F), new Vector3f(1F, 1F, 1F)),                 // head
+		ItemTransformVec3f.DEFAULT,                                                                                                           // gui
+		new ItemTransformVec3f(new Vector3f(0F, 0F, 0F), new Vector3f(0F, 0.125F, 0F), new Vector3f(0.5F, 0.5F, 0.5F)),                     // ground
+		new ItemTransformVec3f(new Vector3f(0F, 180F, 0F), new Vector3f(0F, 0F, 0F), new Vector3f(1F, 1F, 1F))                            // fixed
+	);
+
+	// Standard vanilla 1.12.2 item/handheld.json camera transforms.
+	@SuppressWarnings("deprecation")
+	static final ItemCameraTransforms HANDHELD_TRANSFORMS = new ItemCameraTransforms(
+		new ItemTransformVec3f(new Vector3f(0F, 90F, -55F), new Vector3f(0F, 0.25F, 0.03125F), new Vector3f(0.85F, 0.85F, 0.85F)),          // thirdperson_left
+		new ItemTransformVec3f(new Vector3f(0F, -90F, 55F), new Vector3f(0F, 0.25F, 0.03125F), new Vector3f(0.85F, 0.85F, 0.85F)),          // thirdperson_right
+		new ItemTransformVec3f(new Vector3f(0F, 90F, -25F), new Vector3f(0.070625F, 0.2F, 0.070625F), new Vector3f(0.68F, 0.68F, 0.68F)),   // firstperson_left
+		new ItemTransformVec3f(new Vector3f(0F, -90F, 25F), new Vector3f(0.070625F, 0.2F, 0.070625F), new Vector3f(0.68F, 0.68F, 0.68F)),   // firstperson_right
+		new ItemTransformVec3f(new Vector3f(0F, 180F, 0F), new Vector3f(0F, 0.8125F, 0.4375F), new Vector3f(1F, 1F, 1F)),                 // head
+		ItemTransformVec3f.DEFAULT,                                                                                                           // gui
+		new ItemTransformVec3f(new Vector3f(0F, 0F, 0F), new Vector3f(0F, 0.125F, 0F), new Vector3f(0.5F, 0.5F, 0.5F)),                     // ground
+		new ItemTransformVec3f(new Vector3f(0F, 180F, 0F), new Vector3f(0F, 0F, 0F), new Vector3f(1F, 1F, 1F))                            // fixed
 	);
 
 	private GT_ModelEvents() {}
@@ -129,9 +158,17 @@ public final class GT_ModelEvents {
 		event.getItemColors().registerItemColorHandler(new IItemColor() {
 			@Override
 			public int colorMultiplier(ItemStack stack, int tintIndex) {
-				if (tintIndex != 0 || !(stack.getItem() instanceof GT_MetaGenerated_Item)) return 0xFFFFFF;
+				if (!(stack.getItem() instanceof GT_MetaGenerated_Item)) return 0xFFFFFF;
 				if (stack.getMetadata() < 0 || stack.getMetadata() >= 32000) return 0xFFFFFF;
-				if (GT_Utility.getFluidForFilledItem(stack) != null) return 0xFFFFFF;
+				FluidStack fluid = GT_Utility.getFluidForFilledItem(stack);
+				if (fluid != null && fluid.getFluid() != null) {
+					if (tintIndex == 1) {
+						int color = fluid.getFluid().getColor(fluid) & 0xFFFFFF;
+						return color != 0 ? color : 0xFFFFFF;
+					}
+					return 0xFFFFFF;
+				}
+				if (tintIndex != 0) return 0xFFFFFF;
 				short[] rgb = ((GT_MetaGenerated_Item) stack.getItem()).getRGBa(stack);
 				if (rgb == null || rgb.length < 3) return 0xFFFFFF;
 				return ((rgb[0] & 255) << 16) | ((rgb[1] & 255) << 8) | (rgb[2] & 255);
@@ -144,8 +181,12 @@ public final class GT_ModelEvents {
 		if (event.getMap() != Minecraft.getMinecraft().getTextureMapBlocks()) return;
 		GT_IconRegister blocks = new GT_IconRegister(event.getMap(), false);
 		GT_IconRegister items = new GT_IconRegister(event.getMap(), true);
-		for (Block block : Block.REGISTRY) invokeRegister(block, "registerBlockIcons", blocks);
-		for (Item item : Item.REGISTRY) invokeRegister(item, "registerIcons", items);
+		for (Block block : Block.REGISTRY) {
+			if (block.getClass().getName().startsWith("gregtechmod.")) invokeRegister(block, "registerBlockIcons", blocks);
+		}
+		for (Item item : Item.REGISTRY) {
+			if (item.getClass().getName().startsWith("gregtechmod.")) invokeRegister(item, "registerIcons", items);
+		}
 		GT_Mod.logger.info("GT4 phase6 sprites blocks={}/{} items={}/{}", blocks.filesPresent, blocks.registered, items.filesPresent, items.registered);
 	}
 
@@ -175,21 +216,75 @@ public final class GT_ModelEvents {
 		int meta = stack.getMetadata();
 		if (meta < 0 || meta >= 32000) return layers;
 		GT_MetaGenerated_Item item = (GT_MetaGenerated_Item) stack.getItem();
-		FluidStack fluid = GT_Utility.getFluidForFilledItem(stack);
-		if (fluid != null && fluid.getFluid() != null) {
-			ResourceLocation still = fluid.getFluid().getStill(fluid);
-			if (still != null) {
-				TextureAtlasSprite sprite = Minecraft.getMinecraft().getTextureMapBlocks().getAtlasSprite(still.toString());
-				TextureAtlasSprite missing = Minecraft.getMinecraft().getTextureMapBlocks().getMissingSprite();
-				if (sprite != null && sprite != missing) layers.add(new GT_SpriteIcon(still.toString(), still, sprite, true));
-			}
-		}
 		IIconContainer container = item.getIconContainer(meta);
 		if (container != null && container.getOverlayIcon() instanceof GT_SpriteIcon) {
 			GT_SpriteIcon overlay = (GT_SpriteIcon) container.getOverlayIcon();
 			if (overlay.sprite != null) layers.add(overlay);
 		}
 		return layers;
+	}
+
+	private static void putItemVertex(UnpackedBakedQuad.Builder builder, float x, float y, float z, float u, float v, float nx, float ny, float nz) {
+		for (int e = 0; e < DefaultVertexFormats.ITEM.getElementCount(); e++) {
+			VertexFormatElement elem = DefaultVertexFormats.ITEM.getElement(e);
+			switch (elem.getUsage()) {
+				case POSITION: builder.put(e, x, y, z, 1F); break;
+				case COLOR: builder.put(e, 1F, 1F, 1F, 1F); break;
+				case UV:
+					if (elem.getIndex() == 0) builder.put(e, u, v, 0F, 1F);
+					else builder.put(e);
+					break;
+				case NORMAL: builder.put(e, nx, ny, nz, 0F); break;
+				default: builder.put(e); break;
+			}
+		}
+	}
+
+	private static BakedQuad makeCellFluidQuad(TextureAtlasSprite sprite, EnumFacing face) {
+		UnpackedBakedQuad.Builder builder = new UnpackedBakedQuad.Builder(DefaultVertexFormats.ITEM);
+		builder.setQuadTint(1);
+		builder.setQuadOrientation(face);
+		builder.setTexture(sprite);
+		builder.setApplyDiffuseLighting(false);
+		float x0 = 7F / 16F, x1 = 9F / 16F;
+		float y0 = 3F / 16F, y1 = 13F / 16F;
+		float z0 = 7.6F / 16F, z1 = 8.4F / 16F;
+		float u0 = sprite.getInterpolatedU(7D), u1 = sprite.getInterpolatedU(9D);
+		float v0 = sprite.getInterpolatedV(3D), v1 = sprite.getInterpolatedV(13D);
+		if (face == EnumFacing.SOUTH) {
+			putItemVertex(builder, x0, y1, z1, u0, v0, 0F, 0F, 1F);
+			putItemVertex(builder, x0, y0, z1, u0, v1, 0F, 0F, 1F);
+			putItemVertex(builder, x1, y0, z1, u1, v1, 0F, 0F, 1F);
+			putItemVertex(builder, x1, y1, z1, u1, v0, 0F, 0F, 1F);
+		} else {
+			putItemVertex(builder, x1, y1, z0, u0, v0, 0F, 0F, -1F);
+			putItemVertex(builder, x1, y0, z0, u0, v1, 0F, 0F, -1F);
+			putItemVertex(builder, x0, y0, z0, u1, v1, 0F, 0F, -1F);
+			putItemVertex(builder, x0, y1, z0, u1, v0, 0F, 0F, -1F);
+		}
+		return builder.build();
+	}
+
+	private static IBakedModel bakeFilledCellModel(final GT_SpriteIcon overlay, ResourceLocation stillLoc, TextureAtlasSprite fluidSprite, boolean handheld) {
+		String key = "cell:" + overlay.location + "|" + stillLoc + "|" + (handheld ? "h" : "g");
+		IBakedModel cached = ITEM_CACHE.get(key);
+		if (cached != null) return cached;
+		IBakedModel shell = new ItemLayerModel(com.google.common.collect.ImmutableList.of(overlay.location))
+			.bake(TRSRTransformation.identity(), DefaultVertexFormats.ITEM, new java.util.function.Function<ResourceLocation, TextureAtlasSprite>() {
+				@Override public TextureAtlasSprite apply(ResourceLocation location) {
+					return overlay.sprite != null ? overlay.sprite : Minecraft.getMinecraft().getTextureMapBlocks().getMissingSprite();
+				}
+			});
+		List<BakedQuad> quads = new ArrayList<BakedQuad>(shell.getQuads(null, null, 0L));
+		for (EnumFacing face : EnumFacing.VALUES) {
+			quads.addAll(shell.getQuads(null, face, 0L));
+		}
+		quads.add(makeCellFluidQuad(fluidSprite, EnumFacing.NORTH));
+		quads.add(makeCellFluidQuad(fluidSprite, EnumFacing.SOUTH));
+		IBakedModel model = new BakedFlatItemModel(Collections.unmodifiableList(quads), overlay.sprite);
+		IBakedModel wrapped = new TransformedItemModel(model, handheld ? HANDHELD_TRANSFORMS : GENERATED_TRANSFORMS);
+		ITEM_CACHE.put(key, wrapped);
+		return wrapped;
 	}
 
 	public static IIcon iconOf(ItemStack stack) {
@@ -412,6 +507,49 @@ public final class GT_ModelEvents {
 		return model;
 	}
 
+	private static final class TransformedItemModel implements IBakedModel {
+		private final IBakedModel delegate;
+		private final ItemCameraTransforms transforms;
+		private final com.google.common.collect.ImmutableMap<ItemCameraTransforms.TransformType, TRSRTransformation> transformMap;
+
+		TransformedItemModel(IBakedModel delegate, ItemCameraTransforms transforms) {
+			this.delegate = delegate;
+			this.transforms = transforms;
+			this.transformMap = PerspectiveMapWrapper.getTransforms(transforms);
+		}
+
+		@Override public List<BakedQuad> getQuads(IBlockState state, EnumFacing side, long rand) { return delegate.getQuads(state, side, rand); }
+		@Override public boolean isAmbientOcclusion() { return delegate.isAmbientOcclusion(); }
+		@Override public boolean isGui3d() { return delegate.isGui3d(); }
+		@Override public boolean isBuiltInRenderer() { return delegate.isBuiltInRenderer(); }
+		@Override public TextureAtlasSprite getParticleTexture() { return delegate.getParticleTexture(); }
+		@Override public ItemCameraTransforms getItemCameraTransforms() { return transforms; }
+		@Override public ItemOverrideList getOverrides() { return ItemOverrideList.NONE; }
+
+		@Override
+		public org.apache.commons.lang3.tuple.Pair<? extends IBakedModel, javax.vecmath.Matrix4f> handlePerspective(ItemCameraTransforms.TransformType cameraTransformType) {
+			return PerspectiveMapWrapper.handlePerspective(this, transformMap, cameraTransformType);
+		}
+	}
+
+	private static final class BakedFlatItemModel implements IBakedModel {
+		private final List<BakedQuad> quads;
+		private final TextureAtlasSprite particle;
+
+		BakedFlatItemModel(List<BakedQuad> quads, TextureAtlasSprite particle) {
+			this.quads = quads;
+			this.particle = particle;
+		}
+
+		@Override public List<BakedQuad> getQuads(IBlockState state, EnumFacing side, long rand) { return side == null ? quads : Collections.<BakedQuad>emptyList(); }
+		@Override public boolean isAmbientOcclusion() { return false; }
+		@Override public boolean isGui3d() { return false; }
+		@Override public boolean isBuiltInRenderer() { return false; }
+		@Override public TextureAtlasSprite getParticleTexture() { return particle; }
+		@Override public ItemCameraTransforms getItemCameraTransforms() { return GENERATED_TRANSFORMS; }
+		@Override public ItemOverrideList getOverrides() { return ItemOverrideList.NONE; }
+	}
+
 	private static final class BakedBlockItemModel implements IBakedModel {
 		private final List<BakedQuad> quads;
 		private final TextureAtlasSprite particle;
@@ -456,9 +594,25 @@ public final class GT_ModelEvents {
 				if (stack.getItem() instanceof ItemBlock) {
 					return bakeBlockItemModel(stack);
 				}
+				boolean handheld = stack.getItem().isFull3D();
+				if (stack.getItem() instanceof GT_MetaGenerated_Item && stack.getMetadata() >= 0 && stack.getMetadata() < 32000) {
+					FluidStack fluid = GT_Utility.getFluidForFilledItem(stack);
+					if (fluid != null && fluid.getFluid() != null) {
+						ResourceLocation still = fluid.getFluid().getStill(fluid);
+						IIconContainer container = ((GT_MetaGenerated_Item) stack.getItem()).getIconContainer(stack.getMetadata());
+						if (still != null && container != null && container.getOverlayIcon() instanceof GT_SpriteIcon) {
+							GT_SpriteIcon overlay = (GT_SpriteIcon) container.getOverlayIcon();
+							TextureAtlasSprite fluidSprite = Minecraft.getMinecraft().getTextureMapBlocks().getAtlasSprite(still.toString());
+							TextureAtlasSprite missing = Minecraft.getMinecraft().getTextureMapBlocks().getMissingSprite();
+							if (overlay.sprite != null && fluidSprite != null && fluidSprite != missing) {
+								return bakeFilledCellModel(overlay, still, fluidSprite, handheld);
+							}
+						}
+					}
+				}
 				List<GT_SpriteIcon> layers = itemLayers(stack);
 				if (layers.isEmpty()) return missing();
-				StringBuilder keyBuilder = new StringBuilder();
+				StringBuilder keyBuilder = new StringBuilder(handheld ? "h:" : "g:");
 				com.google.common.collect.ImmutableList.Builder<ResourceLocation> locations = com.google.common.collect.ImmutableList.builder();
 				final Map<ResourceLocation, TextureAtlasSprite> sprites = new HashMap<ResourceLocation, TextureAtlasSprite>();
 				for (GT_SpriteIcon layer : layers) {
@@ -475,8 +629,9 @@ public final class GT_ModelEvents {
 						return sprite != null ? sprite : Minecraft.getMinecraft().getTextureMapBlocks().getMissingSprite();
 					}
 				});
-				ITEM_CACHE.put(key, baked);
-				return baked;
+				IBakedModel wrapped = new TransformedItemModel(baked, handheld ? HANDHELD_TRANSFORMS : GENERATED_TRANSFORMS);
+				ITEM_CACHE.put(key, wrapped);
+				return wrapped;
 			}
 		};
 
@@ -493,7 +648,13 @@ public final class GT_ModelEvents {
 		@Override
 		public List<BakedQuad> getQuads(IBlockState state, EnumFacing side, long rand) {
 			if (state == null) return Collections.emptyList();
-			PipeInfo pipe = (state instanceof IExtendedBlockState) ? ((IExtendedBlockState) state).getValue(GT_IconState.PIPE_INFO) : null;
+			PipeInfo pipe = null;
+			if (state instanceof IExtendedBlockState) {
+				IExtendedBlockState ext = (IExtendedBlockState) state;
+				if (ext.getUnlistedNames().contains(GT_IconState.PIPE_INFO)) {
+					pipe = ext.getValue(GT_IconState.PIPE_INFO);
+				}
+			}
 			if (pipe != null && (pipe.connections & 192) == 0) {
 				if (side != null) return Collections.emptyList();
 				List<BakedQuad> quads = new ArrayList<BakedQuad>(24);
@@ -503,8 +664,11 @@ public final class GT_ModelEvents {
 			if (side == null) return Collections.emptyList();
 			IIcon icon = null;
 			if (state instanceof IExtendedBlockState) {
-				IIcon[] icons = ((IExtendedBlockState) state).getValue(GT_IconState.ICONS);
-				if (icons != null && side.getIndex() < icons.length) icon = icons[side.getIndex()];
+				IExtendedBlockState ext = (IExtendedBlockState) state;
+				if (ext.getUnlistedNames().contains(GT_IconState.ICONS)) {
+					IIcon[] icons = ext.getValue(GT_IconState.ICONS);
+					if (icons != null && side.getIndex() < icons.length) icon = icons[side.getIndex()];
+				}
 			}
 			if (icon == null) {
 				int meta = 0;
