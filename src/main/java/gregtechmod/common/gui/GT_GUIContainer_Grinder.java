@@ -33,10 +33,12 @@ public class GT_GUIContainer_Grinder extends GT_GUIContainerMetaTile_Machine {
         
         if (mContainer != null) {
         	GT_Container_Grinder cont = (GT_Container_Grinder) mContainer;
-        	int tScale = Math.max(0, Math.min(20, (cont.mProgressTime.get()>0?1:0) + (cont.mProgressTime.get() * 20) / (cont.mMaxProgressTime.get()<1?1:cont.mMaxProgressTime.get())));
-        	if (mContainer.mProgressTime.get() > 0) drawTexturedModalRect(x + 58, y + 28, 176, 0, tScale, 11);
+        	if (cont.mMaxProgressTime.get() > 0 && cont.mProgressTime.get() > 0) {
+        		int tScale = Math.max(0, Math.min(20, 1 + (cont.mProgressTime.get() * 20) / cont.mMaxProgressTime.get()));
+        		drawTexturedModalRect(x + 58, y + 28, 176, 0, tScale, 11);
+        	}
 
-        	tScale = cont.mWaterAmount.get()/550;
+        	int tScale = cont.mWaterAmount.get()/550;
         	if (tScale > 0)
         		drawTexturedModalRect(x + 33, y + 33 + 18 - tScale, 176, 33 + 18 - tScale, 18, tScale);
         }

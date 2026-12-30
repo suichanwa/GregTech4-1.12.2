@@ -62,15 +62,19 @@ public class MachineUIPacket extends GT_Packet {
 	
 	@Override
 	public IMessage handle(MessageContext context) {
-		if (context.side == Side.CLIENT && Minecraft.getMinecraft().player != null && data != null && !data.entrySet().isEmpty()) {
-			Container opened = Minecraft.getMinecraft().player.openContainer;
-			if (opened != null && opened.windowId == this.windowId) {
-				if (opened instanceof GT_ContainerMetaTile_Machine) {
-					((GT_ContainerMetaTile_Machine) opened).processChanges(data);
-				} else if (opened instanceof GT_ContainerMetaID_Machine) {
-					((GT_ContainerMetaID_Machine ) opened).processChanges(data); // for compat
+		if (context.side == Side.CLIENT && data != null && !data.entrySet().isEmpty()) {
+			final Minecraft mc = Minecraft.getMinecraft();
+			mc.addScheduledTask(() -> {
+				if (mc.player == null) return;
+				Container opened = mc.player.openContainer;
+				if (opened != null && opened.windowId == this.windowId) {
+					if (opened instanceof GT_ContainerMetaTile_Machine) {
+						((GT_ContainerMetaTile_Machine) opened).processChanges(data);
+					} else if (opened instanceof GT_ContainerMetaID_Machine) {
+						((GT_ContainerMetaID_Machine) opened).processChanges(data); // for compat
+					}
 				}
-			}
+			});
 		}
 		
 		return null;

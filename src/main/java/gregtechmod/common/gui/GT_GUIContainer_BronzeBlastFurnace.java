@@ -30,8 +30,9 @@ public class GT_GUIContainer_BronzeBlastFurnace extends GT_GUIContainerMetaTile_
         int y = (height - ySize) / 2;
         drawTexturedModalRect(x, y, 0, 0, xSize, ySize);
         
-        if (mContainer != null) {
-        	if (mContainer.mProgressTime.get()>0) drawTexturedModalRect(x + 58, y + 28, 176, 0, Math.max(0, Math.min(20, (mContainer.mProgressTime.get()>0?1:0) + (mContainer.mProgressTime.get() * 20) / (mContainer.mMaxProgressTime.get()<1?1:mContainer.mMaxProgressTime.get()))), 11);
+        if (mContainer != null && mContainer.mMaxProgressTime.get() > 0 && mContainer.mProgressTime.get() > 0) {
+        	int tScale = Math.max(0, Math.min(20, 1 + (mContainer.mProgressTime.get() * 20) / mContainer.mMaxProgressTime.get()));
+        	drawTexturedModalRect(x + 58, y + 28, 176, 0, tScale, 11);
         }
     }
 }

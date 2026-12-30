@@ -29,8 +29,8 @@ public class GT_GUIContainer_ChemicalReactor extends GT_GUIContainerMetaTile_Mac
         int y = (height - ySize) / 2;
         drawTexturedModalRect(x, y, 0, 0, xSize, ySize);
         
-        if (mContainer != null && mContainer.mProgressTime.get()>0) {
-        	int tScale = Math.max(0, Math.min(10, (mContainer.mProgressTime.get()>0?1:0) + (mContainer.mProgressTime.get() * 10) / (mContainer.mMaxProgressTime.get()<1?1:mContainer.mMaxProgressTime.get())));
+        if (mContainer != null && mContainer.mMaxProgressTime.get() > 0 && mContainer.mProgressTime.get() > 0) {
+        	int tScale = Math.max(0, Math.min(10, 1 + (mContainer.mProgressTime.get() * 10) / mContainer.mMaxProgressTime.get()));
         	drawTexturedModalRect(x + 73, y + 34, 183, 34, 30, tScale);
         }
     }

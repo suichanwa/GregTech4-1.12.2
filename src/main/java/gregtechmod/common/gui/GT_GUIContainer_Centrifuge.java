@@ -34,7 +34,7 @@ public class GT_GUIContainer_Centrifuge extends GT_GUIContainerMetaTile_Machine 
         int y = (height - ySize) / 2;
         drawTexturedModalRect(x, y, 0, 0, xSize, ySize);
       
-        if (mContainer != null && mContainer.mProgressTime.get()>0) {
+        if (mContainer != null && mContainer.mMaxProgressTime.get() > 0 && mContainer.mProgressTime.get() > 0) {
         	int tScale = (int) ((mContainer.mProgressTime.get() * 1.0D / mContainer.mMaxProgressTime.get() * 10));
         	tScale = tScale < 0 || tScale > 10 ? 0 : tScale;
         	drawTexturedModalRect(x + 83, y + 33 - tScale, 193, 33 - tScale, 10, tScale);

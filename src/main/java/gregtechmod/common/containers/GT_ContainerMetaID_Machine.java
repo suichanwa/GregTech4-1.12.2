@@ -44,10 +44,11 @@ public class GT_ContainerMetaID_Machine extends GT_Container {
     	if (mTileEntity.getWorld().isRemote) return;
     	
     	JsonObject json = new JsonObject();
-        mStorage.updateAndWriteChanges(json, mTimer % 500 == 10, mOldTileEntity.maxEUStore());
-        mEnergy.updateAndWriteChanges(json, mTimer % 500 == 10, mOldTileEntity.getStored());
-        mOutput.updateAndWriteChanges(json, mTimer % 500 == 10, mOldTileEntity.maxEUOutput());
-        mInput.updateAndWriteChanges(json, mTimer % 500 == 10, mOldTileEntity.maxEUInput());
+    	boolean force = mTimer <= 2 || mTimer % 500 == 10;
+        mStorage.updateAndWriteChanges(json, force, mOldTileEntity.maxEUStore());
+        mEnergy.updateAndWriteChanges(json, force, mOldTileEntity.getStored());
+        mOutput.updateAndWriteChanges(json, force, mOldTileEntity.maxEUOutput());
+        mInput.updateAndWriteChanges(json, force, mOldTileEntity.maxEUInput());
         if (!json.entrySet().isEmpty()) {
     		MachineUIPacket packet = new MachineUIPacket(windowId, json);
     		for (IContainerListener player : (List<IContainerListener>)this.listeners) {

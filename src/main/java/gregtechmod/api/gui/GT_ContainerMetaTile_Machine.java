@@ -63,7 +63,7 @@ public class GT_ContainerMetaTile_Machine extends GT_Container {
     	mTimer++;
     	
     	JsonObject json = new JsonObject();
-    	this.prepareChanges(json, mTimer % 500 == 10);
+    	this.prepareChanges(json, mTimer <= 2 || mTimer % 500 == 10);
     	if (!json.entrySet().isEmpty()) {
     		MachineUIPacket packet = new MachineUIPacket(windowId, json);
     		for (IContainerListener player : (List<IContainerListener>)this.listeners) {

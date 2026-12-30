@@ -29,9 +29,9 @@ public class GT_GUIContainer_DistillationTower extends GT_GUIContainerMetaTile_M
         int y = (height - ySize) / 2;
         drawTexturedModalRect(x, y, 0, 0, xSize, ySize);
         
-        if (mContainer != null && mContainer.mProgressTime.get()>0) {
+        if (mContainer != null && mContainer.mMaxProgressTime.get() > 0 && mContainer.mProgressTime.get() > 0) {
         	GT_Container_DistillationTower cont = (GT_Container_DistillationTower)mContainer;
-        	int tScale = Math.max(0, Math.min(72, (cont.mProgressTime.get()>0?1:0) + (cont.mProgressTime.get() * 72) / (cont.mMaxProgressTime.get()<1?1:cont.mMaxProgressTime.get())));
+        	int tScale = Math.max(0, Math.min(72, 1 + (cont.mProgressTime.get() * 72) / cont.mMaxProgressTime.get()));
         	drawTexturedModalRect(x + 80, y + 76-tScale, 176, 76-tScale, 16, tScale);
         }
     }

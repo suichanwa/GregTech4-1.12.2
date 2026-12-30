@@ -33,10 +33,10 @@ public class GT_GUIContainer_BlastFurnace extends GT_GUIContainerMetaTile_Machin
         int y = (height - ySize) / 2;
         drawTexturedModalRect(x, y, 0, 0, xSize, ySize);
         
-        if (mContainer != null) {
+        if (mContainer != null && mContainer.mMaxProgressTime.get() > 0 && mContainer.mProgressTime.get() > 0) {
         	GT_Container_BlastFurnace cont = (GT_Container_BlastFurnace) mContainer;
-        	int tScale = Math.max(0, Math.min(20, (cont.mProgressTime.get()>0?1:0) + (cont.mProgressTime.get() * 20) / (cont.mMaxProgressTime.get()<1?1:cont.mMaxProgressTime.get())));
-        	if (mContainer.mProgressTime.get()>0) drawTexturedModalRect(x + 58, y + 28, 176, 0, tScale, 11);
+        	int tScale = Math.max(0, Math.min(20, 1 + (cont.mProgressTime.get() * 20) / cont.mMaxProgressTime.get()));
+        	drawTexturedModalRect(x + 58, y + 28, 176, 0, tScale, 11);
         }
     }
 }
