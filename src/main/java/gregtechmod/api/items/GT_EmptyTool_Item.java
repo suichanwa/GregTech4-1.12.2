@@ -3,7 +3,12 @@ package gregtechmod.api.items;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.compat.net.minecraft.client.renderer.texture.IIconRegister;
 import gregtechmod.compat.net.minecraft.util.IIcon;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.world.World;
 import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -21,6 +26,24 @@ public class GT_EmptyTool_Item extends GT_Tool_Item {
     public boolean hasContainerItem() {
         return false;
     }
+
+	@Override
+	public void onUpdate(ItemStack stack, World world, Entity entity, int itemSlot, boolean isSelected) {
+		super.onUpdate(stack, world, entity, itemSlot, isSelected);
+		if (world.isRemote || !(entity instanceof EntityPlayer)) return;
+		if (mChargedGTID < 0 || mChargedGTID >= GregTech_API.sItemList.length) return;
+		Item chargedItem = GregTech_API.sItemList[mChargedGTID];
+		if (chargedItem == null) return;
+		NBTTagCompound tag = stack.getTagCompound();
+		double charge = tag != null ? tag.getDouble("charge") : 0.0D;
+		if (charge > 0.0D || (tag == null && stack.getItemDamage() < stack.getMaxDamage())) {
+			ItemStack replacement = new ItemStack(chargedItem, stack.getCount(), Math.min(stack.getItemDamage(), chargedItem.getMaxDamage()));
+			if (tag != null) {
+				replacement.setTagCompound(tag.copy());
+			}
+			((EntityPlayer) entity).inventory.setInventorySlotContents(itemSlot, replacement);
+		}
+	}
 	
 	@SideOnly(Side.CLIENT)
     public void registerIcons(IIconRegister aIconRegister) {}

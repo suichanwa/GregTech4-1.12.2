@@ -319,10 +319,13 @@ public class GT_Tool_Item extends GT_Generic_Item {
     public final ItemStack getContainerItem(ItemStack aStack) {
 		checkEnchantmentEffects(aStack);
 		aStack = GT_Utility.copy(aStack);
-		if (aStack.getItemDamage() > aStack.getMaxDamage()) {
+		boolean isElectric = GT_ModHandler.isElectricItem(aStack);
+		if (!isElectric && aStack.getItemDamage() > aStack.getMaxDamage()) {
 			GT_Utility.doSoundAtClient(mBreakingSound, 1, mBreakingSoundStrength);
-			ItemStack tStack = new ItemStack(getEmptyItem(aStack));
-			if (tStack != null) return tStack;
+			if (mDisChargedGTID >= 0 && GregTech_API.sItemList[mDisChargedGTID] != null) {
+				return new ItemStack(GregTech_API.sItemList[mDisChargedGTID]);
+			}
+			return ItemStack.EMPTY;
 		} else {
 			GT_Utility.doSoundAtClient(mCraftingSound, 1, mCraftingSoundStrength);
 			GT_ModHandler.damageOrDechargeItem(aStack, getDamagePerContainerItemCraft(), getDamagePerContainerItemCraft()*1000, null);
@@ -435,6 +438,7 @@ public class GT_Tool_Item extends GT_Generic_Item {
 	}
 	
 	public Item getEmptyItem(ItemStack aStack) {
+		if (GT_ModHandler.isElectricItem(aStack)) return this;
 		return mDisChargedGTID < 0 ? this : GregTech_API.sItemList[mDisChargedGTID];
 	}
 	
