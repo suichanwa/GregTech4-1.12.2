@@ -87,7 +87,9 @@ public class GT_GUIContainer extends GuiContainer {
     	}
     	
         try {
+        	this.drawDefaultBackground();
         	super.drawScreen(par1, par2, par3);
+        	this.renderHoveredToolTip(par1, par2);
         	this.drawTooltips(par1, par2);
         } catch(Throwable e) {
         	mCrashed = true;
