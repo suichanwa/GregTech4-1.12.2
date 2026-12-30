@@ -28,14 +28,30 @@ public class GT_Proxy {
     public void doSonictronSound(ItemStack aStack, World aWorld, double aX, double aY, double aZ) {
     }
 
+    private static Method sGetMinecraft;
+    private static Field sPlayerField;
+    private static boolean sPlayerLookupDone;
+
     public EntityPlayer getThePlayer() {
         if (!isClientSide()) return null;
         try {
-            Class<?> minecraft = Class.forName("net.minecraft.client.Minecraft");
-            Method getMinecraft = minecraft.getMethod("getMinecraft");
-            Object client = getMinecraft.invoke(null);
-            Field player = minecraft.getField("player");
-            return (EntityPlayer) player.get(client);
+            if (!sPlayerLookupDone) {
+                sPlayerLookupDone = true;
+                Class<?> minecraft = Class.forName("net.minecraft.client.Minecraft");
+                try {
+                    sGetMinecraft = minecraft.getMethod("getMinecraft");
+                } catch (NoSuchMethodException e) {
+                    sGetMinecraft = minecraft.getMethod("func_71410_x");
+                }
+                try {
+                    sPlayerField = minecraft.getField("player");
+                } catch (NoSuchFieldException e) {
+                    sPlayerField = minecraft.getField("field_71439_g");
+                }
+            }
+            if (sGetMinecraft == null || sPlayerField == null) return null;
+            Object client = sGetMinecraft.invoke(null);
+            return client == null ? null : (EntityPlayer) sPlayerField.get(client);
         } catch (Throwable e) {
             return null;
         }

@@ -832,11 +832,14 @@ public class GT_Utility {
 	
 	public static boolean sendSoundToPlayers(World aWorld, String aSoundName, float aSoundStrength, float aSoundModulation, int aX, int aY, int aZ) {
 		if (isStringInvalid(aSoundName) || aWorld == null || aWorld.isRemote) return false;
-		if (aSoundName == null || aSoundName.equals("") || aWorld == null || aWorld.isRemote) return false;
 		aSoundModulation = aSoundModulation < 0 ? (1.0F + (aWorld.rand.nextFloat() - aWorld.rand.nextFloat()) * 0.2F) * 0.7F : aSoundModulation;
+		net.minecraft.util.SoundEvent sound = net.minecraft.util.SoundEvent.REGISTRY.getObject(new net.minecraft.util.ResourceLocation(aSoundName.toLowerCase(java.util.Locale.ROOT)));
+		if (sound != null) {
+			aWorld.playSound(null, aX + 0.5D, aY + 0.5D, aZ + 0.5D, sound, net.minecraft.util.SoundCategory.BLOCKS, aSoundStrength, aSoundModulation);
+			return true;
+		}
 		GT_SoundPacket tPacket = new GT_SoundPacket(aSoundName, aX, aY, aZ, aSoundStrength, aSoundModulation);
-        sendPacketToAllPlayersInRange(aWorld, tPacket, aX, aZ);
-        
+		sendPacketToAllPlayersInRange(aWorld, tPacket, aX, aZ);
 		return true;
 	}
 	
