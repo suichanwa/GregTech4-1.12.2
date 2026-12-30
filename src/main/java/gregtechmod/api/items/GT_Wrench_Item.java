@@ -10,16 +10,22 @@ import java.util.Arrays;
 import java.util.List;
 
 import net.minecraft.block.Block;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.monster.EntityIronGolem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import net.minecraftforge.fml.common.Optional;
+import cofh.api.item.IToolHammer;
 import gregtechmod.compat.net.minecraftforge.common.util.ForgeDirection;
 
-public class GT_Wrench_Item extends GT_Tool_Item {
+@Optional.Interface(iface = "cofh.api.item.IToolHammer", modid = "cofhcore")
+public class GT_Wrench_Item extends GT_Tool_Item implements IToolHammer {
 	
 	public GT_Wrench_Item(String aUnlocalized, int aMaxDamage, int aEntityDamage, int aDischargedGTID) {
 		super(aUnlocalized, "item.GT_Wrech.tooltip", aMaxDamage, aEntityDamage, true, -1, aDischargedGTID);
@@ -186,4 +192,35 @@ public class GT_Wrench_Item extends GT_Tool_Item {
     	
     	return false;
     }
+
+	@Override
+	@Optional.Method(modid = "cofhcore")
+	public boolean isUsable(ItemStack item, EntityLivingBase user, BlockPos pos) {
+		return !GT_ModHandler.isElectricItem(item) || GT_ModHandler.canUseElectricItem(item, 1000);
+	}
+
+	@Override
+	@Optional.Method(modid = "cofhcore")
+	public boolean isUsable(ItemStack item, EntityLivingBase user, Entity entity) {
+		return !GT_ModHandler.isElectricItem(item) || GT_ModHandler.canUseElectricItem(item, 1000);
+	}
+
+	@Override
+	@Optional.Method(modid = "cofhcore")
+	public void toolUsed(ItemStack item, EntityLivingBase user, BlockPos pos) {
+		if (user != null && !user.world.isRemote) {
+			GT_ModHandler.damageOrDechargeItem(item, 1, 1000, user);
+			GT_Utility.sendSoundToPlayers(user.world, GregTech_API.sSoundList.get(100), 1.0F, -1, pos.getX(), pos.getY(), pos.getZ());
+		}
+	}
+
+	@Override
+	@Optional.Method(modid = "cofhcore")
+	public void toolUsed(ItemStack item, EntityLivingBase user, Entity entity) {
+		if (user != null && !user.world.isRemote) {
+			GT_ModHandler.damageOrDechargeItem(item, 1, 1000, user);
+			BlockPos pos = entity != null ? entity.getPosition() : user.getPosition();
+			GT_Utility.sendSoundToPlayers(user.world, GregTech_API.sSoundList.get(100), 1.0F, -1, pos.getX(), pos.getY(), pos.getZ());
+		}
+	}
 }
