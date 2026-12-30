@@ -29,37 +29,37 @@ public class GT_Container_Sonictron extends GT_ContainerMetaID_Machine {
 	    if (tSlot != null) {
 	    	if (aShifthold == 1) {
 		    	tSlot.putStack(null);
-	    		return null;
+	    		return ItemStack.EMPTY;
 	    	} else if (aMouseclick == 0) {
 		    	if (tStack == null) {
 			    	tSlot.putStack(GT_Utility.copy(GT_Mod.mSoundItems.get(0)));
-			    	return null;
+			    	return ItemStack.EMPTY;
 		    	} else {
 		    		for (int i = 1; i < GT_Mod.mSoundItems.size(); i++) {
 		    			if (GT_Utility.areStacksEqual(GT_Mod.mSoundItems.get(i-1), tStack)) {
 					    	tSlot.putStack(GT_Utility.copy(GT_Mod.mSoundItems.get(i)));
-					    	return null;
+					    	return ItemStack.EMPTY;
 		    			}
 		    		}
 			    	tSlot.putStack(null);
-		    		return null;
+		    		return ItemStack.EMPTY;
 		    	}
 	    	} else {
 		    	if (tStack == null) {
-			    	return null;
+			    	return ItemStack.EMPTY;
 		    	} else {
 		    		for (int i = 0; i < GT_Mod.mSoundItems.size(); i++) {
 		    			if (GT_Utility.areStacksEqual(GT_Mod.mSoundItems.get(i), tStack)) {
 				    		tStack.grow(1);
 				    		tStack.setCount(tStack.getCount() % (GT_Mod.mSoundCounts.get(i)+1));
 				    		if (tStack.getCount() == 0) tStack.grow(1);
-					    	return null;
+					    	return ItemStack.EMPTY;
 		    			}
 		    		}
 		    	}
 	    	}
     	}
-    	return null;
+    	return ItemStack.EMPTY;
     }
     
     public boolean doesBindPlayerInventory() {

@@ -64,16 +64,16 @@ public class GT_Container_BronzeWorkbench extends GT_ContainerMetaTile_Machine {
     public ItemStack slotClick(int aSlotIndex, int aMouseclick, net.minecraft.inventory.ClickType aClickType, EntityPlayer aPlayer) {
 		int aShifthold = aClickType == null ? 0 : aClickType.ordinal();
     	if (aSlotIndex < 21 || aSlotIndex > 35) return super.slotClick(aSlotIndex, aMouseclick, aClickType, aPlayer);
-    	if (mTileEntity == null || mTileEntity.getMetaTileEntity() == null) return null;
+    	if (mTileEntity == null || mTileEntity.getMetaTileEntity() == null) return ItemStack.EMPTY;
     	try {
 		    ItemStack tStack = ((Slot)inventorySlots.get(aSlotIndex)).getStack();
 		    if (tStack != null && tStack.getCount() <= 0 && !GT_Utility.areStacksEqual(tStack, aPlayer.inventory.getItemStack())) {
-		    	return null;
+		    	return ItemStack.EMPTY;
 		    }
 		    if (aSlotIndex == 32) {
 		    	if (aMouseclick == 0 && aShifthold == 1) {
 		    		((GT_MetaTileEntity_BronzeCraftingTable)mTileEntity.getMetaTileEntity()).setBluePrint(null);
-		    		return null;
+		    		return ItemStack.EMPTY;
 		    	}
 		    } else if (aSlotIndex == 33) {
 		    	ItemStack tStack2, tCraftedStack = ((GT_MetaTileEntity_BronzeCraftingTable)mTileEntity.getMetaTileEntity()).getCraftingOutput();
@@ -98,13 +98,13 @@ public class GT_Container_BronzeWorkbench extends GT_ContainerMetaTile_Machine {
 					    }
 				    }
 		    	}
-		    	return null;
+		    	return ItemStack.EMPTY;
 	    	} else if (aSlotIndex == 34) {
 	    		((GT_MetaTileEntity_BronzeCraftingTable)mTileEntity.getMetaTileEntity()).mFlushMode = true;
-	    		return null;
+	    		return ItemStack.EMPTY;
 	    	} else if (aSlotIndex == 35) {
 	    		((GT_MetaTileEntity_BronzeCraftingTable)mTileEntity.getMetaTileEntity()).sortIntoTheInputSlots();
-	    		return null;
+	    		return ItemStack.EMPTY;
 	    	}
     	} catch(Throwable e) {
     		GT_Log.log.catching(e);

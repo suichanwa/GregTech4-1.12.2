@@ -46,7 +46,7 @@ public class GT_Container_AdvancedTranslocator extends GT_ContainerMetaTile_Mach
 	    
     	Slot tSlot = (Slot)inventorySlots.get(aSlotIndex);
 	    if (tSlot != null) {
-	    	if (mTileEntity.getMetaTileEntity() == null) return null;
+	    	if (mTileEntity.getMetaTileEntity() == null) return ItemStack.EMPTY;
 	    	GT_MetaTileEntity_AdvancedTranslocator mte = (GT_MetaTileEntity_AdvancedTranslocator)mTileEntity.getMetaTileEntity();
 	    	
 		    if (aSlotIndex < 9) {
@@ -55,17 +55,17 @@ public class GT_Container_AdvancedTranslocator extends GT_ContainerMetaTile_Mach
 		    		tStack = GT_Utility.copy(1, tStack);
 		    	}
 		    	tSlot.putStack(tStack);
-		    	return null;
+		    	return ItemStack.EMPTY;
 		    } else if (aSlotIndex == 9) {
 		    	mte.bOutput = !mte.bOutput;
 		    	if (aPlayer.world.isRemote) 
 		    		GT_Utility.sendChatToPlayer(aPlayer, new TextComponentTranslation("metatileentity.status.energy_out." + mte.bOutput));
-		    	return null;
+		    	return ItemStack.EMPTY;
 		    } else if (aSlotIndex == 10) {
 		    	mte.bInvertFilter = !mte.bInvertFilter;
 		    	if (aPlayer.world.isRemote) 
 		    		GT_Utility.sendChatToPlayer(aPlayer, new TextComponentTranslation("metatileentity.status.filter." + (mte.bInvertFilter ? "invert" : "normal")));
-		    	return null;
+		    	return ItemStack.EMPTY;
 		    } else if (aSlotIndex == 11) {
 		    	mte.mInputSide = (byte) ((mte.mInputSide + 1) % 6);
 		    } else if (aSlotIndex == 12) {

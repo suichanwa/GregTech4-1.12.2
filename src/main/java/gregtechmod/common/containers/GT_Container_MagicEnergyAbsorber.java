@@ -38,13 +38,13 @@ public class GT_Container_MagicEnergyAbsorber extends GT_ContainerMetaTile_Machi
     	if (aSlotIndex < 2) return super.slotClick(aSlotIndex, aMouseclick, aClickType, aPlayer);
     	Slot tSlot = (Slot)inventorySlots.get(aSlotIndex);
 	    if (tSlot != null) {
-	    	if (mTileEntity.getMetaTileEntity() == null) return null;
+	    	if (mTileEntity.getMetaTileEntity() == null) return ItemStack.EMPTY;
 		    if (aSlotIndex == 2) {
 		    	((GT_MetaTileEntity_MagicEnergyAbsorber)mTileEntity.getMetaTileEntity()).isActive1 = !((GT_MetaTileEntity_MagicEnergyAbsorber)mTileEntity.getMetaTileEntity()).isActive1;
-		    	return null;
+		    	return ItemStack.EMPTY;
 		    } else if (aSlotIndex == 3) {
 		    	((GT_MetaTileEntity_MagicEnergyAbsorber)mTileEntity.getMetaTileEntity()).isActive2 = !((GT_MetaTileEntity_MagicEnergyAbsorber)mTileEntity.getMetaTileEntity()).isActive2;
-		    	return null;
+		    	return ItemStack.EMPTY;
 		    }
     	}
     	return super.slotClick(aSlotIndex, aMouseclick, aClickType, aPlayer);

@@ -42,16 +42,16 @@ public class GT_Container_AESU_Meta extends GT_ContainerMetaTile_Machine {
 	    	switch(aSlotIndex) {
 	    	case 2:
 	    		((GT_MetaTileEntity_AESU)mTileEntity.getMetaTileEntity()).mOutput = Math.min(8192, tOutput + (aShifthold==1?256:64));
-	        	return null;
+	        	return ItemStack.EMPTY;
 	    	case 3:
 	    		((GT_MetaTileEntity_AESU)mTileEntity.getMetaTileEntity()).mOutput = Math.min(8192, tOutput + (aShifthold==1?16:1));
-	        	return null;
+	        	return ItemStack.EMPTY;
 	    	case 4:
 	    		((GT_MetaTileEntity_AESU)mTileEntity.getMetaTileEntity()).mOutput = Math.max(   0, tOutput - (aShifthold==1?16:1));
-	        	return null;
+	        	return ItemStack.EMPTY;
 	    	case 5:
 	    		((GT_MetaTileEntity_AESU)mTileEntity.getMetaTileEntity()).mOutput = Math.max(   0, tOutput - (aShifthold==1?256:64));
-	        	return null;
+	        	return ItemStack.EMPTY;
 	    	}
     	}
 	    return super.slotClick(aSlotIndex, aMouseclick, aClickType, aPlayer);

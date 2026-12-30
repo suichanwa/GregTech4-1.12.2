@@ -51,7 +51,7 @@ public class GT_Container_ElectricFilter extends GT_ContainerMetaTile_Machine
         final Slot tSlot = (Slot)this.inventorySlots.get(aSlotIndex);
         if (tSlot != null) {
             if (this.mTileEntity.getMetaTileEntity() == null) {
-                return null;
+                return ItemStack.EMPTY;
             }
             if (aSlotIndex < 18) {
                 ItemStack tStack = aPlayer.inventory.getItemStack();
@@ -67,34 +67,34 @@ public class GT_Container_ElectricFilter extends GT_ContainerMetaTile_Machine
                 else {
                     tSlot.putStack(GT_Utility.copyAmount(1L, tStack));
                 }
-                return null;
+                return ItemStack.EMPTY;
             }
             GT_MetaTileEntity_ElectricFilter mte = (GT_MetaTileEntity_ElectricFilter)this.mTileEntity.getMetaTileEntity();
             if (aSlotIndex == 18) {
 				mte.bOutput = !mte.bOutput;
 				if (aPlayer.world.isRemote)
 					GT_Utility.sendChatToPlayer(aPlayer, new TextComponentTranslation("metatileentity.status.energy_out." + mte.bOutput));
-				return null;
+				return ItemStack.EMPTY;
 			} else if (aSlotIndex == 19) {
 				mte.bRedstoneIfFull = !mte.bRedstoneIfFull;
 				if (aPlayer.world.isRemote)
 					GT_Utility.sendChatToPlayer(aPlayer, new TextComponentTranslation("metatileentity.status.redstone_if_full." + mte.bRedstoneIfFull));
-				return null;
+				return ItemStack.EMPTY;
 			} else if (aSlotIndex == 20) {
 				mte.bInvert = !mte.bInvert;
 				if (aPlayer.world.isRemote)
 					GT_Utility.sendChatToPlayer(aPlayer, new TextComponentTranslation("metatileentity.status.redstone_invert." + mte.bInvert));
-				return null;
+				return ItemStack.EMPTY;
 			 }else if (aSlotIndex == 21) {
 				mte.bInvertFilter = !mte.bInvertFilter;
 				if (aPlayer.world.isRemote)
 					GT_Utility.sendChatToPlayer(aPlayer, new TextComponentTranslation("metatileentity.status.filter." + (mte.bInvertFilter ? "invert" : "normal")));
-				return null;
+				return ItemStack.EMPTY;
 			} else if (aSlotIndex == 22) {
 				mte.bIgnoreNBT = !mte.bIgnoreNBT;
 				if (aPlayer.world.isRemote)
 					GT_Utility.sendChatToPlayer(aPlayer, new TextComponentTranslation("metatileentity.status.ignore_nbt." + mte.bIgnoreNBT));
-				return null;
+				return ItemStack.EMPTY;
 			}
         }
         return super.slotClick(aSlotIndex, aMouseclick, aClickType, aPlayer);

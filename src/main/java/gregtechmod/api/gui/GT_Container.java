@@ -121,12 +121,12 @@ public class GT_Container extends Container {
     	if (aSlotIndex >= 0) {
     		aSlot = (Slot) inventorySlots.get(aSlotIndex);
     		
-    		if (aSlot == null || aSlot instanceof GT_Slot_Holo) return null;
+    		if (aSlot == null || aSlot instanceof GT_Slot_Holo) return ItemStack.EMPTY;
     		if (aSlot instanceof GT_FluidSlot) if(((GT_FluidSlot)aSlot).onClick(aMouseclick, aShifthold, aPlayer)) {
     			mTileEntity.markDirty();
-    			return null; 
+    			return ItemStack.EMPTY; 
     		}
-    		if (!(aSlot instanceof GT_Slot_Armor)) if (aSlotIndex < getAllSlotCount()) if (aSlotIndex < getSlotStartIndex() || aSlotIndex >= getSlotStartIndex() + getSlotCount()) return null;
+    		if (!(aSlot instanceof GT_Slot_Armor)) if (aSlotIndex < getAllSlotCount()) if (aSlotIndex < getSlotStartIndex() || aSlotIndex >= getSlotStartIndex() + getSlotCount()) return ItemStack.EMPTY;
     	}
     	
     	try {return super.slotClick(aSlotIndex, aMouseclick, aClickType, aPlayer);} catch (Throwable e) {GT_Log.log.catching(e);}
@@ -164,7 +164,7 @@ public class GT_Container extends Container {
                 }
             } else {
                 if (aSlotIndex < 0) {
-                    return null;
+                    return ItemStack.EMPTY;
                 }
                 aSlot = (Slot)this.inventorySlots.get(aSlotIndex);
                 if (aSlot != null) {
@@ -272,7 +272,7 @@ public class GT_Container extends Container {
                 aPlayerInventory.setItemStack(tTempStack);
             }
         }
-        return rStack;
+        return rStack == null ? ItemStack.EMPTY : rStack;
 	}
     
     @Override

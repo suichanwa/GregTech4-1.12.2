@@ -34,7 +34,7 @@ public class GT_Container_TradeOMat_Main extends GT_ContainerMetaTile_Machine
         if (aSlotIndex < 10 || aSlotIndex > 11) {
             return super.slotClick(aSlotIndex, aMouseclick, aClickType, aPlayer);
         }
-        return null;
+        return ItemStack.EMPTY;
     }
     
     @Override

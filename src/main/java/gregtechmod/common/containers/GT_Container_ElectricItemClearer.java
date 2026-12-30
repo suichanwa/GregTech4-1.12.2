@@ -30,23 +30,23 @@ public class GT_Container_ElectricItemClearer extends GT_ContainerMetaTile_Machi
 	    
     	Slot tSlot = (Slot)inventorySlots.get(aSlotIndex);
 	    if (tSlot != null) {
-	    	if (mTileEntity.getMetaTileEntity() == null) return null;
+	    	if (mTileEntity.getMetaTileEntity() == null) return ItemStack.EMPTY;
 	    	GT_MetaTileEntity_ElectricBufferSmall mte = (GT_MetaTileEntity_ElectricBufferSmall)mTileEntity.getMetaTileEntity();
 		    if (aSlotIndex == 1) {
 				mte.bOutput = !mte.bOutput;
 				if (aPlayer.world.isRemote)
 					GT_Utility.sendChatToPlayer(aPlayer, new TextComponentTranslation("metatileentity.status.energy_out." + mte.bOutput));
-				return null;
+				return ItemStack.EMPTY;
 			} else if (aSlotIndex == 2) {
 				mte.bRedstoneIfFull = !mte.bRedstoneIfFull;
 				if (aPlayer.world.isRemote)
 					GT_Utility.sendChatToPlayer(aPlayer, new TextComponentTranslation("metatileentity.status.redstone_if_full." + mte.bRedstoneIfFull));
-				return null;
+				return ItemStack.EMPTY;
 			} else if (aSlotIndex == 3) {
 				mte.bInvert = !mte.bInvert;
 				if (aPlayer.world.isRemote)
 					GT_Utility.sendChatToPlayer(aPlayer, new TextComponentTranslation("metatileentity.status.redstone_invert." + mte.bInvert));
-				return null;
+				return ItemStack.EMPTY;
 			}
     	}
 	    

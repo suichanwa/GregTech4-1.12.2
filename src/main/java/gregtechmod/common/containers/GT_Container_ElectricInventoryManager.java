@@ -76,7 +76,7 @@ public class GT_Container_ElectricInventoryManager extends GT_ContainerMetaTile_
     	if (aSlotIndex < 3 || aSlotIndex >= getAllSlotCount()) return super.slotClick(aSlotIndex, aMouseclick, aClickType, aPlayer);
     	Slot tSlot = (Slot)inventorySlots.get(aSlotIndex);
 	    if (tSlot != null) {
-	    	if (mTileEntity.getMetaTileEntity() == null) return null;
+	    	if (mTileEntity.getMetaTileEntity() == null) return ItemStack.EMPTY;
 		    if (aSlotIndex < 15) {
 		    	ItemStack tStack = aPlayer.inventory.getItemStack();
 		    	if (tStack != null) {
@@ -100,7 +100,7 @@ public class GT_Container_ElectricInventoryManager extends GT_ContainerMetaTile_
 			    		}
 		    		}
 		    	}
-		    	return null;
+		    	return ItemStack.EMPTY;
 		    } else if (aSlotIndex >= 27 && aSlotIndex <= 30) {
 		    	((GT_MetaTileEntity_ElectricInventoryManager)mTileEntity.getMetaTileEntity()).iterateRangeDirection(aSlotIndex - 27);
 		    } else if (aSlotIndex >= 31 && aSlotIndex <= 34) {
@@ -122,7 +122,7 @@ public class GT_Container_ElectricInventoryManager extends GT_ContainerMetaTile_
 		    		((GT_MetaTileEntity_ElectricInventoryManager)mTileEntity.getMetaTileEntity()).iterateSlot3Direction((aSlotIndex - 17) / 3);
 		    }
     	}
-    	return null;
+    	return ItemStack.EMPTY;
     }
     
 //    @SuppressWarnings("rawtypes")

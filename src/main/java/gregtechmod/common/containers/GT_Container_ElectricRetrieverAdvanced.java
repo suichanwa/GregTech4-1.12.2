@@ -58,19 +58,19 @@ public class GT_Container_ElectricRetrieverAdvanced extends GT_ContainerMetaTile
         }
         final Slot tSlot = (Slot) this.inventorySlots.get(aSlotIndex);
         if (tSlot != null) {
-            if (this.mTileEntity.getMetaTileEntity() == null) return null;
+            if (this.mTileEntity.getMetaTileEntity() == null) return ItemStack.EMPTY;
             GT_MetaTileEntity_ElectricRetrieverAdvanced mte = (GT_MetaTileEntity_ElectricRetrieverAdvanced)this.mTileEntity.getMetaTileEntity();
             if (aSlotIndex == 18) {
                 mte.bOutput = !mte.bOutput;
                 if (aPlayer.world.isRemote) 
                 	GT_Utility.sendChatToPlayer(aPlayer, new TextComponentTranslation("metatileentity.status.energy_out." + mte.bOutput));
-                return null;
+                return ItemStack.EMPTY;
             }
             if (aSlotIndex == 19) {
                 mte.mPartialRequests = !mte.mPartialRequests;
                 if (aPlayer.world.isRemote)
                 	GT_Utility.sendChatToPlayer(aPlayer, new TextComponentTranslation("metatileentity.status.partial_req." + mte.mPartialRequests));
-                return null;
+                return ItemStack.EMPTY;
             }
             if (aSlotIndex >= 0 && aSlotIndex < 9) {
                 final ItemStack tStack = aPlayer.inventory.getItemStack();
@@ -93,12 +93,12 @@ public class GT_Container_ElectricRetrieverAdvanced extends GT_ContainerMetaTile
                         }
                     }
                 }
-                return null;
+                return ItemStack.EMPTY;
             }
             if (aSlotIndex >= 9 && aSlotIndex < 18) {
             	GT_MetaTileEntity_ElectricRetrieverAdvanced m = (GT_MetaTileEntity_ElectricRetrieverAdvanced)this.mTileEntity.getMetaTileEntity();
                 m.mTargetSlots[aSlotIndex - 9] = Math.min(99, Math.max(0, m.mTargetSlots[aSlotIndex - 9] + ((aMouseclick == 0) ? -1 : 1) * ((aShifthold != 1) ? 1 : 16)));
-                return null;
+                return ItemStack.EMPTY;
             }
         }
         return super.slotClick(aSlotIndex, aMouseclick, aClickType, aPlayer);

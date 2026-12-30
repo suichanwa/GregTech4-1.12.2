@@ -29,7 +29,7 @@ public class GT_Container_Safe extends GT_ContainerMetaTile_Machine {
 	    if (tSlot != null && aShifthold == 0 && aMouseclick == 1) {
 			tSlot.putStack(GT_Utility.copy(0, aPlayer.inventory.getItemStack()));
     	}
-    	return null;
+    	return ItemStack.EMPTY;
     }
     
     public int getSlotCount() {

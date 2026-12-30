@@ -25,6 +25,6 @@ public class GT_Container_MaintenanceHatch extends GT_ContainerMetaTile_Machine 
     		((GT_MetaTileEntity_Hatch_Maintenance)mTileEntity.getMetaTileEntity()).onToolClick(aPlayer.inventory.getItemStack(), aPlayer);
     		if (aPlayer.inventory.getItemStack().getCount() <= 0) aPlayer.inventory.setItemStack(null);
     	}
-		return null;
+		return ItemStack.EMPTY;
     }
 }

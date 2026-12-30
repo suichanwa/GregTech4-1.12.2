@@ -57,7 +57,7 @@ public class GT_Container_TradeOMat_Settings extends GT_ContainerMetaTile_Machin
 				}
 			}
 		}
-		return null;
+		return ItemStack.EMPTY;
 	}
 
 	@Override

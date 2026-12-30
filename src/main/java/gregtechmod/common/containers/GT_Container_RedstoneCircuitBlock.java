@@ -49,7 +49,7 @@ public class GT_Container_RedstoneCircuitBlock extends GT_ContainerMetaTile_Mach
 	    
     	Slot tSlot = (Slot)inventorySlots.get(aSlotIndex);
 	    if (tSlot != null) {
-	    	if (mTileEntity.getMetaTileEntity() == null) return null;
+	    	if (mTileEntity.getMetaTileEntity() == null) return ItemStack.EMPTY;
 		    if (aSlotIndex < 4) {
 		    	ItemStack tStack = aPlayer.inventory.getItemStack();
 		    	if (tStack == null) {
@@ -59,7 +59,7 @@ public class GT_Container_RedstoneCircuitBlock extends GT_ContainerMetaTile_Mach
 		    		if (aMouseclick != 0) tStack.setItemDamage(GregTech_API.ITEM_WILDCARD_DAMAGE);
 		    		((GT_MetaTileEntity_RedstoneCircuitBlock)mTileEntity.getMetaTileEntity()).stackGateData(aSlotIndex, tStack);
 		    	}
-		    	return null;
+		    	return ItemStack.EMPTY;
 		    } else if (aSlotIndex == 4) {
 		    	((GT_MetaTileEntity_RedstoneCircuitBlock)mTileEntity.getMetaTileEntity()).switchOutput();
 		    } else if (aSlotIndex == 5) {

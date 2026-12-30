@@ -63,52 +63,52 @@ public class GT_Container_Teleporter extends GT_ContainerMetaTile_Machine {
 	    	switch(aSlotIndex) {
 	    	case 0:
 	    		((GT_MetaTileEntity_Teleporter)mTileEntity.getMetaTileEntity()).mTargetX -= (aShifthold==1?512:64);
-	        	return null;
+	        	return ItemStack.EMPTY;
 	    	case 1:
 	    		((GT_MetaTileEntity_Teleporter)mTileEntity.getMetaTileEntity()).mTargetY -= (aShifthold==1?512:64);
-	        	return null;
+	        	return ItemStack.EMPTY;
 	    	case 2:
 	    		((GT_MetaTileEntity_Teleporter)mTileEntity.getMetaTileEntity()).mTargetZ -= (aShifthold==1?512:64);
-	        	return null;
+	        	return ItemStack.EMPTY;
 	    	case 3:
 	    		((GT_MetaTileEntity_Teleporter)mTileEntity.getMetaTileEntity()).mTargetD = this.getNextWorldId(aShifthold==1?16:8, true);
-	        	return null;
+	        	return ItemStack.EMPTY;
 	    	case 4:
 	    		((GT_MetaTileEntity_Teleporter)mTileEntity.getMetaTileEntity()).mTargetX -= (aShifthold==1?16:1);
-	        	return null;
+	        	return ItemStack.EMPTY;
 	    	case 5:
 	    		((GT_MetaTileEntity_Teleporter)mTileEntity.getMetaTileEntity()).mTargetY -= (aShifthold==1?16:1);
-	        	return null;
+	        	return ItemStack.EMPTY;
 	    	case 6:
 	    		((GT_MetaTileEntity_Teleporter)mTileEntity.getMetaTileEntity()).mTargetZ -= (aShifthold==1?16:1);
-	        	return null;
+	        	return ItemStack.EMPTY;
 	    	case 7:
 	    		((GT_MetaTileEntity_Teleporter)mTileEntity.getMetaTileEntity()).mTargetD = this.getNextWorldId(aShifthold==1?4:1, true);
-	        	return null;
+	        	return ItemStack.EMPTY;
 	    	case 8:
 	    		((GT_MetaTileEntity_Teleporter)mTileEntity.getMetaTileEntity()).mTargetX += (aShifthold==1?512:64);
-	        	return null;
+	        	return ItemStack.EMPTY;
 	    	case 9:
 	    		((GT_MetaTileEntity_Teleporter)mTileEntity.getMetaTileEntity()).mTargetY += (aShifthold==1?512:64);
-	        	return null;
+	        	return ItemStack.EMPTY;
 	    	case 10:
 	    		((GT_MetaTileEntity_Teleporter)mTileEntity.getMetaTileEntity()).mTargetZ += (aShifthold==1?512:64);
-	        	return null;
+	        	return ItemStack.EMPTY;
 	    	case 11:
 	    		((GT_MetaTileEntity_Teleporter)mTileEntity.getMetaTileEntity()).mTargetD = this.getNextWorldId(aShifthold==1?16:8, false);
-	        	return null;
+	        	return ItemStack.EMPTY;
 	    	case 12:
 	    		((GT_MetaTileEntity_Teleporter)mTileEntity.getMetaTileEntity()).mTargetX += (aShifthold==1?16:1);
-	        	return null;
+	        	return ItemStack.EMPTY;
 	    	case 13:
 	    		((GT_MetaTileEntity_Teleporter)mTileEntity.getMetaTileEntity()).mTargetY += (aShifthold==1?16:1);
-	        	return null;
+	        	return ItemStack.EMPTY;
 	    	case 14:
 	    		((GT_MetaTileEntity_Teleporter)mTileEntity.getMetaTileEntity()).mTargetZ += (aShifthold==1?16:1);
-	        	return null;
+	        	return ItemStack.EMPTY;
 	    	case 15:
 	    		((GT_MetaTileEntity_Teleporter)mTileEntity.getMetaTileEntity()).mTargetD = this.getNextWorldId(aShifthold==1?4:1, false);
-	        	return null;
+	        	return ItemStack.EMPTY;
 	    	}
     	}
 	    return super.slotClick(aSlotIndex, aMouseclick, aClickType, aPlayer);

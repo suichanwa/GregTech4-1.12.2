@@ -42,37 +42,37 @@ public class GT_Container_ElectricTypeFilter extends GT_ContainerMetaTile_Machin
         }
         final Slot tSlot = (Slot) this.inventorySlots.get(aSlotIndex);
         if (tSlot != null) {
-            if (this.mTileEntity.getMetaTileEntity() == null) return null;
+            if (this.mTileEntity.getMetaTileEntity() == null) return ItemStack.EMPTY;
             GT_MetaTileEntity_ElectricTypeFilter mte = (GT_MetaTileEntity_ElectricTypeFilter)this.mTileEntity.getMetaTileEntity();
             
             if (aSlotIndex == 9) {
                 mte.clickTypeIcon(aMouseclick != 0);
-                return null;
+                return ItemStack.EMPTY;
             } else if (aSlotIndex == 10) {
 				mte.bOutput = !mte.bOutput;
 				if (aPlayer.world.isRemote)
 					GT_Utility.sendChatToPlayer(aPlayer, new TextComponentTranslation("metatileentity.status.energy_out." + mte.bOutput));
-				return null;
+				return ItemStack.EMPTY;
 			} else if (aSlotIndex == 11) {
 				mte.bRedstoneIfFull = !mte.bRedstoneIfFull;
 				if (aPlayer.world.isRemote)
 					GT_Utility.sendChatToPlayer(aPlayer, new TextComponentTranslation("metatileentity.status.redstone_if_full." + mte.bRedstoneIfFull));
-				return null;
+				return ItemStack.EMPTY;
 			} else if (aSlotIndex == 12) {
 				mte.bInvert = !mte.bInvert;
 				if (aPlayer.world.isRemote)
 					GT_Utility.sendChatToPlayer(aPlayer, new TextComponentTranslation("metatileentity.status.redstone_invert." + mte.bInvert));
-				return null;
+				return ItemStack.EMPTY;
 			} else if (aSlotIndex == 13) {
 				mte.bInvertFilter = !mte.bInvertFilter;
 				if (aPlayer.world.isRemote)
 					GT_Utility.sendChatToPlayer(aPlayer, new TextComponentTranslation("metatileentity.status.filter." + (mte.bInvertFilter ? "invert" : "normal")));
-				return null;
+				return ItemStack.EMPTY;
 			} else if (aSlotIndex == 14) {
 				mte.bNBTAllowed = !mte.bNBTAllowed;
 				if (aPlayer.world.isRemote)
 					GT_Utility.sendChatToPlayer(aPlayer, new TextComponentTranslation("metatileentity.status.items_with_nbt." + mte.bNBTAllowed));
-				return null;
+				return ItemStack.EMPTY;
 			}
         }
         return super.slotClick(aSlotIndex, aMouseclick, aClickType, aPlayer);

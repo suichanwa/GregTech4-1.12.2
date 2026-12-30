@@ -42,29 +42,29 @@ public class GT_Container_ElectricTypeSorter extends GT_ContainerMetaTile_Machin
 	    
     	Slot tSlot = (Slot)inventorySlots.get(aSlotIndex);
 	    if (tSlot != null) {
-	    	if (mTileEntity.getMetaTileEntity() == null) return null;
+	    	if (mTileEntity.getMetaTileEntity() == null) return ItemStack.EMPTY;
 	    	GT_MetaTileEntity_ElectricBufferSmall mte = (GT_MetaTileEntity_ElectricBufferSmall)mTileEntity.getMetaTileEntity();
 		    if (aSlotIndex == 1) {
 		    	if (aMouseclick == 0)
 		    		((GT_MetaTileEntity_ElectricTypeSorter)mTileEntity.getMetaTileEntity()).switchModeForward();
 		    	else
 		    		((GT_MetaTileEntity_ElectricTypeSorter)mTileEntity.getMetaTileEntity()).switchModeBackward();
-		    	return null;
+		    	return ItemStack.EMPTY;
 		    } else if (aSlotIndex == 2) {
 				mte.bOutput = !mte.bOutput;
 				if (aPlayer.world.isRemote)
 					GT_Utility.sendChatToPlayer(aPlayer, new TextComponentTranslation("metatileentity.status.energy_out." + mte.bOutput));
-				return null;
+				return ItemStack.EMPTY;
 			} else if (aSlotIndex == 3) {
 				mte.bRedstoneIfFull = !mte.bRedstoneIfFull;
 				if (aPlayer.world.isRemote)
 					GT_Utility.sendChatToPlayer(aPlayer, new TextComponentTranslation("metatileentity.status.redstone_if_full." + mte.bRedstoneIfFull));
-				return null;
+				return ItemStack.EMPTY;
 			} else if (aSlotIndex == 4) {
 				mte.bInvert = !mte.bInvert;
 				if (aPlayer.world.isRemote)
 					GT_Utility.sendChatToPlayer(aPlayer, new TextComponentTranslation("metatileentity.status.redstone_invert." + mte.bInvert));
-				return null;
+				return ItemStack.EMPTY;
 			} else if (aSlotIndex == 5) {
 		    	((GT_MetaTileEntity_ElectricTypeSorter)mTileEntity.getMetaTileEntity()).mTargetDirection = (byte) ((((GT_MetaTileEntity_ElectricTypeSorter)mTileEntity.getMetaTileEntity()).mTargetDirection + 1) % 6);
 		    }

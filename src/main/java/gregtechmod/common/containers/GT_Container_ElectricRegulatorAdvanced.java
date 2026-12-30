@@ -66,13 +66,13 @@ public class GT_Container_ElectricRegulatorAdvanced extends GT_ContainerMetaTile
     	if (aSlotIndex < 1) return super.slotClick(aSlotIndex, aMouseclick, aClickType, aPlayer);
     	Slot tSlot = (Slot)inventorySlots.get(aSlotIndex);
 	    if (tSlot != null) {
-	    	if (mTileEntity.getMetaTileEntity() == null) return null;
+	    	if (mTileEntity.getMetaTileEntity() == null) return ItemStack.EMPTY;
 	    	GT_MetaTileEntity_ElectricRegulatorAdvanced mte = (GT_MetaTileEntity_ElectricRegulatorAdvanced)mTileEntity.getMetaTileEntity();
 		    if (aSlotIndex == 27) {
 		    	mte.bOutput = !mte.bOutput;
 	    		if (aPlayer.world.isRemote)
 					GT_Utility.sendChatToPlayer(aPlayer, new TextComponentTranslation("metatileentity.status.energy_out." + mte.bOutput));
-				return null;
+				return ItemStack.EMPTY;
 		    } else if (aSlotIndex >= 9 && aSlotIndex < 18) {
 		    	ItemStack tStack = aPlayer.inventory.getItemStack();
 		    	if (tStack != null) {
@@ -92,10 +92,10 @@ public class GT_Container_ElectricRegulatorAdvanced extends GT_ContainerMetaTile
 			    		}
 		    		}
 		    	}
-		    	return null;
+		    	return ItemStack.EMPTY;
 		    } else if (aSlotIndex >= 18 && aSlotIndex < 27) {
 		    	mte.mTargetSlots[aSlotIndex-18]=Math.min(99, Math.max(0, mte.mTargetSlots[aSlotIndex-18] + ((aMouseclick==0?-1:+1)*(aShifthold==0?1:16))));
-		    	return null;
+		    	return ItemStack.EMPTY;
 		    }
     	}
     	return super.slotClick(aSlotIndex, aMouseclick, aClickType, aPlayer);

@@ -71,27 +71,27 @@ public class GT_Container_ElectricAutoWorkbench extends GT_ContainerMetaTile_Mac
 	    
     	Slot tSlot = (Slot)inventorySlots.get(aSlotIndex);
 	    if (tSlot != null) {
-	    	if (mTileEntity.getMetaTileEntity() == null) return null;
+	    	if (mTileEntity.getMetaTileEntity() == null) return ItemStack.EMPTY;
 		    if (aSlotIndex > 18 && aSlotIndex < 28) {
 		    	ItemStack tStack = aPlayer.inventory.getItemStack();
 		    	if (tStack != null) {
 		    		tStack = GT_Utility.copy(1, tStack);
 		    	}
 		    	tSlot.putStack(tStack);
-		    	return null;
+		    	return ItemStack.EMPTY;
 		    }
-		    if (aSlotIndex == 28) return null;
+		    if (aSlotIndex == 28) return ItemStack.EMPTY;
 		    if (aSlotIndex == 29) {
 		    	if (aMouseclick == 0) {
 		    		((GT_MetaTileEntity_ElectricAutoWorkbench)mTileEntity.getMetaTileEntity()).switchModeForward();
 		    	} else {
 		    		((GT_MetaTileEntity_ElectricAutoWorkbench)mTileEntity.getMetaTileEntity()).switchModeBackward();
 		    	}
-		    	return null;
+		    	return ItemStack.EMPTY;
 		    }
 		    if (aSlotIndex == 30) {
 		    	((GT_MetaTileEntity_ElectricAutoWorkbench)mTileEntity.getMetaTileEntity()).switchThrough();
-		    	return null;
+		    	return ItemStack.EMPTY;
 		    }
     	}
 	    

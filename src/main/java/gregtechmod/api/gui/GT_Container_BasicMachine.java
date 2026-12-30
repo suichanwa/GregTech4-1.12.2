@@ -44,7 +44,7 @@ public class GT_Container_BasicMachine extends GT_ContainerMetaTile_Machine {
 	public ItemStack slotClick(int aSlotIndex, int aMouseclick, net.minecraft.inventory.ClickType aClickType, EntityPlayer aPlayer) {
 		int aShifthold = aClickType == null ? 0 : aClickType.ordinal();
     	if (aSlotIndex < getSlotCount()) return super.slotClick(aSlotIndex, aMouseclick, aClickType, aPlayer);
-    	return this.handleClick(aSlotIndex, aMouseclick, aShifthold, aPlayer) ? null : super.slotClick(aSlotIndex, aMouseclick, aClickType, aPlayer);
+    	return this.handleClick(aSlotIndex, aMouseclick, aShifthold, aPlayer) ? ItemStack.EMPTY : super.slotClick(aSlotIndex, aMouseclick, aClickType, aPlayer);
     }
     
     /**
