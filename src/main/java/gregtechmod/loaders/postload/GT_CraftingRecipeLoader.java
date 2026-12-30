@@ -985,6 +985,7 @@ public class GT_CraftingRecipeLoader implements Runnable {
         GT_ModHandler.addCraftingRecipe(GT_Items.Tool_Saw_Advanced				.getAlmostBroken(1), false, true, false, new Object[]{" SS", "SCS", "BS ", 'C', OrePrefixes.circuit.get(Materials.Advanced), 'B', OrePrefixes.battery.get(Materials.Lithium), 'S', OrePrefixes.plate.get(Materials.TungstenSteel)});
         GT_ModHandler.addCraftingRecipe(GT_Items.Tool_Drill_Advanced			.getAlmostBroken(1), false, true, false, new Object[]{"DDD", "SCS", "SBS", 'C', OrePrefixes.circuit.get(Materials.Elite), 'B', OrePrefixes.battery.get(Materials.Lithium), 'S', OrePrefixes.plate.get(Materials.TungstenSteel), 'D', GT_OreDictNames.craftingIndustrialDiamond});
         GT_ModHandler.addCraftingRecipe(GT_Items.Tool_Screwdriver_Electric	.getAlmostBroken(1), false, true, false, new Object[]{"S  ", " SC", "  B", 'C', OrePrefixes.circuit.get(Materials.Basic), 'B', OrePrefixes.battery.get(Materials.Basic), 'S', OrePrefixes.stick.get(Materials.StainlessSteel)});
+        addToolHeadCraftingRecipes();
         
         GT_Log.log.info("Removing Q-Armor Recipes if configured.");
         if (GregTech_API.sRecipeFile.get(GT_ConfigCategories.Recipes.disabledrecipes, "QHelmet"		, false)) GT_ModHandler.removeRecipe(GT_ModHandler.getIC2Item("quantumHelmet", 1));
@@ -1007,5 +1008,96 @@ public class GT_CraftingRecipeLoader implements Runnable {
 	        ItemStack electrotine = GT_OreDictUnificator.get(OrePrefixes.dust, Materials.Electrotine), iron = new ItemStack(Items.IRON_INGOT);
 	        RecipeHandler.scheduleCraftingToRemove(new RecipeHandler.InventoryRecipeMatcher(false, electrotine, electrotine, electrotine, electrotine, iron, electrotine, electrotine, electrotine, electrotine));
         }
+	}
+
+	private void addToolHeadCraftingRecipes() {
+		int added = 0;
+		// Swords (1 head + 1 stick)
+		added += addToolHeadRecipe(new ItemStack(Items.WOODEN_SWORD, 1), OrePrefixes.toolHeadSword, Materials.Wood, Materials.Wood, "H", "S");
+		added += addToolHeadRecipe(new ItemStack(Items.STONE_SWORD, 1), OrePrefixes.toolHeadSword, Materials.Stone, Materials.Wood, "H", "S");
+		added += addToolHeadRecipe(new ItemStack(Items.IRON_SWORD, 1), OrePrefixes.toolHeadSword, Materials.Iron, Materials.Wood, "H", "S");
+		added += addToolHeadRecipe(new ItemStack(Items.GOLDEN_SWORD, 1), OrePrefixes.toolHeadSword, Materials.Gold, Materials.Wood, "H", "S");
+		added += addToolHeadRecipe(new ItemStack(Items.DIAMOND_SWORD, 1), OrePrefixes.toolHeadSword, Materials.Diamond, Materials.Wood, "H", "S");
+		added += addToolHeadRecipe(GT_Items.Tool_Sword_Bronze.getUndamaged(1), OrePrefixes.toolHeadSword, Materials.Bronze, Materials.Wood, "H", "S");
+		added += addToolHeadRecipe(GT_Items.Tool_Sword_Steel.getUndamaged(1), OrePrefixes.toolHeadSword, Materials.Steel, Materials.Iron, "H", "S");
+		added += addToolHeadRecipe(GT_Items.Tool_Sword_TungstenSteel.getUndamaged(1), OrePrefixes.toolHeadSword, Materials.TungstenSteel, Materials.Steel, "H", "S");
+
+		// Pickaxes (1 head + 2 sticks)
+		added += addToolHeadRecipe(new ItemStack(Items.WOODEN_PICKAXE, 1), OrePrefixes.toolHeadPickaxe, Materials.Wood, Materials.Wood, "H", "S", "S");
+		added += addToolHeadRecipe(new ItemStack(Items.STONE_PICKAXE, 1), OrePrefixes.toolHeadPickaxe, Materials.Stone, Materials.Wood, "H", "S", "S");
+		added += addToolHeadRecipe(new ItemStack(Items.IRON_PICKAXE, 1), OrePrefixes.toolHeadPickaxe, Materials.Iron, Materials.Wood, "H", "S", "S");
+		added += addToolHeadRecipe(new ItemStack(Items.GOLDEN_PICKAXE, 1), OrePrefixes.toolHeadPickaxe, Materials.Gold, Materials.Wood, "H", "S", "S");
+		added += addToolHeadRecipe(new ItemStack(Items.DIAMOND_PICKAXE, 1), OrePrefixes.toolHeadPickaxe, Materials.Diamond, Materials.Wood, "H", "S", "S");
+		added += addToolHeadRecipe(GT_Items.Tool_Pickaxe_Bronze.getUndamaged(1), OrePrefixes.toolHeadPickaxe, Materials.Bronze, Materials.Wood, "H", "S", "S");
+		added += addToolHeadRecipe(GT_Items.Tool_Pickaxe_Steel.getUndamaged(1), OrePrefixes.toolHeadPickaxe, Materials.Steel, Materials.Iron, "H", "S", "S");
+		added += addToolHeadRecipe(GT_Items.Tool_Pickaxe_TungstenSteel.getUndamaged(1), OrePrefixes.toolHeadPickaxe, Materials.TungstenSteel, Materials.Steel, "H", "S", "S");
+
+		// Shovels (1 head + 2 sticks)
+		added += addToolHeadRecipe(new ItemStack(Items.WOODEN_SHOVEL, 1), OrePrefixes.toolHeadShovel, Materials.Wood, Materials.Wood, "H", "S", "S");
+		added += addToolHeadRecipe(new ItemStack(Items.STONE_SHOVEL, 1), OrePrefixes.toolHeadShovel, Materials.Stone, Materials.Wood, "H", "S", "S");
+		added += addToolHeadRecipe(new ItemStack(Items.IRON_SHOVEL, 1), OrePrefixes.toolHeadShovel, Materials.Iron, Materials.Wood, "H", "S", "S");
+		added += addToolHeadRecipe(new ItemStack(Items.GOLDEN_SHOVEL, 1), OrePrefixes.toolHeadShovel, Materials.Gold, Materials.Wood, "H", "S", "S");
+		added += addToolHeadRecipe(new ItemStack(Items.DIAMOND_SHOVEL, 1), OrePrefixes.toolHeadShovel, Materials.Diamond, Materials.Wood, "H", "S", "S");
+		added += addToolHeadRecipe(GT_Items.Tool_Shovel_Bronze.getUndamaged(1), OrePrefixes.toolHeadShovel, Materials.Bronze, Materials.Wood, "H", "S", "S");
+		added += addToolHeadRecipe(GT_Items.Tool_Shovel_Steel.getUndamaged(1), OrePrefixes.toolHeadShovel, Materials.Steel, Materials.Iron, "H", "S", "S");
+		added += addToolHeadRecipe(GT_Items.Tool_Shovel_TungstenSteel.getUndamaged(1), OrePrefixes.toolHeadShovel, Materials.TungstenSteel, Materials.Steel, "H", "S", "S");
+
+		// Axes (1 head + 2 sticks)
+		added += addToolHeadRecipe(new ItemStack(Items.WOODEN_AXE, 1), OrePrefixes.toolHeadAxe, Materials.Wood, Materials.Wood, "H", "S", "S");
+		added += addToolHeadRecipe(new ItemStack(Items.STONE_AXE, 1), OrePrefixes.toolHeadAxe, Materials.Stone, Materials.Wood, "H", "S", "S");
+		added += addToolHeadRecipe(new ItemStack(Items.IRON_AXE, 1), OrePrefixes.toolHeadAxe, Materials.Iron, Materials.Wood, "H", "S", "S");
+		added += addToolHeadRecipe(new ItemStack(Items.GOLDEN_AXE, 1), OrePrefixes.toolHeadAxe, Materials.Gold, Materials.Wood, "H", "S", "S");
+		added += addToolHeadRecipe(new ItemStack(Items.DIAMOND_AXE, 1), OrePrefixes.toolHeadAxe, Materials.Diamond, Materials.Wood, "H", "S", "S");
+		added += addToolHeadRecipe(GT_Items.Tool_Axe_Bronze.getUndamaged(1), OrePrefixes.toolHeadAxe, Materials.Bronze, Materials.Wood, "H", "S", "S");
+		added += addToolHeadRecipe(GT_Items.Tool_Axe_Steel.getUndamaged(1), OrePrefixes.toolHeadAxe, Materials.Steel, Materials.Iron, "H", "S", "S");
+		added += addToolHeadRecipe(GT_Items.Tool_Axe_TungstenSteel.getUndamaged(1), OrePrefixes.toolHeadAxe, Materials.TungstenSteel, Materials.Steel, "H", "S", "S");
+
+		// Hoes (1 head + 2 sticks)
+		added += addToolHeadRecipe(new ItemStack(Items.WOODEN_HOE, 1), OrePrefixes.toolHeadHoe, Materials.Wood, Materials.Wood, "H", "S", "S");
+		added += addToolHeadRecipe(new ItemStack(Items.STONE_HOE, 1), OrePrefixes.toolHeadHoe, Materials.Stone, Materials.Wood, "H", "S", "S");
+		added += addToolHeadRecipe(new ItemStack(Items.IRON_HOE, 1), OrePrefixes.toolHeadHoe, Materials.Iron, Materials.Wood, "H", "S", "S");
+		added += addToolHeadRecipe(new ItemStack(Items.GOLDEN_HOE, 1), OrePrefixes.toolHeadHoe, Materials.Gold, Materials.Wood, "H", "S", "S");
+		added += addToolHeadRecipe(new ItemStack(Items.DIAMOND_HOE, 1), OrePrefixes.toolHeadHoe, Materials.Diamond, Materials.Wood, "H", "S", "S");
+		added += addToolHeadRecipe(GT_Items.Tool_Hoe_Bronze.getUndamaged(1), OrePrefixes.toolHeadHoe, Materials.Bronze, Materials.Wood, "H", "S", "S");
+		added += addToolHeadRecipe(GT_Items.Tool_Hoe_Steel.getUndamaged(1), OrePrefixes.toolHeadHoe, Materials.Steel, Materials.Iron, "H", "S", "S");
+		added += addToolHeadRecipe(GT_Items.Tool_Hoe_TungstenSteel.getUndamaged(1), OrePrefixes.toolHeadHoe, Materials.TungstenSteel, Materials.Steel, "H", "S", "S");
+
+		// Saws (1 head + 4 sticks)
+		added += addToolHeadRecipe(GT_Items.Tool_Saw_Iron.getUndamaged(1), OrePrefixes.toolHeadSaw, Materials.Iron, Materials.Wood, "SSS", "HS ");
+		added += addToolHeadRecipe(GT_Items.Tool_Saw_Bronze.getUndamaged(1), OrePrefixes.toolHeadSaw, Materials.Bronze, Materials.Wood, "SSS", "HS ");
+		added += addToolHeadRecipe(GT_Items.Tool_Saw_Steel.getUndamaged(1), OrePrefixes.toolHeadSaw, Materials.Steel, Materials.Iron, "SSS", "HS ");
+		added += addToolHeadRecipe(GT_Items.Tool_Saw_TungstenSteel.getUndamaged(1), OrePrefixes.toolHeadSaw, Materials.TungstenSteel, Materials.Steel, "SSS", "HS ");
+
+		// Hammers (1 head + 1 stick)
+		added += addToolHeadRecipe(GT_Items.Tool_Hammer_Iron.getUndamaged(1), OrePrefixes.toolHeadHammer, Materials.Iron, Materials.Wood, "H", "S");
+		added += addToolHeadRecipe(GT_Items.Tool_Hammer_Bronze.getUndamaged(1), OrePrefixes.toolHeadHammer, Materials.Bronze, Materials.Wood, "H", "S");
+		added += addToolHeadRecipe(GT_Items.Tool_Hammer_Rubber.getUndamaged(1), OrePrefixes.toolHeadHammer, Materials.Rubber, Materials.Wood, "H", "S");
+		added += addToolHeadRecipe(GT_Items.Tool_Hammer_Plastic.getUndamaged(1), OrePrefixes.toolHeadHammer, Materials.Plastic, Materials.Iron, "H", "S");
+		added += addToolHeadRecipe(GT_Items.Tool_Hammer_Steel.getUndamaged(1), OrePrefixes.toolHeadHammer, Materials.Steel, Materials.Iron, "H", "S");
+		added += addToolHeadRecipe(GT_Items.Tool_Hammer_TungstenSteel.getUndamaged(1), OrePrefixes.toolHeadHammer, Materials.TungstenSteel, Materials.Steel, "H", "S");
+
+		// Files (1 head + 1 stick)
+		added += addToolHeadRecipe(GT_Items.Tool_File_Iron.getUndamaged(1), OrePrefixes.toolHeadFile, Materials.Iron, Materials.Wood, "H", "S");
+		added += addToolHeadRecipe(GT_Items.Tool_File_Bronze.getUndamaged(1), OrePrefixes.toolHeadFile, Materials.Bronze, Materials.Wood, "H", "S");
+		added += addToolHeadRecipe(GT_Items.Tool_File_Steel.getUndamaged(1), OrePrefixes.toolHeadFile, Materials.Steel, Materials.Iron, "H", "S");
+		added += addToolHeadRecipe(GT_Items.Tool_File_TungstenSteel.getUndamaged(1), OrePrefixes.toolHeadFile, Materials.TungstenSteel, Materials.Steel, "H", "S");
+
+		GT_Log.log.info("Added tool head crafting recipes count=" + added);
+	}
+
+	private int addToolHeadRecipe(ItemStack output, OrePrefixes head, Materials material, Materials stickMaterial, String... rows) {
+		if (output == null || output.isEmpty()) return 0;
+		Object headOre = head.get(material);
+		Object stickOre = OrePrefixes.stick.get(stickMaterial);
+		if (GT_OreDictUnificator.getFirstOre(headOre, 1) == null || GT_OreDictUnificator.getFirstOre(stickOre, 1) == null) {
+			return 0;
+		}
+		Object[] recipe = new Object[rows.length + 4];
+		System.arraycopy(rows, 0, recipe, 0, rows.length);
+		recipe[rows.length] = 'H';
+		recipe[rows.length + 1] = headOre;
+		recipe[rows.length + 2] = 'S';
+		recipe[rows.length + 3] = stickOre;
+		return GT_ModHandler.addCraftingRecipe(output, false, true, false, recipe) ? 1 : 0;
 	}
 }

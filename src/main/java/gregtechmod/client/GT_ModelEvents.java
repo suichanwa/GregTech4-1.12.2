@@ -176,6 +176,14 @@ public final class GT_ModelEvents {
 		}, tinted.toArray(new Item[tinted.size()]));
 	}
 
+	// Registered before GT_LiquidAndFuelLoader runs in init, so stitch GT4 fluid sprites explicitly.
+	private static final String[] GT4_FLUID_SPRITES = new String[] {
+		"berylium", "calcium", "calciumcarbonate", "chlorine", "deuterium", "glyceryl",
+		"helium", "helium-3", "heliumplasma", "hydrogen", "lithium", "mercury",
+		"methane", "nitrocoalfuel", "nitrofuel", "nitrogen", "nitrogendioxide", "potassium",
+		"silicon", "sodium", "sodiumpersulfate", "steam", "tritium", "wolframium"
+	};
+
 	@SubscribeEvent
 	public static void stitch(TextureStitchEvent.Pre event) {
 		if (event.getMap() != Minecraft.getMinecraft().getTextureMapBlocks()) return;
@@ -187,7 +195,19 @@ public final class GT_ModelEvents {
 		for (Item item : Item.REGISTRY) {
 			if (item.getClass().getName().startsWith("gregtechmod.")) invokeRegister(item, "registerIcons", items);
 		}
-		GT_Mod.logger.info("GT4 phase6 sprites blocks={}/{} items={}/{}", blocks.filesPresent, blocks.registered, items.filesPresent, items.registered);
+		java.util.Set<ResourceLocation> fluidLocs = new java.util.LinkedHashSet<ResourceLocation>();
+		for (String name : GT4_FLUID_SPRITES) {
+			fluidLocs.add(new ResourceLocation("gregtech_addon", "blocks/fluids/fluid." + name));
+		}
+		for (net.minecraftforge.fluids.Fluid fluid : gregtechmod.common.GT_FluidRegistry.sFluids) {
+			if (fluid == null) continue;
+			if (fluid.getStill() != null) fluidLocs.add(fluid.getStill());
+			if (fluid.getFlowing() != null) fluidLocs.add(fluid.getFlowing());
+		}
+		for (ResourceLocation loc : fluidLocs) {
+			event.getMap().registerSprite(loc);
+		}
+		GT_Mod.logger.info("GT4 phase6 sprites blocks={}/{} items={}/{} fluids={}", blocks.filesPresent, blocks.registered, items.filesPresent, items.registered, fluidLocs.size());
 	}
 
 	private static void invokeRegister(Object target, String methodName, GT_IconRegister register) {
