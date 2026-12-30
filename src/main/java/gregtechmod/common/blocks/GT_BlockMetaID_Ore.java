@@ -342,6 +342,11 @@ public class GT_BlockMetaID_Ore extends Block {
 		return state.getValue(META).intValue();
 	}
 
+	@Override
+	public int damageDropped(net.minecraft.block.state.IBlockState state) {
+		return getMetaFromState(state);
+	}
+
 
 	@Override
 	public java.util.List<ItemStack> getDrops(net.minecraft.world.IBlockAccess world, net.minecraft.util.math.BlockPos pos, net.minecraft.block.state.IBlockState state, int fortune) {

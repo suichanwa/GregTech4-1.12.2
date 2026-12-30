@@ -2,6 +2,7 @@ package gregtechmod.client;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -11,6 +12,9 @@ import org.lwjgl.util.vector.Vector3f;
 
 import gregtechmod.GT_Mod;
 import gregtechmod.api.GregTech_API;
+import gregtechmod.api.interfaces.IIconContainer;
+import gregtechmod.api.items.GT_MetaGenerated_Item;
+import gregtechmod.api.util.GT_Utility;
 import gregtechmod.common.render.GT_IconState;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
@@ -26,6 +30,7 @@ import net.minecraft.client.renderer.block.model.ItemOverrideList;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.client.renderer.block.model.ModelRotation;
 import net.minecraft.client.renderer.block.statemap.StateMapperBase;
+import net.minecraft.client.renderer.color.IItemColor;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.entity.EntityLivingBase;
@@ -36,8 +41,10 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
+import net.minecraftforge.client.event.ColorHandlerEvent;
 import net.minecraftforge.client.event.ModelRegistryEvent;
 import net.minecraftforge.client.event.TextureStitchEvent;
+import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.client.model.ICustomModelLoader;
 import net.minecraftforge.client.model.IModel;
 import net.minecraftforge.client.model.ItemLayerModel;
@@ -95,6 +102,26 @@ public final class GT_ModelEvents {
 	}
 
 	@SubscribeEvent
+	public static void registerItemColors(ColorHandlerEvent.Item event) {
+		List<Item> tinted = new ArrayList<Item>();
+		for (Item item : Item.REGISTRY) {
+			if (item instanceof GT_MetaGenerated_Item) tinted.add(item);
+		}
+		if (tinted.isEmpty()) return;
+		event.getItemColors().registerItemColorHandler(new IItemColor() {
+			@Override
+			public int colorMultiplier(ItemStack stack, int tintIndex) {
+				if (tintIndex != 0 || !(stack.getItem() instanceof GT_MetaGenerated_Item)) return 0xFFFFFF;
+				if (stack.getMetadata() < 0 || stack.getMetadata() >= 32000) return 0xFFFFFF;
+				if (GT_Utility.getFluidForFilledItem(stack) != null) return 0xFFFFFF;
+				short[] rgb = ((GT_MetaGenerated_Item) stack.getItem()).getRGBa(stack);
+				if (rgb == null || rgb.length < 3) return 0xFFFFFF;
+				return ((rgb[0] & 255) << 16) | ((rgb[1] & 255) << 8) | (rgb[2] & 255);
+			}
+		}, tinted.toArray(new Item[tinted.size()]));
+	}
+
+	@SubscribeEvent
 	public static void stitch(TextureStitchEvent.Pre event) {
 		if (event.getMap() != Minecraft.getMinecraft().getTextureMapBlocks()) return;
 		GT_IconRegister blocks = new GT_IconRegister(event.getMap(), false);
@@ -119,6 +146,32 @@ public final class GT_ModelEvents {
 				return;
 			}
 		}
+	}
+
+	static List<GT_SpriteIcon> itemLayers(ItemStack stack) {
+		List<GT_SpriteIcon> layers = new ArrayList<GT_SpriteIcon>();
+		IIcon icon = iconOf(stack);
+		if (!(icon instanceof GT_SpriteIcon) || ((GT_SpriteIcon) icon).sprite == null) return layers;
+		layers.add((GT_SpriteIcon) icon);
+		if (!(stack.getItem() instanceof GT_MetaGenerated_Item)) return layers;
+		int meta = stack.getMetadata();
+		if (meta < 0 || meta >= 32000) return layers;
+		GT_MetaGenerated_Item item = (GT_MetaGenerated_Item) stack.getItem();
+		FluidStack fluid = GT_Utility.getFluidForFilledItem(stack);
+		if (fluid != null && fluid.getFluid() != null) {
+			ResourceLocation still = fluid.getFluid().getStill(fluid);
+			if (still != null) {
+				TextureAtlasSprite sprite = Minecraft.getMinecraft().getTextureMapBlocks().getAtlasSprite(still.toString());
+				TextureAtlasSprite missing = Minecraft.getMinecraft().getTextureMapBlocks().getMissingSprite();
+				if (sprite != null && sprite != missing) layers.add(new GT_SpriteIcon(still.toString(), still, sprite, true));
+			}
+		}
+		IIconContainer container = item.getIconContainer(meta);
+		if (container != null && container.getOverlayIcon() instanceof GT_SpriteIcon) {
+			GT_SpriteIcon overlay = (GT_SpriteIcon) container.getOverlayIcon();
+			if (overlay.sprite != null) layers.add(overlay);
+		}
+		return layers;
 	}
 
 	public static IIcon iconOf(ItemStack stack) {
@@ -205,15 +258,26 @@ public final class GT_ModelEvents {
 		private final ItemOverrideList overrides = new ItemOverrideList(Collections.<net.minecraft.client.renderer.block.model.ItemOverride>emptyList()) {
 			@Override
 			public IBakedModel handleItemState(IBakedModel original, ItemStack stack, World world, EntityLivingBase entity) {
-				IIcon icon = iconOf(stack);
-				if (!(icon instanceof GT_SpriteIcon) || ((GT_SpriteIcon) icon).sprite == null) return missing();
-				final GT_SpriteIcon spriteIcon = (GT_SpriteIcon) icon;
-				IBakedModel cached = ITEM_CACHE.get(spriteIcon.location.toString());
+				List<GT_SpriteIcon> layers = itemLayers(stack);
+				if (layers.isEmpty()) return missing();
+				StringBuilder keyBuilder = new StringBuilder();
+				com.google.common.collect.ImmutableList.Builder<ResourceLocation> locations = com.google.common.collect.ImmutableList.builder();
+				final Map<ResourceLocation, TextureAtlasSprite> sprites = new HashMap<ResourceLocation, TextureAtlasSprite>();
+				for (GT_SpriteIcon layer : layers) {
+					keyBuilder.append(layer.location.toString()).append('|');
+					locations.add(layer.location);
+					sprites.put(layer.location, layer.sprite);
+				}
+				String key = keyBuilder.toString();
+				IBakedModel cached = ITEM_CACHE.get(key);
 				if (cached != null) return cached;
-				IBakedModel baked = new ItemLayerModel(com.google.common.collect.ImmutableList.of(spriteIcon.location)).bake(TRSRTransformation.identity(), DefaultVertexFormats.ITEM, new java.util.function.Function<ResourceLocation, TextureAtlasSprite>() {
-					@Override public TextureAtlasSprite apply(ResourceLocation location) { return spriteIcon.sprite; }
+				IBakedModel baked = new ItemLayerModel(locations.build()).bake(TRSRTransformation.identity(), DefaultVertexFormats.ITEM, new java.util.function.Function<ResourceLocation, TextureAtlasSprite>() {
+					@Override public TextureAtlasSprite apply(ResourceLocation location) {
+						TextureAtlasSprite sprite = sprites.get(location);
+						return sprite != null ? sprite : Minecraft.getMinecraft().getTextureMapBlocks().getMissingSprite();
+					}
 				});
-				ITEM_CACHE.put(spriteIcon.location.toString(), baked);
+				ITEM_CACHE.put(key, baked);
 				return baked;
 			}
 		};

@@ -630,6 +630,19 @@ public class GT_BlockMetaID_Machine extends BlockContainer implements IDebugable
 	}
 
 	@Override
+	public ItemStack getPickBlock(IBlockState state, net.minecraft.util.math.RayTraceResult target, World world, BlockPos pos, EntityPlayer player) {
+		TileEntity tile = world.getTileEntity(pos);
+		int damage;
+		if (tile instanceof IGregTechTileEntity) {
+			damage = ((IGregTechTileEntity) tile).getMetaTileID();
+		} else {
+			int meta = getMetaFromState(state);
+			damage = meta > 0 && meta < 16 ? meta : 0;
+		}
+		return new ItemStack(this, 1, damage);
+	}
+
+	@Override
 	public void getDrops(NonNullList<ItemStack> drops, IBlockAccess world, BlockPos pos, IBlockState state, int fortune) {
 		if (GT_MetaItem_Component.instance == null) return;
 		ItemStack stack = GT_MetaItem_Component.instance.getStack(22, 1);
