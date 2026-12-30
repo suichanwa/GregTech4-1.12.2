@@ -1005,4 +1005,16 @@ public class GT_BlockMetaID_Machine extends BlockContainer implements IDebugable
 	public net.minecraft.block.state.IBlockState getExtendedState(net.minecraft.block.state.IBlockState state, net.minecraft.world.IBlockAccess world, net.minecraft.util.math.BlockPos pos) {
 		return gregtechmod.common.render.GT_IconState.extend(this, state, world, pos);
 	}
+
+	@Override
+	@net.minecraftforge.fml.relauncher.SideOnly(net.minecraftforge.fml.relauncher.Side.CLIENT)
+	public boolean addDestroyEffects(World world, BlockPos pos, net.minecraft.client.particle.ParticleManager manager) {
+		return gregtechmod.client.GT_ModelEvents.addDestroyEffects(world, pos, manager);
+	}
+
+	@Override
+	@net.minecraftforge.fml.relauncher.SideOnly(net.minecraftforge.fml.relauncher.Side.CLIENT)
+	public boolean addHitEffects(IBlockState state, World world, net.minecraft.util.math.RayTraceResult target, net.minecraft.client.particle.ParticleManager manager) {
+		return gregtechmod.client.GT_ModelEvents.addHitEffects(state, world, target, manager);
+	}
 }

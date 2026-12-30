@@ -64,6 +64,7 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
 
 /**
  * Dynamic 3D block/pipe models and 2D item models for every GregTech registry name.
@@ -707,6 +708,65 @@ public final class GT_ModelEvents {
 		@Override public TextureAtlasSprite getParticleTexture() { return spriteOf(GregTech_API.FAIL_ICON); }
 		@Override public ItemCameraTransforms getItemCameraTransforms() { return BLOCK_TRANSFORMS; }
 		@Override public ItemOverrideList getOverrides() { return ItemOverrideList.NONE; }
+	}
+
+	@SideOnly(Side.CLIENT)
+	private static TextureAtlasSprite blockParticleSprite(World world, net.minecraft.util.math.BlockPos pos, IBlockState state, int side) {
+		IIcon icon = GT_IconState.worldIcon(state.getBlock(), world, pos, side);
+		if (icon == null || icon == GregTech_API.FAIL_ICON) {
+			int meta = 0;
+			try { meta = state.getBlock().getMetaFromState(state); } catch (RuntimeException ignored) {}
+			IIcon fallback = GT_IconState.sideMetaIcon(state.getBlock(), side, meta);
+			if (fallback != null) icon = fallback;
+		}
+		return spriteOf(icon);
+	}
+
+	@SideOnly(Side.CLIENT)
+	public static boolean addDestroyEffects(World world, net.minecraft.util.math.BlockPos pos, net.minecraft.client.particle.ParticleManager manager) {
+		IBlockState state = world.getBlockState(pos);
+		TextureAtlasSprite sprite = blockParticleSprite(world, pos, state, 2);
+		for (int x = 0; x < 4; x++) {
+			for (int y = 0; y < 4; y++) {
+				for (int z = 0; z < 4; z++) {
+					double fx = (x + 0.5D) / 4.0D;
+					double fy = (y + 0.5D) / 4.0D;
+					double fz = (z + 0.5D) / 4.0D;
+					net.minecraft.client.particle.ParticleDigging p = new net.minecraft.client.particle.ParticleDigging(
+						world, pos.getX() + fx, pos.getY() + fy, pos.getZ() + fz,
+						fx - 0.5D, fy - 0.5D, fz - 0.5D, state) {};
+					p.setBlockPos(pos);
+					p.setParticleTexture(sprite);
+					manager.addEffect(p);
+				}
+			}
+		}
+		return true;
+	}
+
+	@SideOnly(Side.CLIENT)
+	public static boolean addHitEffects(IBlockState state, World world, net.minecraft.util.math.RayTraceResult target, net.minecraft.client.particle.ParticleManager manager) {
+		if (target == null || target.getBlockPos() == null) return false;
+		net.minecraft.util.math.BlockPos pos = target.getBlockPos();
+		EnumFacing facing = target.sideHit == null ? EnumFacing.UP : target.sideHit;
+		TextureAtlasSprite sprite = blockParticleSprite(world, pos, state, facing.getIndex());
+		java.util.Random rand = world.rand;
+		double x = pos.getX() + rand.nextDouble() * 0.8D + 0.1D;
+		double y = pos.getY() + rand.nextDouble() * 0.8D + 0.1D;
+		double z = pos.getZ() + rand.nextDouble() * 0.8D + 0.1D;
+		if (facing == EnumFacing.DOWN) y = pos.getY() - 0.1D;
+		else if (facing == EnumFacing.UP) y = pos.getY() + 1.1D;
+		else if (facing == EnumFacing.NORTH) z = pos.getZ() - 0.1D;
+		else if (facing == EnumFacing.SOUTH) z = pos.getZ() + 1.1D;
+		else if (facing == EnumFacing.WEST) x = pos.getX() - 0.1D;
+		else if (facing == EnumFacing.EAST) x = pos.getX() + 1.1D;
+		net.minecraft.client.particle.ParticleDigging p = new net.minecraft.client.particle.ParticleDigging(world, x, y, z, 0.0D, 0.0D, 0.0D, state) {};
+		p.setBlockPos(pos);
+		p.setParticleTexture(sprite);
+		p.multiplyVelocity(0.2F);
+		p.multipleParticleScaleBy(0.6F);
+		manager.addEffect(p);
+		return true;
 	}
 
 	static IBakedModel missing() {

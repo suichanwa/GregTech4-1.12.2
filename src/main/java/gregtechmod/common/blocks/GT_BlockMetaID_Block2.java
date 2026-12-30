@@ -313,4 +313,16 @@ public class GT_BlockMetaID_Block2 extends Block {
 	public net.minecraft.block.state.IBlockState getExtendedState(net.minecraft.block.state.IBlockState state, net.minecraft.world.IBlockAccess world, net.minecraft.util.math.BlockPos pos) {
 		return gregtechmod.common.render.GT_IconState.extend(this, state, world, pos);
 	}
+
+	@Override
+	@SideOnly(Side.CLIENT)
+	public boolean addDestroyEffects(World world, net.minecraft.util.math.BlockPos pos, net.minecraft.client.particle.ParticleManager manager) {
+		return gregtechmod.client.GT_ModelEvents.addDestroyEffects(world, pos, manager);
+	}
+
+	@Override
+	@SideOnly(Side.CLIENT)
+	public boolean addHitEffects(net.minecraft.block.state.IBlockState state, World world, net.minecraft.util.math.RayTraceResult target, net.minecraft.client.particle.ParticleManager manager) {
+		return gregtechmod.client.GT_ModelEvents.addHitEffects(state, world, target, manager);
+	}
 }
