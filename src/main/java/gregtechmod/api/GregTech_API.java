@@ -123,7 +123,32 @@ public class GregTech_API {
 	public static long sServerTickCounter = 0, sClientTickCounter = 0, sWorldTickCounter = 0;
 	
 	/** Getting assigned by the Config */
-	public static boolean sDoShowAllItemsInCreative = false, sColoredGUI = true, sConstantEnergy = true, sMachineExplosions = true, sMachineFlammable = true, sMachineNonWrenchExplosions = true, sMachineRainExplosions = true, sMachineThunderExplosions = true, sMachineFireExplosions = true, sMachineWireFire = true;
+	public static boolean sDoShowAllItemsInCreative = false, sHideUnusedIngotVariants = true, sDisableHiddenMetaItems = false, sColoredGUI = true, sConstantEnergy = true, sMachineExplosions = true, sMachineFlammable = true, sMachineNonWrenchExplosions = true, sMachineRainExplosions = true, sMachineThunderExplosions = true, sMachineFireExplosions = true, sMachineWireFire = true;
+	public static final Set<String> sHiddenMetaItemPrefixes = new HashSet<String>();
+	public static final Set<String> sHiddenMaterials = new HashSet<String>();
+
+	public static boolean isMetaItemHidden(gregtechmod.api.enums.OrePrefixes aPrefix, Materials aMaterial) {
+		if (aPrefix != null) {
+			if (sHideUnusedIngotVariants) {
+				switch (aPrefix) {
+					case ingotDouble:
+					case ingotTriple:
+					case ingotQuadruple:
+					case ingotQuintuple:
+					case plateDouble:
+					case plateTriple:
+					case plateQuadruple:
+					case plateQuintuple:
+						return true;
+					default:
+						break;
+				}
+			}
+			if (sHiddenMetaItemPrefixes.contains(aPrefix.name().toLowerCase(Locale.ROOT))) return true;
+		}
+		if (aMaterial != null && sHiddenMaterials.contains(aMaterial.name().toLowerCase(Locale.ROOT))) return true;
+		return false;
+	}
 	
 	/** Getting assigned by the Mod loading */
 	public static boolean sPreloadStarted = false, sPreloadFinished = false, sLoadStarted = false, sLoadFinished = false, sPostloadStarted = false, sPostloadFinished = false;

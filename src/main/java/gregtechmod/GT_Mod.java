@@ -271,6 +271,18 @@ public class GT_Mod implements IGT_Mod {
         GregTech_API.sConstantEnergy = mainConfig.get("machines", "constant_need_of_energy", true).getBoolean(false);
         GregTech_API.sColoredGUI = mainConfig.get("machines", "colored_guis_when_painted", true).getBoolean(false);
         GregTech_API.sDoShowAllItemsInCreative = mainConfig.get("general", "show_all_metaitems_in_creative_and_NEI", false).getBoolean(false);
+        GregTech_API.sHideUnusedIngotVariants = mainConfig.get("general", "hide_unused_ingot_variants", true, "Hide unused multi-ingot/multi-plate variants (ingotDouble..Quintuple, plateDouble..Quintuple) from creative and HEI/JEI.").getBoolean(true);
+        GregTech_API.sDisableHiddenMetaItems = mainConfig.get("general", "disable_hidden_metaitems", false, "When true, skip generating items/OreDict entries matched by hide_unused_ingot_variants, hidden_metaitem_prefixes, and hidden_materials. Leave false for existing worlds.").getBoolean(false);
+        GregTech_API.sHiddenMetaItemPrefixes.clear();
+        for (String s : mainConfig.get("general", "hidden_metaitem_prefixes", new String[0], "Case-insensitive OrePrefixes names to hide (e.g. ingotDouble, plateDense, round, bolt, screw, ring).").getStringList()) {
+            String trimmed = s == null ? "" : s.trim().toLowerCase(java.util.Locale.ROOT);
+            if (!trimmed.isEmpty()) GregTech_API.sHiddenMetaItemPrefixes.add(trimmed);
+        }
+        GregTech_API.sHiddenMaterials.clear();
+        for (String s : mainConfig.get("general", "hidden_materials", new String[0], "Case-insensitive Materials names to hide (e.g. Cerium, Dysprosium, Lanthanum, Neodymium, Yttrium).").getStringList()) {
+            String trimmed = s == null ? "" : s.trim().toLowerCase(java.util.Locale.ROOT);
+            if (!trimmed.isEmpty()) GregTech_API.sHiddenMaterials.add(trimmed);
+        }
         sNerfedStoneTools = mainConfig.get("general", "smallerStoneToolDurability", true).getBoolean(true);
 
         sItemDespawnTime = mainConfig.get("general", "ItemDespawnTime", 6000).getInt(6000);

@@ -126,6 +126,7 @@ public abstract class GT_MetaGenerated_Item extends GT_Generic_Item implements I
 	public boolean doesMaterialAllowGeneration(OrePrefixes aPrefix, Materials aMaterial) {
 		// You have to check for at least these Conditions in every Case! So add a super Call like the following for this before executing your Code:
 		// if (!super.doesMaterialAllowGeneration(aPrefix, aMaterial)) return false;
+		if (GregTech_API.sDisableHiddenMetaItems && GregTech_API.isMetaItemHidden(aPrefix, aMaterial)) return false;
 		return aPrefix != null && aMaterial != null && !aPrefix.dontGenerateItem(aMaterial);
 	}
 	
@@ -319,7 +320,13 @@ public abstract class GT_MetaGenerated_Item extends GT_Generic_Item implements I
     @SideOnly(Side.CLIENT)
 	@SuppressWarnings({ "rawtypes", "unchecked" })
     public final void getSubItems(CreativeTabs aCreativeTab, net.minecraft.util.NonNullList<ItemStack> aList) {
-        for (int i = 0; i < 32000; i++) if (doesMaterialAllowGeneration(mGeneratedPrefixList[i / 1000], GregTech_API.sGeneratedMaterials[i % 1000]) && doesShowInCreative(mGeneratedPrefixList[i / 1000], GregTech_API.sGeneratedMaterials[i % 1000], GregTech_API.sDoShowAllItemsInCreative)) aList.add(new ItemStack(this, 1, i));
+        for (int i = 0; i < 32000; i++) {
+            OrePrefixes tPrefix = mGeneratedPrefixList[i / 1000];
+            Materials tMaterial = GregTech_API.sGeneratedMaterials[i % 1000];
+            if (doesMaterialAllowGeneration(tPrefix, tMaterial) && !GregTech_API.isMetaItemHidden(tPrefix, tMaterial) && doesShowInCreative(tPrefix, tMaterial, GregTech_API.sDoShowAllItemsInCreative)) {
+                aList.add(new ItemStack(this, 1, i));
+            }
+        }
         for (int i = 0, j = mEnabledItems.length(); i < j; i++) if (mEnabledItems.get(i)) {
     		Integer[] tStats = mElectricStats.get((short)(32000+i));
     		if (tStats != null && tStats[3] < 0) {
