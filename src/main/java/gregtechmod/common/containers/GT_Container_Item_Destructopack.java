@@ -100,8 +100,8 @@ public class GT_Container_Item_Destructopack extends Container {
 	@Override
 	public ItemStack transferStackInSlot(EntityPlayer par1EntityPlayer, int aSlotIndex) {
         Slot slotObject = (Slot)inventorySlots.get(aSlotIndex);
-        slotObject.putStack(null);
-        return null;
+        slotObject.putStack(ItemStack.EMPTY);
+        return ItemStack.EMPTY;
 	}
 	
 	protected ItemStack emtpyContainer(ItemStack held, EntityPlayer player, boolean leftClick) {

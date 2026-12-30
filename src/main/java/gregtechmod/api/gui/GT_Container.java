@@ -277,30 +277,35 @@ public class GT_Container extends Container {
     
     @Override
 	public ItemStack transferStackInSlot(EntityPlayer aPlayer, int aSlotIndex) {
-        ItemStack stack = null;
+        ItemStack stack = ItemStack.EMPTY;
+        if (aSlotIndex < 0 || aSlotIndex >= inventorySlots.size()) return ItemStack.EMPTY;
         Slot slotObject = (Slot)inventorySlots.get(aSlotIndex);
         
         //null checks and checks if the item can be stacked (maxStackSize > 1)
         if (getSlotCount() > 0 && slotObject != null && slotObject.getHasStack() && !(slotObject instanceof GT_Slot_Holo)) {
             ItemStack stackInSlot = slotObject.getStack();
             stack = GT_Utility.copy(stackInSlot);
+            if (stack == null || stack.isEmpty()) return ItemStack.EMPTY;
             
             //TileEntity -> Player
             if (aSlotIndex < getAllSlotCount()) {
-            	if (doesBindPlayerInventory())
-            		if (!mergeItemStack(stackInSlot, getAllSlotCount(), getAllSlotCount()+36, true)) {
-            			return null;
+            	if (!doesBindPlayerInventory() || !mergeItemStack(stackInSlot, getAllSlotCount(), getAllSlotCount()+36, true)) {
+            		return ItemStack.EMPTY;
                 }
             //Player -> TileEntity
             } else if (!mergeItemStack(stackInSlot, getSlotStartIndex(), getSlotStartIndex()+getShiftClickSlotCount(), false)) {
-                return null;
+                return ItemStack.EMPTY;
             }
 
-            if (stackInSlot.getCount() == 0) {
-                slotObject.putStack(null);
+            if (stackInSlot.isEmpty() || stackInSlot.getCount() <= 0) {
+                slotObject.putStack(ItemStack.EMPTY);
             } else {
                 slotObject.onSlotChanged();
             }
+            if (stackInSlot.getCount() == stack.getCount()) {
+                return ItemStack.EMPTY;
+            }
+            slotObject.onTake(aPlayer, stackInSlot);
         }
         return stack;
 	}
@@ -325,7 +330,7 @@ public class GT_Container extends Container {
                 var7 = (Slot)this.inventorySlots.get(var6);
                 var8 = var7.getStack();
                 
-                if (!(var7 instanceof GT_Slot_Holo) && !(var7 instanceof GT_Slot_Output) && var8 != null && var8.getItem() == aStack.getItem() && (!aStack.getHasSubtypes() || aStack.getItemDamage() == var8.getItemDamage()) && ItemStack.areItemStackTagsEqual(aStack, var8)) {
+                if (!(var7 instanceof GT_Slot_Holo) && !(var7 instanceof GT_Slot_Output) && !(var7 instanceof GT_FluidSlot) && (par4 || var7.isItemValid(aStack)) && var8 != null && !var8.isEmpty() && var8.getItem() == aStack.getItem() && (!aStack.getHasSubtypes() || aStack.getItemDamage() == var8.getItemDamage()) && ItemStack.areItemStackTagsEqual(aStack, var8)) {
                     int var9 = var8.getCount() + aStack.getCount();
 
                     if (var9 <= aStack.getMaxStackSize()) {
@@ -365,7 +370,7 @@ public class GT_Container extends Container {
                 var7 = (Slot)this.inventorySlots.get(var6);
                 var8 = var7.getStack();
 
-                if (var8 == null)
+                if (!(var7 instanceof GT_Slot_Holo) && !(var7 instanceof GT_Slot_Output) && !(var7 instanceof GT_FluidSlot) && (par4 || var7.isItemValid(aStack)) && (var8 == null || var8.isEmpty()))
                 {
                     var7.putStack(GT_Utility.copy(aStack));
                     var7.onSlotChanged();
