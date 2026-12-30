@@ -658,14 +658,20 @@ public class GT_BlockMetaID_Machine extends BlockContainer implements IDebugable
 	@Override
 	public boolean onBlockActivated(World world, BlockPos pos, IBlockState state, EntityPlayer player, EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ) {
 		TileEntity tile = world.getTileEntity(pos);
-		if (tile == null || player.isSneaking() || world.isRemote) return false;
+		if (tile == null || player.isSneaking()) return false;
 		int side = facing == null ? 0 : facing.getIndex();
 		if (tile instanceof GT_TileEntityMetaID_Machine) {
+			if (world.isRemote) return true;
 			GT_TileEntityMetaID_Machine machine = (GT_TileEntityMetaID_Machine) tile;
 			return machine.isUseableByPlayer(player) && machine.openGUI(player, getMetaFromState(state));
 		}
 		if (tile instanceof IGregTechTileEntity) {
 			IGregTechTileEntity machine = (IGregTechTileEntity) tile;
+			if (world.isRemote) {
+				if (machine.onRightclick(player, (byte) side, hitX, hitY, hitZ)) return true;
+				// Prevent client-side block placement when opening a machine GUI with a block in hand.
+				return !(machine instanceof gregtechmod.api.metatileentity.BaseMetaPipeEntity);
+			}
 			return machine.isUsableByPlayer(player) && machine.onRightclick(player, (byte) side, hitX, hitY, hitZ);
 		}
 		return false;
