@@ -1466,6 +1466,7 @@ sensor.eut=Consumes: %s EU/t
 sensor.nodata=Нет информации
 
 nei.alloy_smelter.title=Создание сплавов
+nei.hammer.title=Кузнечный молот
 nei.assembler.title=Сборочный автомат
 nei.bender.title=Прокатный стан
 nei.bender.info.1=Микросхемы не обязательны

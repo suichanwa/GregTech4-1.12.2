@@ -16,10 +16,16 @@ import gregtechmod.common.gui.GT_GUIContainer_BasicMachine_AlloySmelter;
 import gregtechmod.common.gui.GT_GUIContainer_BasicMachine_Assembler;
 import gregtechmod.common.gui.GT_GUIContainer_BasicMachine_Bender;
 import gregtechmod.common.gui.GT_GUIContainer_BasicMachine_Canner;
+import gregtechmod.common.gui.GT_GUIContainer_BasicMachine_Compressor;
 import gregtechmod.common.gui.GT_GUIContainer_BasicMachine_Cutter;
+import gregtechmod.common.gui.GT_GUIContainer_BasicMachine_E_Furnace;
+import gregtechmod.common.gui.GT_GUIContainer_BasicMachine_Extractor;
 import gregtechmod.common.gui.GT_GUIContainer_BasicMachine_Extruder;
+import gregtechmod.common.gui.GT_GUIContainer_BasicMachine_Hammer;
 import gregtechmod.common.gui.GT_GUIContainer_BasicMachine_Lathe;
+import gregtechmod.common.gui.GT_GUIContainer_BasicMachine_Macerator;
 import gregtechmod.common.gui.GT_GUIContainer_BasicMachine_Wiremill;
+import gregtechmod.common.gui.GT_GUIContainer_Scrapboxinator;
 import gregtechmod.common.gui.GT_GUIContainer_BlastFurnace;
 import gregtechmod.common.gui.GT_GUIContainer_BronzeBlastFurnace;
 import gregtechmod.common.gui.GT_GUIContainer_Centrifuge;
@@ -46,6 +52,7 @@ import mezz.jei.api.ingredients.IIngredients;
 import mezz.jei.api.recipe.IRecipeCategory;
 import mezz.jei.api.recipe.IRecipeCategoryRegistration;
 import mezz.jei.api.recipe.IRecipeWrapper;
+import mezz.jei.api.recipe.VanillaRecipeCategoryUid;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.resources.I18n;
@@ -67,6 +74,13 @@ public class GT_JEIPlugin implements IModPlugin {
 
 	private static boolean active() {
 		return FMLCommonHandler.instance().getSide().isClient() && Loader.isModLoaded("nei");
+	}
+
+	private static void addCatalysts(IModRegistry registry, String uid, int... ids) {
+		for (int id : ids) {
+			ItemStack cat = machineStack(id);
+			if (!cat.isEmpty()) registry.addRecipeCatalyst(cat, uid);
+		}
 	}
 
 	private static ItemStack machineStack(int id) {
@@ -111,6 +125,14 @@ public class GT_JEIPlugin implements IModPlugin {
 			}
 		}
 
+		// 4.16.44 bound these GUIs to vanilla smelting and the IC2 pages. IC2 2.8
+		// category uids are the TeBlock names (macerator, extractor, compressor).
+		addCatalysts(registry, VanillaRecipeCategoryUid.SMELTING, 54, 63, 131, 138);
+		addCatalysts(registry, "macerator", 50, 130);
+		addCatalysts(registry, "extractor", 51, 135);
+		addCatalysts(registry, "compressor", 52, 134);
+		addCatalysts(registry, VanillaRecipeCategoryUid.CRAFTING, 128);
+
 		// Recipe click areas matching every GT4 machine GUI progress bar.
 		registry.addRecipeClickArea(GT_GUIContainer_Centrifuge.class, 74, 11, 18, 12, "gregtech_addon.centrifuge");
 		registry.addRecipeClickArea(GT_GUIContainer_Electrolyzer.class, 73, 34, 30, 10, "gregtech_addon.electrolyzer");
@@ -125,6 +147,12 @@ public class GT_JEIPlugin implements IModPlugin {
 		registry.addRecipeClickArea(GT_GUIContainer_DistillationTower.class, 80, 4, 16, 72, "gregtech_addon.distillation");
 		registry.addRecipeClickArea(GT_GUIContainer_BasicMachine_Wiremill.class, 78, 24, 20, 18, "gregtech_addon.wiremill");
 		registry.addRecipeClickArea(GT_GUIContainer_BasicMachine_AlloySmelter.class, 78, 24, 20, 18, "gregtech_addon.alloy");
+		registry.addRecipeClickArea(GT_GUIContainer_BasicMachine_E_Furnace.class, 78, 24, 20, 18, VanillaRecipeCategoryUid.SMELTING);
+		registry.addRecipeClickArea(GT_GUIContainer_BasicMachine_Macerator.class, 78, 24, 20, 18, "macerator");
+		registry.addRecipeClickArea(GT_GUIContainer_BasicMachine_Extractor.class, 78, 24, 20, 18, "extractor");
+		registry.addRecipeClickArea(GT_GUIContainer_BasicMachine_Compressor.class, 78, 24, 20, 18, "compressor");
+		registry.addRecipeClickArea(GT_GUIContainer_BasicMachine_Hammer.class, 78, 24, 20, 18, "gregtech_addon.hammer");
+		registry.addRecipeClickArea(GT_GUIContainer_Scrapboxinator.class, 56, 51, 18, 18, "ic2.scrapbox");
 		registry.addRecipeClickArea(GT_GUIContainer_BasicMachine_Canner.class, 78, 24, 20, 18, "gregtech_addon.canner");
 		registry.addRecipeClickArea(GT_GUIContainer_BasicMachine_Bender.class, 78, 24, 20, 18, "gregtech_addon.bender");
 		registry.addRecipeClickArea(GT_GUIContainer_BasicMachine_Assembler.class, 78, 24, 20, 18, "gregtech_addon.assembler");
@@ -306,6 +334,7 @@ public class GT_JEIPlugin implements IModPlugin {
 		ArrowDef[] basicArrow = new ArrowDef[] { new ArrowDef(176, 0, 20, 18, 78, 24, IDrawableAnimated.StartDirection.LEFT) };
 
 		m.put("alloy", new Layout("neialloysmelter.png", 5, 5, 166, 86, 52, new int[] { 56, 132 }, in2, out1, new SlotPos[0], new SlotPos[0], basicArrow, false, false, false, false));
+		m.put("hammer", new Layout("neialloysmelter.png", 5, 5, 166, 86, 52, new int[] { 133 }, in2, out1, new SlotPos[0], new SlotPos[0], basicArrow, false, false, false, false));
 		m.put("assembler", new Layout("neiassembler.png", 5, 5, 166, 86, 52, new int[] { 60 }, in2, out1, new SlotPos[0], new SlotPos[0], basicArrow, false, false, false, false));
 		m.put("bender", new Layout("neibender.png", 5, 5, 166, 86, 52, new int[] { 59 }, in2, out1, new SlotPos[0], new SlotPos[0], basicArrow, false, false, false, false));
 		m.put("extruder", new Layout("neiextruder.png", 5, 5, 166, 86, 52, new int[] { 115 }, in2, out1, new SlotPos[0], new SlotPos[0], basicArrow, false, false, false, false));

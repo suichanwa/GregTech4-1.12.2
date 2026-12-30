@@ -1076,6 +1076,7 @@ sensor.eut=Consumes: %s EU/t
 sensor.nodata=No data
 
 nei.alloy_smelter.title=Alloy Smelter
+nei.hammer.title=Forge Hammer
 nei.assembler.title=Assembling Machine
 nei.bender.title=Plate Bending Machine
 nei.blast_furnance.title=Industrial Blast Furnace

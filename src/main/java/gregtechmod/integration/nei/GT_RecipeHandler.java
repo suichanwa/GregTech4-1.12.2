@@ -17,6 +17,7 @@ import gregtechmod.integration.nei.handlers.ExtruderRecipeHandler;
 import gregtechmod.integration.nei.handlers.FusionRecipeHandler;
 import gregtechmod.integration.nei.handlers.GasTurbineRecipeHandler;
 import gregtechmod.integration.nei.handlers.GrinderRecipeHandler;
+import gregtechmod.integration.nei.handlers.HammerRecipeHandler;
 import gregtechmod.integration.nei.handlers.ImplosionRecipeHandler;
 import gregtechmod.integration.nei.handlers.LatheRecipeHandler;
 import gregtechmod.integration.nei.handlers.MagicGeneratorRecipeHandler;
@@ -59,6 +60,7 @@ public abstract class GT_RecipeHandler {
 				new DistillationRecipeHandler(),
 				new WiremillRecipeHandler(),
 				new AlloySmelterRecipeHandler(),
+				new HammerRecipeHandler(),
 				new CannerRecipeHandler(),
 				new BenderRecipeHandler(),
 				new AssemblerRecipeHandler(),
