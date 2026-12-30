@@ -9,7 +9,7 @@ import net.minecraft.item.ItemStack;
 public class GT_Vanilla_Pickaxe extends GT_Vanilla_Tool {
 	@SuppressWarnings("unchecked")
 	public GT_Vanilla_Pickaxe(String aUnlocalizedName, String aMaterialName, int aHarvestLevel, int aEnchantability, int aMaxDamage, float aEfficiency, float aEntityDamage) {
-		super(aUnlocalizedName, aMaterialName, aHarvestLevel, aEnchantability, aMaxDamage, aEfficiency, aEntityDamage+2.0F, new java.util.HashSet<Block>());
+		super(aUnlocalizedName, aMaterialName, aHarvestLevel, aEnchantability, aMaxDamage, aEfficiency, aEntityDamage+1.0F, new java.util.HashSet<Block>());
 		setHarvestLevel("pickaxe", mHarvestLevel);
 	}
 	

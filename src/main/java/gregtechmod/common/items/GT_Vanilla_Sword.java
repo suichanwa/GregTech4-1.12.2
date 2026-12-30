@@ -25,7 +25,7 @@ public class GT_Vanilla_Sword extends ItemSword {
 		mHarvestLevel = aHarvestLevel;
 		mEnchantability = aEnchantability;
 		efficiencyOnProperMaterial = aEfficiency;
-		damageVsEntity = aEntityDamage + 4.0F;
+		damageVsEntity = aEntityDamage + 3.0F;
 		mMaterialName = aMaterialName;
 		setCreativeTab(CreativeTabs.TOOLS);
 		setUnlocalizedName(aUnlocalizedName);
@@ -35,7 +35,7 @@ public class GT_Vanilla_Sword extends ItemSword {
 	}
 	
     public float func_150931_i() {
-        return damageVsEntity - 4.0F;
+        return damageVsEntity - 3.0F;
     }
     
     public int getItemEnchantability() {
@@ -60,10 +60,13 @@ public class GT_Vanilla_Sword extends ItemSword {
         return GT_OreDictUnificator.isItemStackInstanceOf(aStack2, "ingot" + mMaterialName) || GT_OreDictUnificator.isItemStackInstanceOf(aStack2, "gem" + mMaterialName);
     }
     
-    @SuppressWarnings({ "unchecked", "rawtypes" })
-	public Multimap getItemAttributeModifiers() {
-        Multimap multimap = HashMultimap.create();
-        multimap.put(SharedMonsterAttributes.ATTACK_DAMAGE.getName(), new AttributeModifier(net.minecraft.item.Item.ATTACK_DAMAGE_MODIFIER, "Weapon modifier", (double)this.damageVsEntity, 0));
+    @Override
+    public Multimap<String, AttributeModifier> getAttributeModifiers(net.minecraft.inventory.EntityEquipmentSlot slot, ItemStack stack) {
+        Multimap<String, AttributeModifier> multimap = HashMultimap.create();
+        if (slot == net.minecraft.inventory.EntityEquipmentSlot.MAINHAND) {
+            multimap.put(SharedMonsterAttributes.ATTACK_DAMAGE.getName(), new AttributeModifier(net.minecraft.item.Item.ATTACK_DAMAGE_MODIFIER, "Weapon modifier", (double)this.damageVsEntity, 0));
+            multimap.put(SharedMonsterAttributes.ATTACK_SPEED.getName(), new AttributeModifier(ATTACK_SPEED_MODIFIER, "Weapon modifier", -2.4000000953674316D, 0));
+        }
         return multimap;
     }
 }

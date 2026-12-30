@@ -309,6 +309,7 @@ public class GT_Mod implements IGT_Mod {
         sBlockStackSize = Math.min(64, Math.max(16, mainConfig.get("features", "MaxOtherBlockStackSize", 64).getInt()));
         GT_Config.system = (!GregTech_API.DEBUG_MODE && Calendar.getInstance().get(Calendar.MONTH) + 1 == 4 && Calendar.getInstance().get(Calendar.DATE) >= 1 && Calendar.getInstance().get(Calendar.DATE) <= 2);
         mainConfig.save();
+        gregtechmod.common.config.GT_ToolBalanceConfig.load(mainConfig.getConfigFile().getParentFile());
 
         Materials.init(GregTech_API.sMaterialProperties);
         GT_OreDictHandler.instance.registerHandler();
