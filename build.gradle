@@ -1,0 +1,170 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:3.+'
+    }
+}
+
+apply plugin: 'net.minecraftforge.gradle'
+apply plugin: 'eclipse'
+apply plugin: 'maven-publish'
+
+// MergeTool ships its own Side enum with a BUKKIT constant.
+// ForgeGradle still puts that jar on the run classpath from the plugin
+// configuration, so exclude it from the game task rather than from compile.
+// ForgeGradle 3's merge step writes MergeTool's Side.BUKKIT into the mapped
+// Forge jar. NetworkRegistry only registers CLIENT and SERVER, then NPEs on
+// BUKKIT. dev-side-override.jar is the Forge Side enum without that constant.
+// It is dev-runtime only. It is not part of the mod jar.
+def devSideOverride = files('libs/dev-side-override.jar')
+gradle.taskGraph.whenReady { graph ->
+    graph.allTasks.each { task ->
+        if (!(task.name in ['runClient', 'runServer']) || !task.hasProperty('classpath')) {
+            return
+        }
+        def filtered = task.classpath.filter { File file ->
+            !file.name.contains('mergetool') && file.name != 'dev-side-override.jar'
+        }
+        task.classpath = devSideOverride + filtered
+    }
+}
+
+// Recommended Forge 14.23.5.2859 publishes userdev3 only.
+// ForgeGradle 2.3 looks for the userdev classifier and cannot set this build up.
+// This file follows the MDK that ships with 14.23.5.2859.
+version = 'v416.44'
+group = 'gregtechmod'
+archivesBaseName = 'gregtechmod'
+
+// CodeChickenLib 3.2 reads these two GradleStart properties in MCPRemapper.
+// ForgeGradle 3 never sets them. A null path throws in File.<init> and the mod fails to construct.
+def cclNotchSrg = file('build/extractSrg/output.srg').absolutePath
+def cclCsvDir = file('libs/mcp-20171003').absolutePath
+
+sourceCompatibility = targetCompatibility = compileJava.sourceCompatibility = compileJava.targetCompatibility = '1.8'
+
+minecraft {
+    mappings channel: 'snapshot', version: '20171003-1.12'
+    // CCL, NEI, and JEI ship SRG access transformers. compile files() does not
+    // apply them, so dev Minecraft keeps the members protected and the client crashes.
+    accessTransformer project.file('libs/at/ccl_at.cfg'), project.file('libs/at/nei_at.cfg'), project.file('libs/at/jei_at.cfg'), project.file('libs/at/ct_at.cfg'), project.file('libs/at/forestry_at.cfg'), project.file('libs/at/cofh_at.cfg'), project.file('libs/at/railcraft_at.cfg')
+
+    runs {
+        client {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'SCAN,REGISTRIES'
+            property 'forge.logging.console.level', 'info'
+            property 'fml.coreMods.load', 'gregtechmod.common.asm.GT_CoreMod'
+            property 'net.minecraftforge.gradle.GradleStart.srg.notch-srg', cclNotchSrg
+            property 'net.minecraftforge.gradle.GradleStart.csvDir', cclCsvDir
+        }
+
+        server {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'SCAN,REGISTRIES'
+            property 'forge.logging.console.level', 'info'
+            property 'fml.coreMods.load', 'gregtechmod.common.asm.GT_CoreMod'
+            property 'net.minecraftforge.gradle.GradleStart.srg.notch-srg', cclNotchSrg
+            property 'net.minecraftforge.gradle.GradleStart.csvDir', cclCsvDir
+        }
+    }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2859'
+
+    // IC2 Experimental 2.8.222-ex112, dev jar, MCP names.
+    // https://modmaven.dev/net/industrial-craft/industrialcraft-2/2.8.222-ex112/industrialcraft-2-2.8.222-ex112-dev.jar
+    compile files('libs/industrialcraft-2-2.8.222-ex112-dev.jar')
+
+    // NEI 2.4.3 for 1.12.2. It requires CodeChickenLib and JEI.
+    // The JEI mod jar is remapped from SRG to this workspace's MCP names.
+    compile files('libs/CodeChickenLib-1.12.2-3.2.3.358-deobf.jar')
+    compile files('libs/NotEnoughItems-1.12.2-2.4.3.245-deobf.jar')
+    compile files('libs/jei_1.12.2-4.16.1.302-mcp.jar')
+
+    // CraftTweaker 1.12-4.1.20.698. Mod id crafttweaker. Remapped SRG to MCP.
+    compile files('libs/CraftTweaker2-1.12-4.1.20.698-mcp.jar')
+
+    // Forestry 5.8.2.427. Mod id forestry. Remapped SRG to MCP.
+    compile files('libs/forestry_1.12.2-5.8.2.427-mcp.jar')
+
+    // Thermal Foundation 2.6.7.1, Expansion 5.5.7.1, Dynamics 2.5.6.1.
+    // Also CoFH Core 4.6.6.1, CoFH World 1.4.0.1, Redstone Flux 2.1.0.6.
+    // Mod ids: thermalfoundation, thermalexpansion, thermaldynamics, cofhcore, cofhworld, redstoneflux.
+    compile files('libs/RedstoneFlux-1.12-2.1.0.6-mcp.jar')
+    compile files('libs/CoFHCore-1.12.2-4.6.6.1-mcp.jar')
+    compile files('libs/CoFHWorld-1.12.2-1.4.0.1-mcp.jar')
+    compile files('libs/ThermalFoundation-1.12.2-2.6.7.1-mcp.jar')
+    compile files('libs/ThermalExpansion-1.12.2-5.5.7.1-mcp.jar')
+    compile files('libs/ThermalDynamics-1.12.2-2.5.6.1-mcp.jar')
+
+    // Railcraft 12.0.0. Mod id railcraft. Remapped SRG to MCP.
+    compile files('libs/railcraft-12.0.0-mcp.jar')
+
+    // MineFactory Reloaded 2.9.0B1 for 1.12.2. Mod id minefactoryreloaded.
+    // Built from skyboy master. No CurseForge 1.12.2 file. Coremod is not enabled.
+    compile files('libs/minefactoryreloaded-1.12.2-2.9.0B1.jar')
+
+    // BuildCraft 7.99.24.8. One jar. Mod ids include buildcraftlib and buildcraftcore.
+    // Remapped SRG to MCP. IPipeTile is gone. Pipes are IPipeHolder.
+    compile files('libs/buildcraft-all-7.99.24.8-mcp.jar')
+
+    // Optional-mod types used by name in phase 2. Compile only.
+    // The jar is not on the run classpath. Missing mods stay behind try/catch.
+    compileOnly files('libs/optional-api-stubs.jar')
+}
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'mcversion', '1.12.2'
+
+    from(sourceSets.main.resources.srcDirs) {
+        include 'mcmod.info'
+        expand 'version': project.version, 'mcversion': '1.12.2'
+    }
+
+    from(sourceSets.main.resources.srcDirs) {
+        exclude 'mcmod.info'
+    }
+}
+
+jar {
+    manifest {
+        attributes([
+            'Specification-Title': 'gregtech_addon',
+            'Specification-Vendor': 'Gregorius Techneticies',
+            'Specification-Version': '1',
+            'Implementation-Title': project.name,
+            'Implementation-Version': "${version}",
+            'Implementation-Vendor': 'Gregorius Techneticies',
+            'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+        ])
+    }
+}
+
+compileJava {
+    options.compilerArgs += ['-Xmaxerrs', '8000', '-Xmaxwarns', '2000']
+}
+
+jar.finalizedBy('reobfJar')
+
+// FML's dev resource pack is rooted at the directory that contains the @Mod
+// class (build/classes/java/main). Gradle 4 writes resources to
+// build/resources/main, so that pack never sees lang files or textures.
+// Copy them beside the classes before the client or the server starts.
+// The mod jar still packages resources from the resource output.
+task devResourceCopy(type: Copy) {
+    dependsOn processResources
+    from sourceSets.main.output.resourcesDir
+    into "${buildDir}/classes/java/main"
+}
+
+afterEvaluate {
+    tasks.matching { it.name in ['runClient', 'runServer'] }.all {
+        dependsOn devResourceCopy
+    }
+}
