@@ -72,9 +72,9 @@ public class ProcessingDust implements IOreRecipeRegistrator {
 					ItemStack tStack;
 					
 					if ((tStack = GT_OreDictUnificator.get(OrePrefixes.dustSmall, aMaterial, 4)) != null)
-						gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(new net.minecraft.util.ResourceLocation("gregtech_addon", "dust_" + java.util.UUID.randomUUID()), tStack, new Object[]{" X", "  ", 'X', entry.oreDictName}).setMirrored(false));
+						gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(GT_ModHandler.nextRecipeName("dust"), tStack, new Object[]{" X", "  ", 'X', entry.oreDictName}).setMirrored(false));
 					if ((tStack = GT_OreDictUnificator.get(OrePrefixes.dustTiny, aMaterial, 9)) != null)
-						gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(new net.minecraft.util.ResourceLocation("gregtech_addon", "dust_" + java.util.UUID.randomUUID()), tStack, new Object[]{"X ", "  ", 'X', entry.oreDictName}).setMirrored(false));
+						gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(GT_ModHandler.nextRecipeName("dust"), tStack, new Object[]{"X ", "  ", 'X', entry.oreDictName}).setMirrored(false));
 				});
 								
 				if (GT_OreDictUnificator.get(OrePrefixes.cell, aMaterial, 1) != null) {

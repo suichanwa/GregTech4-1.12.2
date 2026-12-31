@@ -17,9 +17,6 @@ import gregtechmod.common.GT_AnvilHandler;
 import gregtechmod.integration.crafttweaker.GregTechTweaker;
 import gregtechmod.common.GT_GUIHandler;
 import gregtechmod.common.GT_OreDictHandler;
-import gregtechmod.common.GT_Phase4EnergyProof;
-import gregtechmod.common.GT_Phase5Proof;
-import gregtechmod.common.GT_Phase7Proof;
 import gregtechmod.common.GT_Proxy;
 import gregtechmod.common.GT_TickHandler;
 import gregtechmod.common.blocks.GT_BlockMetaID_Block;
@@ -415,29 +412,6 @@ public class GT_Mod implements IGT_Mod {
             } catch (Throwable e) {
                 logger.error("GT item textures failed to register", e);
             }
-        }
-        if ("true".equalsIgnoreCase(System.getenv("GT4_PHASE4_PROOF"))) {
-            MinecraftForge.EVENT_BUS.register(new GT_Phase4EnergyProof());
-        }
-        if ("true".equalsIgnoreCase(System.getenv("GT4_PHASE5_PROOF"))) {
-            MinecraftForge.EVENT_BUS.register(new GT_Phase5Proof());
-        }
-        if ("true".equalsIgnoreCase(System.getenv("GT4_PHASE7_PROOF"))) {
-            MinecraftForge.EVENT_BUS.register(new GT_Phase7Proof());
-        }
-        if (FMLCommonHandler.instance().getSide().isClient()) {
-            registerProofSubscriber("GT4_PHASE8_NEI", "gregtechmod.integration.nei.GT_Phase8NeiProof");
-            registerProofSubscriber("GT4_PHASE8_EXIT", "gregtechmod.integration.nei.GT_Phase8Exit");
-            registerProofSubscriber("GT4_PHASE8_CT", "gregtechmod.integration.crafttweaker.GT_Phase8CtProof");
-        }
-    }
-
-    private static void registerProofSubscriber(String envVar, String className) {
-        if (!"true".equalsIgnoreCase(System.getenv(envVar))) return;
-        try {
-            MinecraftForge.EVENT_BUS.register(Class.forName(className));
-        } catch (Throwable e) {
-            logger.warn("Failed to register proof subscriber {}", className, e);
         }
     }
 

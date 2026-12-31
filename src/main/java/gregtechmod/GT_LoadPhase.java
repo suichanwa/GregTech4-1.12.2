@@ -194,23 +194,23 @@ public final class GT_LoadPhase {
         
         RecipeHandler.executeOnFinish(() -> {
         	 if (GregTech_API.sRecipeFile.get(GT_ConfigCategories.Recipes.recipereplacements, "Iron.PressurePlate", true))
-             	gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(new net.minecraft.util.ResourceLocation("gregtech_addon", "ore_" + java.util.UUID.randomUUID()), new ItemStack(Blocks.HEAVY_WEIGHTED_PRESSURE_PLATE), "XXT", 'X', "plateIron", 'T', GT_ToolDictNames.craftingToolHardHammer.toString()));
+             	gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(GT_ModHandler.nextRecipeName("ore"), new ItemStack(Blocks.HEAVY_WEIGHTED_PRESSURE_PLATE), "XXT", 'X', "plateIron", 'T', GT_ToolDictNames.craftingToolHardHammer.toString()));
              if (GregTech_API.sRecipeFile.get(GT_ConfigCategories.Recipes.recipereplacements, "Iron.Bucket", true))
-             	gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(new net.minecraft.util.ResourceLocation("gregtech_addon", "ore_" + java.util.UUID.randomUUID()), new ItemStack(Items.BUCKET), "XTX", " X ", 'X', "plateIron", 'T', GT_ToolDictNames.craftingToolHardHammer.toString()));
+             	gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(GT_ModHandler.nextRecipeName("ore"), new ItemStack(Items.BUCKET), "XTX", " X ", 'X', "plateIron", 'T', GT_ToolDictNames.craftingToolHardHammer.toString()));
              if (GregTech_API.sRecipeFile.get(GT_ConfigCategories.Recipes.recipereplacements, "Iron.Minecart", true))
-             	gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(new net.minecraft.util.ResourceLocation("gregtech_addon", "ore_" + java.util.UUID.randomUUID()), new ItemStack(Items.MINECART), "XTX", "XXX", 'X', "plateIron", 'T', GT_ToolDictNames.craftingToolHardHammer.toString()));
+             	gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(GT_ModHandler.nextRecipeName("ore"), new ItemStack(Items.MINECART), "XTX", "XXX", 'X', "plateIron", 'T', GT_ToolDictNames.craftingToolHardHammer.toString()));
              if (GregTech_API.sRecipeFile.get(GT_ConfigCategories.Recipes.recipereplacements, "Iron.Door", true))
-             	gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(new net.minecraft.util.ResourceLocation("gregtech_addon", "ore_" + java.util.UUID.randomUUID()), new ItemStack(Items.IRON_DOOR), "XX ", "XXT", "XX ", 'X', "plateIron", 'T', GT_ToolDictNames.craftingToolHardHammer.toString()));
+             	gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(GT_ModHandler.nextRecipeName("ore"), new ItemStack(Items.IRON_DOOR), "XX ", "XXT", "XX ", 'X', "plateIron", 'T', GT_ToolDictNames.craftingToolHardHammer.toString()));
              if (GregTech_API.sRecipeFile.get(GT_ConfigCategories.Recipes.recipereplacements, "Iron.Cauldron", true))
-             	gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(new net.minecraft.util.ResourceLocation("gregtech_addon", "ore_" + java.util.UUID.randomUUID()), new ItemStack(Items.CAULDRON), "X X", "XTX", "XXX", 'X', "plateIron", 'T', GT_ToolDictNames.craftingToolHardHammer.toString()));
+             	gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(GT_ModHandler.nextRecipeName("ore"), new ItemStack(Items.CAULDRON), "X X", "XTX", "XXX", 'X', "plateIron", 'T', GT_ToolDictNames.craftingToolHardHammer.toString()));
              if (GregTech_API.sRecipeFile.get(GT_ConfigCategories.Recipes.recipereplacements, "Iron.Hopper", true))
-                 gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(new net.minecraft.util.ResourceLocation("gregtech_addon", "ore_" + java.util.UUID.randomUUID()), new ItemStack(Blocks.HOPPER), "XWX", "XCX", " X ", 'X', "plateIron", 'W', GT_ToolDictNames.craftingToolWrench.toString(), 'C', "craftingChest"));
+                 gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(GT_ModHandler.nextRecipeName("ore"), new ItemStack(Blocks.HOPPER), "XWX", "XCX", " X ", 'X', "plateIron", 'W', GT_ToolDictNames.craftingToolWrench.toString(), 'C', "craftingChest"));
              if (GregTech_API.sRecipeFile.get(GT_ConfigCategories.Recipes.recipereplacements, "Iron.Bars", true))
-                 gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(new net.minecraft.util.ResourceLocation("gregtech_addon", "ore_" + java.util.UUID.randomUUID()), new ItemStack(Blocks.IRON_BARS, 8), " W ", "XXX", "XXX", 'X', "stickIron", 'W', GT_ToolDictNames.craftingToolWrench.toString()));
+                 gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(GT_ModHandler.nextRecipeName("ore"), new ItemStack(Blocks.IRON_BARS, 8), " W ", "XXX", "XXX", 'X', "stickIron", 'W', GT_ToolDictNames.craftingToolWrench.toString()));
              if (GregTech_API.sRecipeFile.get(GT_ConfigCategories.Recipes.recipereplacements, "Gold.PressurePlate", true))
-             	gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(new net.minecraft.util.ResourceLocation("gregtech_addon", "ore_" + java.util.UUID.randomUUID()), new ItemStack(Blocks.LIGHT_WEIGHTED_PRESSURE_PLATE), "XXT", 'X', "plateGold", 'T', GT_ToolDictNames.craftingToolHardHammer.toString()));
+             	gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(GT_ModHandler.nextRecipeName("ore"), new ItemStack(Blocks.LIGHT_WEIGHTED_PRESSURE_PLATE), "XXT", 'X', "plateGold", 'T', GT_ToolDictNames.craftingToolHardHammer.toString()));
              if (rubberTrampoline != null && GregTech_API.sRecipeFile.get(GT_ConfigCategories.Recipes.recipereplacements, "Rubber.Sheet", true))
-                 gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(new net.minecraft.util.ResourceLocation("gregtech_addon", "ore_" + java.util.UUID.randomUUID()), GT_ModHandler.getIC2Item("rubberTrampoline", 3), "XXX", "XXX", 'X', "plateRubber"));
+                 gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(GT_ModHandler.nextRecipeName("ore"), GT_ModHandler.getIC2Item("rubberTrampoline", 3), "XXX", "XXX", 'X', "plateRubber"));
         });
         
         GT_Log.log.info("Activating OreDictionary Handler, this can take some time, as it scans the whole OreDictionary");
@@ -277,13 +277,13 @@ public final class GT_LoadPhase {
         
         ItemStack tStack = GT_ModHandler.removeRecipe(new ItemStack(Blocks.PLANKS, 1, 0), null, null, new ItemStack(Blocks.PLANKS, 1, 0));
         if (tStack != null) {
-        	gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(new net.minecraft.util.ResourceLocation("gregtech_addon", "ore_" + java.util.UUID.randomUUID()), GT_Utility.copyAmount(GT_Mod.sNerfedWoodPlank ? (tStack.getCount()) : ((tStack.getCount() * 5 / 4)), tStack), "S", "P", "P", 'P', "plankWood", 'S', GT_ToolDictNames.craftingToolSaw.toString()));
-        	gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(new net.minecraft.util.ResourceLocation("gregtech_addon", "ore_" + java.util.UUID.randomUUID()), GT_Utility.copyAmount(GT_Mod.sNerfedWoodPlank ? ((tStack.getCount() / 2)) : (tStack.getCount()), tStack), "P", "P", 'P', "plankWood"));
+        	gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(GT_ModHandler.nextRecipeName("ore"), GT_Utility.copyAmount(GT_Mod.sNerfedWoodPlank ? (tStack.getCount()) : ((tStack.getCount() * 5 / 4)), tStack), "S", "P", "P", 'P', "plankWood", 'S', GT_ToolDictNames.craftingToolSaw.toString()));
+        	gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(GT_ModHandler.nextRecipeName("ore"), GT_Utility.copyAmount(GT_Mod.sNerfedWoodPlank ? ((tStack.getCount() / 2)) : (tStack.getCount()), tStack), "P", "P", 'P', "plankWood"));
         }
         
         GT_ModHandler.addCraftingRecipe(new ItemStack(Items.COMPARATOR, 1, 0), false, false, new Object[] { " T ", "TQT", "SSS", 'Q', "craftingQuartz", 'S', "stoneSmooth", 'T', "craftingRedstoneTorch" });
-        gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(new net.minecraft.util.ResourceLocation("gregtech_addon", "ore_" + java.util.UUID.randomUUID()), GT_ModHandler.getIC2Item("ironFence", 6L), "XXX", "XXX", " W ", 'X', "stickIron", 'W', GT_ToolDictNames.craftingToolWrench.toString()));
-        gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(new net.minecraft.util.ResourceLocation("gregtech_addon", "ore_" + java.util.UUID.randomUUID()), new ItemStack(Blocks.WOODEN_PRESSURE_PLATE, 1, 0), new Object[] { "PP", 'P', "plankWood" }));
+        gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(GT_ModHandler.nextRecipeName("ore"), GT_ModHandler.getIC2Item("ironFence", 6L), "XXX", "XXX", " W ", 'X', "stickIron", 'W', GT_ToolDictNames.craftingToolWrench.toString()));
+        gregtechmod.api.util.GT_CraftingRegistry.add(new ShapedOreRecipe(GT_ModHandler.nextRecipeName("ore"), new ItemStack(Blocks.WOODEN_PRESSURE_PLATE, 1, 0), new Object[] { "PP", 'P', "plankWood" }));
 		/*
 		GT_Log.log.info("Adding Default Description Set of the Computer Cube");
 		GT_ComputercubeDescription.addStandardDescriptions();

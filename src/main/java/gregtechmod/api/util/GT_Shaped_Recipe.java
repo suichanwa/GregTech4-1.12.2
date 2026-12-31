@@ -6,7 +6,7 @@ import net.minecraftforge.oredict.ShapedOreRecipe;
 
 public class GT_Shaped_Recipe extends ShapedOreRecipe {
 	public GT_Shaped_Recipe(ItemStack aResult, Object... aRecipe) {
-		super(new net.minecraft.util.ResourceLocation("gregtech_addon", "craft_" + java.util.UUID.randomUUID()), aResult, aRecipe);
+		super(GT_ModHandler.nextRecipeName("craft"), aResult, aRecipe);
 	}
 	
 	@Override

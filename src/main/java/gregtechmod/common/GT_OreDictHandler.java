@@ -105,74 +105,30 @@ public class GT_OreDictHandler {
                          GT_OreDictUnificator.registerOre(aEvent.getName().replaceAll(" ", ""), GT_Utility.copyAmount(1L, aEvent.getOre()));
                       } else if(this.mInvalidNames.contains(aEvent.getName())) {
                          GT_Log.ore.println(e + " is wrongly registered and therefor getting ignored.");
-                         GT_Log.log.error("WARNING: \'" + aEvent.getName() + "\' is an invalid OreDictionary Name. The Name doesn\'t fit to the Type of Item and/or doesn\'t follow a proper OreDictionary Convention. If you are the Owner of the Mod who adds this Item, please do the following: ");
                          if(aEvent.getName().equals("oilsandsOre")) {
-                        	GT_Log.log.error("Please change it to \'sandOil\'");
                             GT_OreDictUnificator.registerOre("sandOil", aEvent.getOre());
-                         } else if(aEvent.getName().equals("10kEUStore")) {
-                            GT_Log.log.error("Use \'crafting10kEUStore\', you forgot to add the prefix");
-                         } else if(aEvent.getName().equals("sulfuricAcid")) {
-                            GT_Log.log.error("Please use \'bottleSulfuricAcid\' instead, since it is likely a vanilla bottle containing the Material \'SulfuricAcid\'");
-                         } else if(aEvent.getName().equals("stick")) {
-                            GT_Log.log.error("Use \'stickWood\' instead, it is already registered in vanilla-forge");
-                         } else if(aEvent.getName().equals("wood")) {
-                            GT_Log.log.error("Use \'logWood\' instead, it is already registered in vanilla-forge");
-                         } else if(aEvent.getName().equals("plank")) {
-                            GT_Log.log.error("Use \'plankWood\' instead, it is already registered in vanilla-forge");
-                         } else if(aEvent.getName().endsWith("Tube")) {
-                            GT_Log.log.error("Put the \'Tube\' in the beginning of the Name to get \'tube" + GT_Utility.capitalizeString(aEvent.getName().replaceFirst("Tube", "")) + "\'");
-                         } else if(aEvent.getName().endsWith("Cable")) {
-                            GT_Log.log.error("Put the \'Cable\' in the beginning of the Name to get \'cable" + GT_Utility.capitalizeString(aEvent.getName().replaceFirst("Cable", "")) + "\'");
-                         } else if(aEvent.getName().endsWith("Battery")) {
-                            GT_Log.log.error("Put the \'Battery\' in the beginning of the Name to get \'battery" + GT_Utility.capitalizeString(aEvent.getName().replaceFirst("Battery", "")) + "\'");
-                         } else if(aEvent.getName().endsWith("Ingot")) {
-                            GT_Log.log.error("Put the \'Ingot\' in the beginning of the Name to get \'ingot" + GT_Utility.capitalizeString(aEvent.getName().replaceFirst("Ingot", "")) + "\'");
-                         } else if(aEvent.getName().endsWith("Crystal")) {
-                            GT_Log.log.error("Put the \'Crystal\' in the beginning of the Name to get \'crystal" + GT_Utility.capitalizeString(aEvent.getName().replaceFirst("Crystal", "")) + "\'");
-                         } else if(aEvent.getName().endsWith("Shard")) {
-                            GT_Log.log.error("Put the \'Shard\' in the beginning of the Name to get \'shard" + GT_Utility.capitalizeString(aEvent.getName().replaceFirst("Shard", "")) + "\'");
-                         } else if(aEvent.getName().endsWith("Rod")) {
-                            GT_Log.log.error("Put the \'Rod\' in the beginning of the Name to get \'rod" + GT_Utility.capitalizeString(aEvent.getName().replaceFirst("Rod", "")) + "\'");
-                         } else if(aEvent.getName().endsWith("Orb")) {
-                            GT_Log.log.error("Put the \'Orb\' in the beginning of the Name to get \'orb" + GT_Utility.capitalizeString(aEvent.getName().replaceFirst("Irb", "")) + "\'");
-                         } else if(aEvent.getName().endsWith("Gem")) {
-                            GT_Log.log.error("Put the \'Gem\' in the beginning of the Name to get \'gem" + GT_Utility.capitalizeString(aEvent.getName().replaceFirst("Gem", "")) + "\'");
-                         } else if(aEvent.getName().endsWith("Stick")) {
-                            GT_Log.log.error("Put the \'Stick\' in the beginning of the Name to get \'stick" + GT_Utility.capitalizeString(aEvent.getName().replaceFirst("Stick", "")) + "\'");
-                         } else if(aEvent.getName().endsWith("Plate")) {
-                            GT_Log.log.error("Put the \'Plate\' in the beginning of the Name to get \'plate" + GT_Utility.capitalizeString(aEvent.getName().replaceFirst("Plate", "")) + "\'");
-                         } else if(aEvent.getName().endsWith("Ore")) {
-                            GT_Log.log.error("Put the \'Ore\' in the beginning of the Name to get \'ore" + GT_Utility.capitalizeString(aEvent.getName().replaceFirst("Ore", "")) + "\'");
-                         } else if(aEvent.getName().endsWith("Dye")) {
-                            GT_Log.log.error("Put the \'Dye\' in the beginning of the Name to get \'dye" + GT_Utility.capitalizeString(aEvent.getName().replaceFirst("Dye", "")) + "\'");
-                         } else if(aEvent.getName().endsWith("Wire")) {
-                            GT_Log.log.error("Put the \'Wire\' in the beginning of the Name to get \'wire" + GT_Utility.capitalizeString(aEvent.getName().replaceFirst("Wire", "")) + "\'");
-                         } else if(aEvent.getName().endsWith("Nugget")) {
-                            GT_Log.log.error("Put the \'Nugget\' in the beginning of the Name to get \'nugget" + GT_Utility.capitalizeString(aEvent.getName().replaceFirst("Nugget", "")) + "\'");
-                         } else {
-                            GT_Log.log.error("I don\'t know exactly what to suggest about this Name, please consult me personally at GregTech.");
                          }
-
-                         GT_Log.log.error("Private Prefixes could also be a solution if the first Suggestion doesn\'t apply. In that case the suggestion for the name is \'" + aMod + ":" + aEvent.getName() + "\' don\'t forget to insert the \':\' inbetween the Mod ID and OreDict Name, that is the most important part.");
-                         GT_Log.log.error("If you are not the Owner then report it to the Owner of the Mod, which the Item belongs to.");
+                         if (GregTech_API.DEBUG_MODE) {
+                            GT_Log.log.error("WARNING: \'" + aEvent.getName() + "\' is an invalid OreDictionary Name. Private prefix suggestion: \'" + aMod + ":" + aEvent.getName() + "\'.");
+                         }
                       } else {
                          OrePrefixes aPrefix = OrePrefixes.getOrePrefix(aEvent.getName());
                          String tName = "";
                          if(aPrefix == null) {
                             if(aEvent.getName().toLowerCase().equals(aEvent.getName()) && !aEvent.getName().equals("glowstone")) {
-                               GT_Log.log.error("Improperly registered Ore: " + aEvent.getName() + " !!!Improperly registered Ore detected!!! This Object does not follow any OreDictionary Convention, as it is 100% lowercased!!! Please report this to its Modauthor for a fix. If nothing proper is found, a good suggestion for its Name would be \'" + aMod + ":" + aEvent.getName() + "\' don\'t forget to insert the \':\' inbetween the Mod ID and OreDict Name, that is the most important part.");
+                               if (GregTech_API.DEBUG_MODE) GT_Log.log.error("Improperly registered Ore (lowercase): " + aEvent.getName() + " (suggest \'" + aMod + ":" + aEvent.getName() + "\')");
                                GT_Log.ore.println(e + " is invalid due to being solely lowercased.");
                                return;
                             }
 
                             if(aEvent.getName().toUpperCase().equals(aEvent.getName())) {
-                               GT_Log.log.error("Improperly registered Ore: " + aEvent.getName() + " !!!Improperly registered Ore detected!!! This Object does not follow any OreDictionary Convention, as it is 100% uppercased!!! Please report this to its Modauthor for a fix. If nothing proper is found, a good suggestion for its Name would be \'" + aMod + ":" + aEvent.getName() + "\' don\'t forget to insert the \':\' inbetween the Mod ID and OreDict Name, that is the most important part.");
+                               if (GregTech_API.DEBUG_MODE) GT_Log.log.error("Improperly registered Ore (uppercase): " + aEvent.getName() + " (suggest \'" + aMod + ":" + aEvent.getName() + "\')");
                                GT_Log.ore.println(e + " is invalid due to being solely uppercased.");
                                return;
                             }
 
                             if(GT_Utility.sUpperCasedCharacters.contains(Character.valueOf(aEvent.getName().charAt(0)))) {
-                               GT_Log.log.error("Improperly registered Ore: " + aEvent.getName() + " !!!Improperly registered Ore detected!!! This Object does not follow any OreDictionary Convention, because it starts with an uppercased Letter. Please report this to its Modauthor for a fix. If nothing proper is found, a good suggestion for its Name would be \'" + aMod + ":" + aEvent.getName() + "\' don\'t forget to insert the \':\' inbetween the Mod ID and OreDict Name, that is the most important part.");
+                               if (GregTech_API.DEBUG_MODE) GT_Log.log.error("Improperly registered Ore (capitalized): " + aEvent.getName() + " (suggest \'" + aMod + ":" + aEvent.getName() + "\')");
                                GT_Log.ore.println(e + " is invalid due to the first character being uppercased.");
                                return;
                             }
@@ -401,8 +357,7 @@ public class GT_OreDictHandler {
                             	} else if (aEvent.getName().equals("dye")) { 
                             		GT_OreDictUnificator.registerOre(Dyes.dyeWhite, aEvent.getOre());
                             	} else if (!aPrefix.mIsSelfReferencing) {
-                            		GT_Log.log.error("WARNING: \'" + aEvent.getName() + "\' is an OreDictionary Name which may cause Problems, due to being a Prefix, please use another one.");
-                            		GT_Log.log.error("Private Prefixes are a solution. Please use \'" + aMod + ":" + aEvent.getName() + "\' don\'t forget to insert the \':\' inbetween the Mod ID and OreDict Name, that is the most important part.");
+                            		if (GregTech_API.DEBUG_MODE) GT_Log.log.error("WARNING: \'" + aEvent.getName() + "\' is a Prefix used as full OreDict Name (suggest \'" + aMod + ":" + aEvent.getName() + "\').");
                             		GT_Log.ore.println(e + " uses a Prefix as full OreDict Name, and is therefor invalid.");
                             		return;
                                }

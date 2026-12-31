@@ -675,7 +675,7 @@ public class GT_ModHandler {
 		aInput = GT_Utility.copy(aInput);
 		aOutput = GT_Utility.copy(aOutput);
 		try {
-			mods.railcraft.api.crafting.Crafters.blastFurnace().newRecipe(aInput).name(new net.minecraft.util.ResourceLocation("gregtech_addon", "blast_" + java.util.UUID.randomUUID())).output(aOutput).time(aTime).register();
+			mods.railcraft.api.crafting.Crafters.blastFurnace().newRecipe(aInput).name(nextRecipeName("blast")).output(aOutput).time(aTime).register();
 			if (!blastLogged) {
 				blastLogged = true;
 				GT_Log.log.info("GT4 phase8 railcraft blast furnace registered input={} output={} time={}", aInput.getItem().getRegistryName(), aOutput.getItem().getRegistryName(), Integer.valueOf(aTime));
@@ -740,7 +740,7 @@ public class GT_ModHandler {
 					if (GregTech_API.sRecipeFile.get(GT_ConfigCategories.Machines.rockcrushing, aInput, true)) {
 						try {
 							if (Block.getBlockFromItem(aInput.getItem()) != Blocks.OBSIDIAN) {
-								mods.railcraft.api.crafting.IRockCrusherCrafter.IRockCrusherRecipeBuilder tRecipe = mods.railcraft.api.crafting.Crafters.rockCrusher().makeRecipe(GT_Utility.copyAmount(1, aInput)).name(new net.minecraft.util.ResourceLocation("gregtech_addon", "crush_" + java.util.UUID.randomUUID()));
+								mods.railcraft.api.crafting.IRockCrusherCrafter.IRockCrusherRecipeBuilder tRecipe = mods.railcraft.api.crafting.Crafters.rockCrusher().makeRecipe(GT_Utility.copyAmount(1, aInput)).name(nextRecipeName("crush"));
 								tRecipe.addOutput(GT_Utility.copy(aOutput1), 1.0F/aInput.getCount());
 								if (aOutput2 != null) tRecipe.addOutput(GT_Utility.copy(aOutput2), (0.01F*(aChance<=0?10:aChance))/aInput.getCount());
 								tRecipe.register();
@@ -778,7 +778,7 @@ public class GT_ModHandler {
 					for (ItemStack stack : aInput.ores) {
 						if (Block.getBlockFromItem(stack.getItem()) != Blocks.OBSIDIAN) {
 							try {
-								mods.railcraft.api.crafting.IRockCrusherCrafter.IRockCrusherRecipeBuilder tRecipe = mods.railcraft.api.crafting.Crafters.rockCrusher().makeRecipe(GT_Utility.copyAmount(1, stack)).name(new net.minecraft.util.ResourceLocation("gregtech_addon", "crush_" + java.util.UUID.randomUUID()));
+								mods.railcraft.api.crafting.IRockCrusherCrafter.IRockCrusherRecipeBuilder tRecipe = mods.railcraft.api.crafting.Crafters.rockCrusher().makeRecipe(GT_Utility.copyAmount(1, stack)).name(nextRecipeName("crush"));
 								tRecipe.addOutput(GT_Utility.copy(aOutput1), 1.0F/stack.getCount());
 								if (aOutput2 != null) tRecipe.addOutput(GT_Utility.copy(aOutput2), (0.01F*(aChance<=0?10:aChance))/stack.getCount());
 								tRecipe.register();
@@ -1045,7 +1045,7 @@ public class GT_ModHandler {
 		for (int i = 0; i < aRecipe.length; i++) {
 			recipe[i] = aRecipe[i] instanceof Enum ? aRecipe[i].toString() : aRecipe[i];
 		}
-		net.minecraft.util.ResourceLocation name = new net.minecraft.util.ResourceLocation("gregtech_addon", "roll_" + java.util.UUID.randomUUID());
+		net.minecraft.util.ResourceLocation name = nextRecipeName("roll");
 		try {
 			mods.railcraft.common.plugins.forge.CraftingPlugin.makeShapedRecipe(name, name, GT_Utility.copy(aResult), recipe);
 		} catch (Throwable e) {
@@ -1903,11 +1903,24 @@ public class GT_ModHandler {
 
 	public static final java.util.List<net.minecraft.item.crafting.IRecipe> sDeferredCraftingRecipes = new java.util.ArrayList<net.minecraft.item.crafting.IRecipe>();
 
+	private static final java.util.Map<String, java.util.concurrent.atomic.AtomicInteger> sRecipeCounters = new java.util.concurrent.ConcurrentHashMap<String, java.util.concurrent.atomic.AtomicInteger>();
+
+	public static net.minecraft.util.ResourceLocation nextRecipeName(String prefix) {
+		String key = (prefix == null || prefix.isEmpty()) ? "craft" : prefix;
+		java.util.concurrent.atomic.AtomicInteger counter = sRecipeCounters.get(key);
+		if (counter == null) {
+			counter = new java.util.concurrent.atomic.AtomicInteger();
+			java.util.concurrent.atomic.AtomicInteger prev = sRecipeCounters.putIfAbsent(key, counter);
+			if (prev != null) counter = prev;
+		}
+		return new net.minecraft.util.ResourceLocation("gregtech_addon", key + "_" + counter.getAndIncrement());
+	}
+
 	/** Crafting registration moved to the recipe registry event. Phase 5 flushes this list. */
 	public static void deferCraftingRecipe(net.minecraft.item.crafting.IRecipe recipe) {
 		if (recipe == null) return;
 		if (recipe.getRegistryName() == null) {
-			recipe.setRegistryName(new net.minecraft.util.ResourceLocation("gregtech_addon", "craft_" + java.util.UUID.randomUUID()));
+			recipe.setRegistryName(nextRecipeName("craft"));
 		}
 		sDeferredCraftingRecipes.add(recipe);
 	}

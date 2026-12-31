@@ -36,7 +36,7 @@ public class ProcessingItem implements IOreRecipeRegistrator {
 								GT_RecipeRegistrator.registerBasicReverseMaceratingAndSmelting(GT_Utility.copyAmount(1, aStack), Materials.Saltpeter, GregTech_API.MATERIAL_UNIT);
 							} else if (entry.oreDictName.equals("itemUranium")) {
 								GT_RecipeRegistrator.registerBasicReverseMaceratingAndSmelting(GT_Utility.copyAmount(1, aStack), Materials.Uranium, GregTech_API.MATERIAL_UNIT);
-							} else if (!entry.oreDictName.equals("itemRubber") && !entry.oreDictName.equals("itemRecord")) {
+							} else if (!entry.oreDictName.equals("itemRubber") && !entry.oreDictName.equals("itemRecord") && GregTech_API.DEBUG_MODE) {
 								GT_Log.log.warn("Item Name: " + entry.oreDictName + " !!!Unknown Item detected!!! Please report to GregTech Intergalactical for additional compatiblity. This is not an Error, it\'s just an Information.");
 							}
 						} else {

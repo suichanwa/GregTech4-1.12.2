@@ -57,8 +57,8 @@ public class GT_CropLoader implements Runnable {
 		        	f.setAccessible(true);
 		        	f.set(entry.getKey(), entry.getValue());
 	        	} catch (Throwable e) {
-	        		GT_Log.log.error("Unable to change drop for IC2:" + entry.getKey().getId());
 	        		if (GregTech_API.DEBUG_MODE) {
+	        			GT_Log.log.error("Unable to change drop for IC2:" + entry.getKey().getId());
 	        			GT_Log.log.catching(e);
 	        		}
 	        	}

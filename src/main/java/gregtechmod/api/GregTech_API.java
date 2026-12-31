@@ -813,6 +813,17 @@ public class GregTech_API {
 		sTetrahedriteList.add("Volcano Island");
 		sRubyList.add(biomeName(Biomes.DESERT));
 		sRubyList.add(biomeName(Biomes.DESERT_HILLS));
+		sRubyList.add(biomeName(Biomes.MUTATED_DESERT));
+		sRubyList.add(biomeName(Biomes.SAVANNA));
+		sRubyList.add(biomeName(Biomes.SAVANNA_PLATEAU));
+		sRubyList.add(biomeName(Biomes.MUTATED_SAVANNA));
+		sRubyList.add(biomeName(Biomes.MUTATED_SAVANNA_ROCK));
+		sRubyList.add(biomeName(Biomes.MESA));
+		sRubyList.add(biomeName(Biomes.MESA_ROCK));
+		sRubyList.add(biomeName(Biomes.MESA_CLEAR_ROCK));
+		sRubyList.add(biomeName(Biomes.MUTATED_MESA));
+		sRubyList.add(biomeName(Biomes.MUTATED_MESA_ROCK));
+		sRubyList.add(biomeName(Biomes.MUTATED_MESA_CLEAR_ROCK));
 		sRubyList.add("Sahel");
 		sRubyList.add("Dunes");
 		sRubyList.add("Desert Mountains");
@@ -839,7 +850,10 @@ public class GregTech_API {
 		sRubyList.add("Volcano Island");
 		sRubyList.add("Desert Oil Field");
 		sSapphireList.add(biomeName(Biomes.OCEAN));
+		sSapphireList.add(biomeName(Biomes.DEEP_OCEAN));
 		sSapphireList.add(biomeName(Biomes.BEACH));
+		sSapphireList.add(biomeName(Biomes.STONE_BEACH));
+		sSapphireList.add(biomeName(Biomes.COLD_BEACH));
 		sSapphireList.add(biomeName(Biomes.FROZEN_OCEAN));
 		sSapphireList.add("Twilight Lake");
 		sSapphireList.add("Twilight Stream");
