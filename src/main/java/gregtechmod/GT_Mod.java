@@ -247,7 +247,8 @@ public class GT_Mod implements IGT_Mod {
         GT_Items.IC2_Fuel_Rod_Empty.set(GT_ModHandler.getIC2Item("fuelRod", 1L));
         GT_Items.IC2_Food_Can_Empty.set(GT_ModHandler.getIC2Item("tinCan", 1L));
         GT_Items.IC2_Food_Can_Filled.set(GT_ModHandler.getIC2Item("filledTinCan", 1L, 0));
-        GT_Items.IC2_Food_Can_Spoiled.set(GT_ModHandler.getIC2Item("filledTinCan", 1L, 1));
+        // IC2 1.12.2 ItemTinCan has no spoiled subtype (meta 1 has no model/texture).
+        GT_Items.IC2_Food_Can_Spoiled.set(GT_ModHandler.getIC2Item("filledTinCan", 1L, 0));
         GT_Items.IC2_Industrial_Diamond.set(GT_ModHandler.getIC2Item("industrialDiamond", 1L, new ItemStack(Items.DIAMOND, 1)));
         GT_Items.IC2_Compressed_Coal_Ball.set(GT_ModHandler.getIC2Item("compressedCoalBall", 1L));
         GT_Items.IC2_Compressed_Coal_Chunk.set(GT_ModHandler.getIC2Item("coalChunk", 1L));

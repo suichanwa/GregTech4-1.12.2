@@ -137,9 +137,6 @@ public class GT_ItemIterator implements Runnable {
 		GregTech_API.registerScrewdriver(GT_ModHandler.getRecipeOutput(new ItemStack(Items.IRON_INGOT, 1), null, null, null, new ItemStack(Items.STICK, 1)));
 
 		GT_Log.log.info("Adding Food Recipes to the Automatic Canning Machine. (also during the following Item Iteration)");
-		RecipeMaps.CANNING.factory().EUt(1).duration(100).inputs(new ItemStack(Items.ROTTEN_FLESH, 1, GregTech_API.ITEM_WILDCARD_DAMAGE), GT_Items.IC2_Food_Can_Empty.get(2L)).output(GT_Items.IC2_Food_Can_Spoiled.get(2)).buildAndRegister();
-		RecipeMaps.CANNING.factory().EUt(1).duration(100).inputs(new ItemStack(Items.SPIDER_EYE, 1, GregTech_API.ITEM_WILDCARD_DAMAGE), GT_Items.IC2_Food_Can_Empty.get(1L)).output(GT_Items.IC2_Food_Can_Spoiled.get(1)).buildAndRegister();
-		RecipeMaps.CANNING.factory().EUt(1).duration(100).inputs(new ItemStack(Items.POISONOUS_POTATO, 1, GregTech_API.ITEM_WILDCARD_DAMAGE), GT_Items.IC2_Food_Can_Empty.get(1L)).output(GT_Items.IC2_Food_Can_Spoiled.get(1)).buildAndRegister();
 		RecipeMaps.CANNING.factory().EUt(1).duration(600).inputs(new ItemStack(Items.CAKE, 1, GregTech_API.ITEM_WILDCARD_DAMAGE), GT_Items.IC2_Food_Can_Empty.get(6L)).output(GT_Items.IC2_Food_Can_Filled.get(6)).buildAndRegister();
 		RecipeMaps.CANNING.factory().EUt(1).duration(300).inputs(new ItemStack(Items.MUSHROOM_STEW, 1, GregTech_API.ITEM_WILDCARD_DAMAGE), GT_Items.IC2_Food_Can_Empty.get(3L)).output(GT_Items.IC2_Food_Can_Filled.get(3)).output(new ItemStack(Items.BOWL, 1)).buildAndRegister();
 		

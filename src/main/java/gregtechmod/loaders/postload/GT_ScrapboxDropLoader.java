@@ -38,7 +38,6 @@ public class GT_ScrapboxDropLoader implements Runnable {
         GT_ModHandler.addScrapboxDrop(0.50F, new ItemStack(Items.BREAD));
         GT_ModHandler.addScrapboxDrop(0.10F, new ItemStack(Items.CAKE));
         GT_ModHandler.addScrapboxDrop(1.00F, GT_ModHandler.getIC2Item("filledTinCan", 1, 0));
-        GT_ModHandler.addScrapboxDrop(2.00F, GT_ModHandler.getIC2Item("filledTinCan", 1, 1));
 		GT_ModHandler.addScrapboxDrop(0.20F, GT_OreDictUnificator.get(OrePrefixes.cell, Materials.Tungsten));
 		GT_ModHandler.addScrapboxDrop(1.00F, GT_ModHandler.getWaterCell(1));
 		GT_ModHandler.addScrapboxDrop(2.00F, GT_ModHandler.getEmptyCell(1));
