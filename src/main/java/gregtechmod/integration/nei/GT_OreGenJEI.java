@@ -37,7 +37,12 @@ import net.minecraft.util.text.TextFormatting;
 public final class GT_OreGenJEI {
 	public static final String UID = "gregtech_addon.oregen";
 	private static final int WIDTH = 162;
-	private static final int HEIGHT = 104;
+	private static final int HEIGHT = 114;
+
+	private static final int CHART_X = 4;
+	private static final int CHART_Y = 48;
+	private static final int CHART_W = WIDTH - 8; // 154 px
+	private static final int CHART_H = 18;
 
 	private GT_OreGenJEI() {}
 
@@ -85,6 +90,24 @@ public final class GT_OreGenJEI {
 		if (dim == -1) return 0xFFAA2222;
 		if (dim == 1) return 0xFF6644AA;
 		return 0xFF227733;
+	}
+
+	private static int oreAccentColor(GT_Worldgen_Ore ore) {
+		String n = ore.mWorldGenName.toLowerCase(java.util.Locale.ROOT);
+		if (n.contains("ruby"))          return 0xFFD93B4B;
+		if (n.contains("sapphire"))      return 0xFF3E78D8;
+		if (n.contains("iridium"))       return 0xFFD8DEE9;
+		if (n.contains("galena"))        return 0xFF8C7AA9;
+		if (n.contains("bauxite"))       return 0xFFD49A4A;
+		if (n.contains("tetrahedrite"))  return 0xFFD97236;
+		if (n.contains("cassiterite"))   return 0xFF9FB8C4;
+		if (n.contains("nickel"))        return 0xFF56B4A9;
+		if (n.contains("sphalerite"))    return 0xFFB8C962;
+		if (n.contains("pyrite"))        return 0xFFD4B23F;
+		if (n.contains("cinnabar"))      return 0xFFC9443B;
+		if (n.contains("blackgranite"))  return 0xFF6B707C;
+		if (n.contains("redgranite"))    return 0xFFB05A52;
+		return dimColor(ore.mDimensionType);
 	}
 
 	private static String genType(GT_Worldgen_Ore ore) {
@@ -154,7 +177,17 @@ public final class GT_OreGenJEI {
 
 		@Override
 		public List<String> getTooltipStrings(int mouseX, int mouseY) {
-			if (!allBiomes.isEmpty() && mouseY >= 80 && mouseY <= 102 && mouseX >= 2 && mouseX <= WIDTH - 2) {
+			if (mouseX >= CHART_X && mouseX < CHART_X + CHART_W && mouseY >= CHART_Y && mouseY < CHART_Y + CHART_H) {
+				int innerW = CHART_W - 2;
+				int relX = Math.max(0, Math.min(innerW - 1, mouseX - (CHART_X + 1)));
+				int hoveredY = (relX * 128) / innerW;
+				boolean inBand = hoveredY >= ore.mMinY && hoveredY < ore.mMaxY;
+				List<String> lines = new ArrayList<String>();
+				lines.add(TextFormatting.GOLD + "Y = " + hoveredY + (inBand ? TextFormatting.GREEN + "  (Spawns here)" : TextFormatting.DARK_GRAY + "  (None)"));
+				lines.add(TextFormatting.GRAY + "Range: Y " + ore.mMinY + " - " + Math.max(ore.mMinY, ore.mMaxY - 1) + (hoveredY < 5 && ore.mDimensionType == 0 ? " (Bedrock zone)" : ""));
+				return lines;
+			}
+			if (!allBiomes.isEmpty() && mouseY >= 90 && mouseY <= 112 && mouseX >= 2 && mouseX <= WIDTH - 2) {
 				List<String> lines = new ArrayList<String>();
 				lines.add(TextFormatting.GOLD + "Biomes (" + allBiomes.size() + "):");
 				StringBuilder row = new StringBuilder();
@@ -208,30 +241,83 @@ public final class GT_OreGenJEI {
 			font.drawString("Type: " + genType(ore), 4, 30, 0xFF333333);
 			font.drawString("Height: " + heightStr + "  |  Size: " + sizeStr, 4, 40, 0xFF333333);
 
-			// Depth bar (Y 0..128)
-			int barX = 4;
-			int barY = 51;
-			int barW = WIDTH - 8;
-			int barH = 6;
-			Gui.drawRect(barX, barY, barX + barW, barY + barH, 0xFF373737);
-			Gui.drawRect(barX + 1, barY + 1, barX + barW - 1, barY + barH - 1, 0xFF1E1E1E);
-			int innerW = barW - 2;
-			int lo = Math.max(0, Math.min(128, ore.mMinY));
-			int hi = Math.max(lo + 1, Math.min(128, ore.mMaxY));
-			int x1 = barX + 1 + (lo * innerW) / 128;
-			int x2 = Math.max(x1 + 2, barX + 1 + (hi * innerW) / 128);
-			if (x2 > barX + 1 + innerW) x2 = barX + 1 + innerW;
-			Gui.drawRect(x1, barY + 1, x2, barY + barH - 1, dimColor(ore.mDimensionType) | 0xFF000000);
+			// Y-level distribution graph (0..128) with gridlines, bedrock shading, and ore-colored bars
+			int accent = oreAccentColor(ore);
+			int accentDim = (accent & 0x00FFFFFF) | 0x66000000;
+			int innerX = CHART_X + 1;
+			int innerY = CHART_Y + 1;
+			int innerW = CHART_W - 2;
+			int innerH = CHART_H - 2;
 
-			font.drawString("Attempts: " + ore.mAmount + " / chunk", 4, 61, 0xFF333333);
-			font.drawString("Chance: " + chanceStr, 4, 71, 0xFF333333);
+			// Chart border + subtle dark panel
+			Gui.drawRect(CHART_X, CHART_Y, CHART_X + CHART_W, CHART_Y + CHART_H, 0xFF5A5A5A);
+			Gui.drawRect(innerX, innerY, innerX + innerW, innerY + innerH, 0xFF1E2228);
+
+			// Bedrock zone tint (Y 0..4 in Overworld/Nether)
+			if (ore.mDimensionType != 1) {
+				int brEnd = innerX + Math.max(3, (5 * innerW) / 128);
+				Gui.drawRect(innerX, innerY, brEnd, innerY + innerH, 0x33666666);
+			}
+
+			// Vertical gridlines every 32 Y-levels
+			for (int gy = 32; gy < 128; gy += 32) {
+				int gx = innerX + (gy * innerW) / 128;
+				Gui.drawRect(gx, innerY, gx + 1, innerY + innerH, 0xFF2E3440);
+			}
+
+			// Draw spawn distribution bars (2px wide steps across 0..128)
+			int minY = Math.max(0, Math.min(127, ore.mMinY));
+			int maxY = Math.max(minY + 1, Math.min(128, ore.mMaxY));
+			boolean vein = !(ore instanceof GT_Worldgen_Ore_SingleBlock) && !(ore instanceof GT_Worldgen_Ore_SingleBlock_UnderLava);
+			for (int px = 0; px < innerW; px += 2) {
+				int yLo = (px * 128) / innerW;
+				int yHi = ((px + 2) * 128) / innerW;
+				int mid = (yLo + yHi) / 2;
+				if (mid < minY || mid >= maxY) continue;
+				double weight = 1.0D;
+				if (ore.mDimensionType == 0 && mid < 5) {
+					weight = 0.25D; // Mostly replaced by bedrock
+				} else if (vein) {
+					int span = Math.max(1, maxY - minY);
+					double edge = Math.min(mid - minY, maxY - 1 - mid) / Math.min(4.0D, Math.max(1.0D, span * 0.25D));
+					weight = 0.45D + 0.55D * Math.min(1.0D, edge);
+				}
+				int barH = Math.max(2, (int) Math.round(weight * (innerH - 2)));
+				int bx1 = innerX + px;
+				int bx2 = Math.min(innerX + innerW, bx1 + 2);
+				int by1 = innerY + innerH - barH;
+				Gui.drawRect(bx1, by1, bx2, innerY + innerH, accentDim);
+				// Crisp 1px bright cap on top of each bar
+				Gui.drawRect(bx1, by1, bx2, by1 + 1, accent);
+			}
+
+			// Hover crosshair inside chart
+			if (mouseX >= innerX && mouseX < innerX + innerW && mouseY >= innerY && mouseY < innerY + innerH) {
+				Gui.drawRect(mouseX, innerY, mouseX + 1, innerY + innerH, 0xAAFFFFFF);
+			}
+
+			// Mini Y axis labels under chart (0, 32, 64, 96, 128)
+			net.minecraft.client.renderer.GlStateManager.pushMatrix();
+			net.minecraft.client.renderer.GlStateManager.scale(0.65F, 0.65F, 1.0F);
+			int labelY = (int) ((CHART_Y + CHART_H + 1) / 0.65F);
+			for (int gy = 0; gy <= 128; gy += 32) {
+				String lbl = String.valueOf(gy);
+				int lx = innerX + (gy * innerW) / 128;
+				int lw = font.getStringWidth(lbl);
+				int drawX = gy == 0 ? lx : (gy == 128 ? lx - (int) (lw * 0.65F) : lx - (int) (lw * 0.325F));
+				font.drawString(lbl, (int) (drawX / 0.65F), labelY, 0xFF666666);
+			}
+			net.minecraft.client.renderer.GlStateManager.popMatrix();
+
+			font.drawString("Attempts: " + ore.mAmount + " / chunk", 4, 73, 0xFF333333);
+			font.drawString("Chance: " + chanceStr, 4, 83, 0xFF333333);
 
 			// Biomes (wrapped to 2 compact lines, full list in hover tooltip)
 			int biomeColor = allBiomes.isEmpty() ? 0xFF227733 : 0xFF444444;
 			String biomeText = "Biomes: " + biomeSummary;
 			List<String> lines = font.listFormattedStringToWidth(biomeText, WIDTH - 8);
 			for (int i = 0; i < Math.min(2, lines.size()); i++) {
-				font.drawString(lines.get(i), 4, 83 + i * 9, biomeColor);
+				font.drawString(lines.get(i), 4, 95 + i * 9, biomeColor);
 			}
 		}
 
