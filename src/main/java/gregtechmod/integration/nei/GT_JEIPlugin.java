@@ -74,6 +74,7 @@ import net.minecraftforge.fml.common.Loader;
 @JEIPlugin
 public class GT_JEIPlugin implements IModPlugin {
 	private static final Map<String, Layout> LAYOUTS = buildLayouts();
+	private static mezz.jei.api.ingredients.IIngredientBlacklist sBlacklist;
 
 	private static boolean active() {
 		return FMLCommonHandler.instance().getSide().isClient() && Loader.isModLoaded("nei");
@@ -96,7 +97,38 @@ public class GT_JEIPlugin implements IModPlugin {
 
 	@Override
 	public void onRuntimeAvailable(IJeiRuntime runtime) {
-		if (runtime != null) GT_MachineRecipeFocus.setRegistry(runtime.getRecipeRegistry());
+		if (runtime == null) return;
+		GT_MachineRecipeFocus.setRegistry(runtime.getRecipeRegistry());
+		if (GregTech_API.sHideZeroUseMetaItems) {
+			hideZeroUseMetaItems(runtime);
+		}
+	}
+
+	private static void hideZeroUseMetaItems(IJeiRuntime runtime) {
+		try {
+			mezz.jei.api.IRecipeRegistry recipes = runtime.getRecipeRegistry();
+			mezz.jei.api.ingredients.IIngredientBlacklist blacklist = sBlacklist;
+			if (blacklist == null) return;
+			Item metaItem = Item.getByNameOrId("gregtech_addon:metaitem_1");
+			if (metaItem == null) return;
+			net.minecraft.util.NonNullList<ItemStack> stacks = net.minecraft.util.NonNullList.create();
+			metaItem.getSubItems(GregTech_API.TAB_GREGTECH, stacks);
+			int hidden = 0;
+			for (ItemStack stack : stacks) {
+				if (stack.isEmpty()) continue;
+				boolean used = !recipes.getRecipeCategories(recipes.createFocus(mezz.jei.api.recipe.IFocus.Mode.INPUT, stack)).isEmpty();
+				if (!used) {
+					used = !recipes.getRecipeCategories(recipes.createFocus(mezz.jei.api.recipe.IFocus.Mode.OUTPUT, stack)).isEmpty();
+				}
+				if (!used) {
+					blacklist.addIngredientToBlacklist(stack);
+					hidden++;
+				}
+			}
+			GT_Log.log.info("GT4 JEI hid {} zero-use metaitem_1 entries", Integer.valueOf(hidden));
+		} catch (Throwable e) {
+			GT_Log.log.error("GT4 JEI hide_zero_use_metaitems failed", e);
+		}
 	}
 
 	@Override
@@ -131,6 +163,7 @@ public class GT_JEIPlugin implements IModPlugin {
 	@Override
 	public void register(IModRegistry registry) {
 		if (!active()) return;
+		sBlacklist = registry.getJeiHelpers().getIngredientBlacklist();
 		GT_RecipeHandler[] handlers = GT_RecipeHandler.all();
 		int recipes = 0;
 		for (int i = 0; i < handlers.length; i++) {
@@ -157,6 +190,12 @@ public class GT_JEIPlugin implements IModPlugin {
 		addCatalysts(registry, "extractor", 51, 135);
 		addCatalysts(registry, "compressor", 52, 134);
 		addCatalysts(registry, VanillaRecipeCategoryUid.CRAFTING, 128);
+		registry.getRecipeTransferRegistry().addRecipeTransferHandler(
+			gregtechmod.common.containers.GT_Container_BronzeWorkbench.class,
+			VanillaRecipeCategoryUid.CRAFTING, 21, 9, 36, 36);
+		registry.getRecipeTransferRegistry().addRecipeTransferHandler(
+			gregtechmod.common.containers.GT_Container_AdvancedWorkbench.class,
+			VanillaRecipeCategoryUid.CRAFTING, 21, 9, 36, 36);
 
 		// Recipe click areas matching every GT4 machine GUI progress bar.
 		registry.addRecipeClickArea(GT_GUIContainer_Centrifuge.class, 74, 11, 18, 12, "gregtech_addon.centrifuge");

@@ -37,4 +37,13 @@ public class GT_GUIContainer_SteelBoiler extends GT_GUIContainerMetaTile_Machine
         	if (tScale > 0) drawTexturedModalRect(x + 117, y + 44 + 14 - tScale, 177, 15 - tScale, 15, tScale + 1);
         }
     }
+
+    @Override
+    protected void drawTooltips(int posX, int posY) {
+        super.drawTooltips(posX, posY);
+        if (mContainer instanceof GT_Container_SteelBoiler) {
+            GT_Container_SteelBoiler c = (GT_Container_SteelBoiler) mContainer;
+            GT_GUIContainer_BronzeBoiler.drawBoilerTooltips(this, posX, posY, c.mSteamAmount.get(), 32000, c.mWaterAmount.get(), 16000, c.mTemperature.get(), 1000, c.mProcessingEnergy.get());
+        }
+    }
 }

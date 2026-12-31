@@ -123,7 +123,7 @@ public class GregTech_API {
 	public static long sServerTickCounter = 0, sClientTickCounter = 0, sWorldTickCounter = 0;
 	
 	/** Getting assigned by the Config */
-	public static boolean sDoShowAllItemsInCreative = false, sHideUnusedIngotVariants = true, sDisableHiddenMetaItems = false, sColoredGUI = true, sConstantEnergy = true, sMachineExplosions = true, sMachineFlammable = true, sMachineNonWrenchExplosions = true, sMachineRainExplosions = true, sMachineThunderExplosions = true, sMachineFireExplosions = true, sMachineWireFire = true;
+	public static boolean sDoShowAllItemsInCreative = false, sHideUnusedIngotVariants = true, sDisableHiddenMetaItems = false, sHideZeroUseMetaItems = false, sColoredGUI = true, sConstantEnergy = true, sMachineExplosions = true, sMachineFlammable = true, sMachineNonWrenchExplosions = true, sMachineRainExplosions = true, sMachineThunderExplosions = true, sMachineFireExplosions = true, sMachineWireFire = true;
 	public static final Set<String> sHiddenMetaItemPrefixes = new HashSet<String>();
 	public static final Set<String> sHiddenMaterials = new HashSet<String>();
 

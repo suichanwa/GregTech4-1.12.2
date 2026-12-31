@@ -275,6 +275,14 @@ public abstract class GT_MetaGenerated_Item extends GT_Generic_Item implements I
         return tStat == null ? EnumAction.NONE : tStat.getFoodAction(this, aStack);
     }
     
+	@Override
+	public final ItemStack onItemUseFinish(ItemStack aStack, World aWorld, EntityLivingBase aEntity) {
+		if (aEntity instanceof EntityPlayer) {
+			return onEaten(aStack, aWorld, (EntityPlayer) aEntity);
+		}
+		return aStack;
+	}
+
 	public final ItemStack onEaten(ItemStack aStack, World aWorld, EntityPlayer aPlayer) {
     	IFoodStat tStat = mFoodStats.get((short)getDamage(aStack));
     	if (tStat != null) {

@@ -1741,3 +1741,15 @@ advancement.gregtech_addon.plasma_generator.title=Star Power
 advancement.gregtech_addon.plasma_generator.description=Craft a Plasma Generator.
 advancement.gregtech_addon.teslastaff.title=Tesla's Wrath
 advancement.gregtech_addon.teslastaff.description=Craft a Tesla Staff.
+
+gui.gt.tooltip.state.on=ON
+gui.gt.tooltip.state.off=OFF
+gui.gt.tooltip.auto_output=Auto-Output: %s
+gui.gt.tooltip.item_transfer=Item Transfer: %s
+gui.gt.tooltip.separate_inputs=Separate Inputs: %s
+gui.gt.tooltip.progress=Progress: %d%%
+gui.gt.tooltip.boiler.steam=Steam: %d / %d mB (%d%%)
+gui.gt.tooltip.boiler.water=Water: %d / %d mB (%d%%)
+gui.gt.tooltip.boiler.temperature=Temperature: %d / %d C (%d%%)
+gui.gt.tooltip.boiler.fuel=Burn: %d%%
+gui.gt.tooltip.eu=Energy: %s / %s EU (%d%%)

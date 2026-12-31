@@ -52,6 +52,11 @@ public class GT_Block_LightSource extends BlockContainer {
         return false;
     }
     
+    @Override
+    public boolean isFullCube(net.minecraft.block.state.IBlockState state) {
+        return false;
+    }
+
 	public boolean renderAsNormalBlock() {
         return false;
     }

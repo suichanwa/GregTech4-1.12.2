@@ -62,4 +62,23 @@ public class GT_GUIContainer_BasicMachine extends GT_GUIContainerMetaTile_Machin
         	}
         }
     }
+
+    @Override
+    protected void drawTooltips(int posX, int posY) {
+        super.drawTooltips(posX, posY);
+        if (!(mContainer instanceof GT_Container_BasicMachine)) return;
+        GT_Container_BasicMachine m = (GT_Container_BasicMachine) mContainer;
+        String on = I18n.format("gui.gt.tooltip.state.on");
+        String off = I18n.format("gui.gt.tooltip.state.off");
+        if (isPointInRegion(7, 62, 18, 18, posX, posY)) {
+            drawHoveringText(java.util.Collections.singletonList(I18n.format("gui.gt.tooltip.auto_output", m.mOutputting.get() ? on : off)), posX, posY);
+        } else if (isPointInRegion(25, 62, 18, 18, posX, posY)) {
+            drawHoveringText(java.util.Collections.singletonList(I18n.format("gui.gt.tooltip.item_transfer", m.mItemTransfer.get() ? on : off)), posX, posY);
+        } else if (isPointInRegion(43, 62, 18, 18, posX, posY)) {
+            drawHoveringText(java.util.Collections.singletonList(I18n.format("gui.gt.tooltip.separate_inputs", m.mSeperatedInputs.get() ? on : off)), posX, posY);
+        } else if (isPointInRegion(78, 24, 20, 18, posX, posY) && m.mMaxProgressTime.get() > 0) {
+            int pct = Math.min(100, Math.max(0, (m.mProgressTime.get() * 100) / m.mMaxProgressTime.get()));
+            drawHoveringText(java.util.Collections.singletonList(I18n.format("gui.gt.tooltip.progress", pct)), posX, posY);
+        }
+    }
 }

@@ -68,6 +68,7 @@ public class GT_Sonictron_Item extends GT_Generic_Item {
     	NBTTagCompound tNBTTagCompound = aStack.getTagCompound();
     	if (tNBTTagCompound == null) tNBTTagCompound = new NBTTagCompound();
     	tNBTTagCompound.setInteger("mCurrentIndex", aIndex);
+    	aStack.setTagCompound(tNBTTagCompound);
     	return tNBTTagCompound;
     }
 
@@ -75,6 +76,7 @@ public class GT_Sonictron_Item extends GT_Generic_Item {
     	NBTTagCompound tNBTTagCompound = aStack.getTagCompound();
     	if (tNBTTagCompound == null) tNBTTagCompound = new NBTTagCompound();
     	tNBTTagCompound.setInteger("mTickTimer", aTime);
+    	aStack.setTagCompound(tNBTTagCompound);
     	return tNBTTagCompound;
     }
     

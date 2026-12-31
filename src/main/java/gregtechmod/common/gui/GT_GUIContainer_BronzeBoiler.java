@@ -37,4 +37,37 @@ public class GT_GUIContainer_BronzeBoiler extends GT_GUIContainerMetaTile_Machin
         	if (tScale > 0) drawTexturedModalRect(x +117, y + 44 + 14-tScale, 177, 14-tScale, 15, tScale+1);
         }
     }
+
+    @Override
+    protected void drawTooltips(int posX, int posY) {
+        super.drawTooltips(posX, posY);
+        if (mContainer instanceof GT_Container_BronzeBoiler) {
+            GT_Container_BronzeBoiler c = (GT_Container_BronzeBoiler) mContainer;
+            drawBoilerTooltips(this, posX, posY, c.mSteamAmount.get(), 16000, c.mWaterAmount.get(), 16000, c.mTemperature.get(), 500, c.mProcessingEnergy.get());
+        }
+    }
+
+    public static void drawBoilerTooltips(GT_GUIContainerMetaTile_Machine gui, int posX, int posY,
+            int steamPx, int steamMaxMb, int waterPx, int waterMaxMb, int tempPx, int tempMaxC, int fuelPx) {
+        int rx = posX - gui.getGuiLeft();
+        int ry = posY - gui.getGuiTop();
+        java.util.List<String> tip = null;
+        if (rx >= 70 && rx < 80 && ry >= 25 && ry < 79) {
+            int pct = Math.min(100, Math.max(0, (steamPx * 100) / 54));
+            int mb = (int) Math.round((steamPx * (double) steamMaxMb) / 54.0D);
+            tip = java.util.Collections.singletonList(I18n.format("gui.gt.tooltip.boiler.steam", mb, steamMaxMb, pct));
+        } else if (rx >= 83 && rx < 93 && ry >= 25 && ry < 79) {
+            int pct = Math.min(100, Math.max(0, (waterPx * 100) / 54));
+            int mb = (int) Math.round((waterPx * (double) waterMaxMb) / 54.0D);
+            tip = java.util.Collections.singletonList(I18n.format("gui.gt.tooltip.boiler.water", mb, waterMaxMb, pct));
+        } else if (rx >= 96 && rx < 106 && ry >= 25 && ry < 79) {
+            int pct = Math.min(100, Math.max(0, (tempPx * 100) / 54));
+            int c = Math.max(20, (int) Math.round((tempPx * (double) tempMaxC) / 54.0D));
+            tip = java.util.Collections.singletonList(I18n.format("gui.gt.tooltip.boiler.temperature", c, tempMaxC, pct));
+        } else if (rx >= 117 && rx < 132 && ry >= 44 && ry < 59) {
+            int pct = Math.min(100, Math.max(0, (fuelPx * 100) / 14));
+            tip = java.util.Collections.singletonList(I18n.format("gui.gt.tooltip.boiler.fuel", pct));
+        }
+        if (tip != null) gui.drawHoveringText(tip, posX, posY);
+    }
 }

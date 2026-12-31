@@ -20,10 +20,6 @@ public class GT_IntegratedCircuit_Item extends GT_Generic_Item {
       this.setMaxDamage(0);
    }
 
-   public ItemStack func_77659_a(ItemStack aStack, World aWorld, EntityPlayer aPlayer) {
-      return aStack;
-   }
-
    public void addAdditionalToolTips(List<String> aList, ItemStack aStack) {
       super.addAdditionalToolTips(aList, aStack);
       aList.add(I18n.translateToLocalFormatted("util.GT_IntegratedCircuit.configuration", getConfigurationString(this.getDamage(aStack))));

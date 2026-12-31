@@ -463,13 +463,20 @@ public final class GT_MultiblockJEI {
 			font.drawString(def.note2, 5, 146, 0xFF555555);
 			GlStateManager.popMatrix();
 
-			// BOM slot frames
-			int maxSlots = Math.min(8, def.bom.size());
-			for (int i = 0; i < maxSlots; i++) {
+			// BOM slot frames (supports up to 16 entries across 2 rows if a multiblock exceeds 8)
+			int maxSlots = Math.min(16, def.bom.size());
+			int row0 = Math.min(8, maxSlots);
+			for (int i = 0; i < row0; i++) {
 				int sx = 3 + i * 19;
 				Gui.drawRect(sx, 127, sx + 18, 145, 0xFF373737);
 				Gui.drawRect(sx + 1, 128, sx + 18, 145, 0xFFFFFFFF);
 				Gui.drawRect(sx + 1, 128, sx + 17, 144, 0xFF8B8B8B);
+			}
+			for (int i = 8; i < maxSlots; i++) {
+				int sx = 3 + (i - 8) * 19;
+				Gui.drawRect(sx, 146, sx + 18, 164, 0xFF373737);
+				Gui.drawRect(sx + 1, 147, sx + 18, 164, 0xFFFFFFFF);
+				Gui.drawRect(sx + 1, 147, sx + 17, 163, 0xFF8B8B8B);
 			}
 		}
 
@@ -508,10 +515,10 @@ public final class GT_MultiblockJEI {
 		@Override
 		public void setRecipe(IRecipeLayout recipeLayout, Wrapper wrapper, IIngredients ingredients) {
 			IGuiItemStackGroup items = recipeLayout.getItemStacks();
-			int maxSlots = Math.min(8, wrapper.def.bom.size());
+			int maxSlots = Math.min(16, wrapper.def.bom.size());
 			for (int i = 0; i < maxSlots; i++) {
-				int x = 4 + i * 19;
-				int y = 128;
+				int x = 4 + (i % 8) * 19;
+				int y = 128 + (i / 8) * 19;
 				items.init(i, true, x, y);
 				items.set(i, wrapper.def.bom.get(i));
 			}

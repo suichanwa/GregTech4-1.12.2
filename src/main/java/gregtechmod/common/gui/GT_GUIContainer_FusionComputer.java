@@ -31,9 +31,20 @@ public class GT_GUIContainer_FusionComputer extends GT_GUIContainerMetaTile_Mach
         int y = (height - ySize) / 2;
         drawTexturedModalRect(x, y, 0, 0, xSize, ySize);
         
-        if (mContainer != null) {
+        if (mContainer != null && mContainer.mStorage.get() > 0) {
         	int tScale = (int)(147 * (mContainer.mEnergy.get() * 1.0D / mContainer.mStorage.get()));
     		drawTexturedModalRect(x + 5, y + 156, 0, 251, tScale, 5);
+        }
+    }
+
+    @Override
+    protected void drawTooltips(int posX, int posY) {
+        super.drawTooltips(posX, posY);
+        if (mContainer != null && mContainer.mStorage.get() > 0 && isPointInRegion(5, 154, 147, 9, posX, posY)) {
+            int e = mContainer.mEnergy.get();
+            int s = mContainer.mStorage.get();
+            int pct = Math.min(100, Math.max(0, (int) ((e * 100L) / s)));
+            drawHoveringText(java.util.Collections.singletonList(I18n.format("gui.gt.tooltip.eu", gregtechmod.api.util.GT_Utility.parseNumberToString(e), gregtechmod.api.util.GT_Utility.parseNumberToString(s), pct)), posX, posY);
         }
     }
 }

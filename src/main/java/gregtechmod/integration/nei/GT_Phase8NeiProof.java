@@ -16,10 +16,8 @@ import net.minecraft.util.ScreenShotHelper;
 import net.minecraft.world.GameType;
 import net.minecraft.world.WorldSettings;
 import net.minecraft.world.WorldType;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
-import net.minecraftforge.fml.relauncher.Side;
 
 /**
  * Client proof for the NEI recipe page. Set {@code GT4_PHASE8_NEI=true}.
@@ -27,7 +25,6 @@ import net.minecraftforge.fml.relauncher.Side;
  * NEI calls the restored JEI method, then shows the centrifuge category and
  * saves a screenshot.
  */
-@Mod.EventBusSubscriber(modid = "gregtech_addon", value = Side.CLIENT)
 public final class GT_Phase8NeiProof {
 	private static final boolean ARMED = "true".equalsIgnoreCase(System.getenv("GT4_PHASE8_NEI"));
 	private static int step;

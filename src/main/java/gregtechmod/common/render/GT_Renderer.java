@@ -43,10 +43,19 @@ public class GT_Renderer extends RenderPlayer {
         try {
             ResourceLocation tResource = null;
             
-		    if (GT_Mod.mBrainTechCapeList.contains(aPlayer.getName().toLowerCase()))
-	           	tResource = new ResourceLocation(GregTech_API.MOD_ID, "textures/BrainTechCape.png");
-	    	if (GT_Mod.mGregTechCapeList.contains(aPlayer.getName().toLowerCase()))
-	            tResource = new ResourceLocation(GregTech_API.MOD_ID, "textures/GregTechCape.png");
+            String playerName = aPlayer.getName();
+		    for (String entry : GT_Mod.mBrainTechCapeList) {
+		        if (entry.equalsIgnoreCase(playerName)) {
+		            tResource = new ResourceLocation(GregTech_API.MOD_ID, "textures/BrainTechCape.png");
+		            break;
+		        }
+		    }
+	    	for (String entry : GT_Mod.mGregTechCapeList) {
+	    	    if (entry.equalsIgnoreCase(playerName)) {
+	    	        tResource = new ResourceLocation(GregTech_API.MOD_ID, "textures/GregTechCape.png");
+	    	        break;
+	    	    }
+	    	}
     		if (aPlayer.getName().equalsIgnoreCase("Mr_Brain"))
     			tResource = new ResourceLocation(GregTech_API.MOD_ID, "textures/MrBrainCape.png");
     		if (aPlayer.getName().equalsIgnoreCase("GregoriusT"))

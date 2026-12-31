@@ -25,6 +25,10 @@ public class GT_Proxy {
         return 0;
     }
 
+    public boolean registerRenderers() {
+        return false;
+    }
+
     public void doSonictronSound(ItemStack aStack, World aWorld, double aX, double aY, double aZ) {
     }
 

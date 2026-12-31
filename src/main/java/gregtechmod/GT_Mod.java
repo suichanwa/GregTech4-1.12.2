@@ -197,7 +197,16 @@ public class GT_Mod implements IGT_Mod {
         if (GregTech_API.sBlockList[4] != null) registerItem(new GT_MetaBlock2_Item(GregTech_API.sBlockList[4]), "block_2");
         if (GregTech_API.sBlockList[5] != null) registerItem(new GT_MetaStone1_Item(GregTech_API.sBlockList[5]), "stone");
 
-        gregtechproxy = new GT_Proxy();
+        if (FMLCommonHandler.instance().getSide().isClient()) {
+            try {
+                gregtechproxy = (GT_Proxy) Class.forName("gregtechmod.common.GT_Client").getDeclaredConstructor().newInstance();
+            } catch (Throwable e) {
+                GT_Log.log.error("Failed to instantiate GT_Client, falling back to GT_Proxy", e);
+                gregtechproxy = new GT_Proxy();
+            }
+        } else {
+            gregtechproxy = new gregtechmod.common.GT_Server();
+        }
         GregTech_API.gregtechmod = instance;
         if (GregTech_API.sRecipeAdder == null) GregTech_API.sRecipeAdder = new gregtechmod.common.GT_RecipeAdder();
         if (GregTech_API.sDummyWorld == null) GregTech_API.sDummyWorld = new gregtechmod.common.GT_DummyWorld();
@@ -273,6 +282,7 @@ public class GT_Mod implements IGT_Mod {
         GregTech_API.sDoShowAllItemsInCreative = mainConfig.get("general", "show_all_metaitems_in_creative_and_NEI", false).getBoolean(false);
         GregTech_API.sHideUnusedIngotVariants = mainConfig.get("general", "hide_unused_ingot_variants", true, "Hide unused multi-ingot/multi-plate variants (ingotDouble..Quintuple, plateDouble..Quintuple) from creative and HEI/JEI.").getBoolean(true);
         GregTech_API.sDisableHiddenMetaItems = mainConfig.get("general", "disable_hidden_metaitems", false, "When true, skip generating items/OreDict entries matched by hide_unused_ingot_variants, hidden_metaitem_prefixes, and hidden_materials. Leave false for existing worlds.").getBoolean(false);
+        GregTech_API.sHideZeroUseMetaItems = mainConfig.get("general", "hide_zero_use_metaitems", false, "When true, auto-hide any metaitem_1 variant with zero JEI/HEI recipe inputs and outputs at runtime.").getBoolean(false);
         GregTech_API.sHiddenMetaItemPrefixes.clear();
         for (String s : mainConfig.get("general", "hidden_metaitem_prefixes", new String[0], "Case-insensitive OrePrefixes names to hide (e.g. ingotDouble, plateDense, round, bolt, screw, ring).").getStringList()) {
             String trimmed = s == null ? "" : s.trim().toLowerCase(java.util.Locale.ROOT);
@@ -414,10 +424,31 @@ public class GT_Mod implements IGT_Mod {
         if ("true".equalsIgnoreCase(System.getenv("GT4_PHASE7_PROOF"))) {
             MinecraftForge.EVENT_BUS.register(new GT_Phase7Proof());
         }
+        if (FMLCommonHandler.instance().getSide().isClient()) {
+            registerProofSubscriber("GT4_PHASE8_NEI", "gregtechmod.integration.nei.GT_Phase8NeiProof");
+            registerProofSubscriber("GT4_PHASE8_EXIT", "gregtechmod.integration.nei.GT_Phase8Exit");
+            registerProofSubscriber("GT4_PHASE8_CT", "gregtechmod.integration.crafttweaker.GT_Phase8CtProof");
+        }
+    }
+
+    private static void registerProofSubscriber(String envVar, String className) {
+        if (!"true".equalsIgnoreCase(System.getenv(envVar))) return;
+        try {
+            MinecraftForge.EVENT_BUS.register(Class.forName(className));
+        } catch (Throwable e) {
+            logger.warn("Failed to register proof subscriber {}", className, e);
+        }
     }
 
     @EventHandler
     public void postInit(FMLPostInitializationEvent event) {
+        if (FMLCommonHandler.instance().getSide().isClient()) {
+            try {
+                gregtechproxy.registerRenderers();
+            } catch (Throwable e) {
+                logger.error("Failed to register GT client renderers", e);
+            }
+        }
         if (Loader.isModLoaded("minefactoryreloaded")) {
             gregtechmod.integration.mfr.GT_MFRCompat.register();
         }

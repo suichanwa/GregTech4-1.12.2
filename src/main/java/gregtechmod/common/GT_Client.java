@@ -10,21 +10,20 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.client.registry.RenderingRegistry;
 
 public class GT_Client extends GT_Proxy {
-	public static GT_Renderer mRenderer = new GT_Renderer();
-	
-	@Override
-	public boolean isServerSide() {
-		return true;
-	}
-	
+	public static GT_Renderer mRenderer;
+
 	@Override
 	public boolean isClientSide() {
 		return true;
 	}
-	
+
+	@Override
 	public boolean registerRenderers() {
-		// The 1.7 item renderer is replaced in phase 6.
-		return true;
+		Minecraft mc = Minecraft.getMinecraft();
+		if (mRenderer == null && mc != null && mc.getRenderManager() != null) {
+			mRenderer = new GT_Renderer();
+		}
+		return mRenderer != null;
 	}
 	
 	@Override
