@@ -184,6 +184,19 @@ public class GT_MachineRecipeLoader implements Runnable
         
         RecipeMaps.DISTILLATION.factory().EUt(64).duration(4000).setShaped(true).input(OrePrefixes.cell, Materials.Oil, 16).input(GT_Items.Cell_Empty.get(32)).outputs(GT_OreDictUnificator.get(OrePrefixes.cell, Materials.Fuel, 16L), GT_OreDictUnificator.get(OrePrefixes.cell, Materials.SulfuricAcid, 16L), GT_OreDictUnificator.get(OrePrefixes.cell, Materials.Glyceryl, 1L), GT_OreDictUnificator.get(OrePrefixes.cell, Materials.Methane, 15L)).buildAndRegister();
         RecipeMaps.DISTILLATION.factory().EUt(64).duration(500).setShaped(true).input(OrePrefixes.cell, Materials.Biomass, 3).outputs(GT_OreDictUnificator.get(OrePrefixes.cell, Materials.Ethanol, 1L), GT_Items.Cell_Water.get(1L), GT_Items.Cell_Empty.get(1L), GT_Items.IC2_Fertilizer.get(1L)).buildAndRegister();
+        if (Materials.Oil.mFluid != null && Materials.Fuel.mFluid != null && Materials.SulfuricAcid.mFluid != null && Materials.Glyceryl.mFluid != null && Materials.Methane.mGas != null) {
+            RecipeMaps.DISTILLATION.factory().EUt(64).duration(4000)
+                .input(GT_Utility.copy(Materials.Oil.mFluid, 16000))
+                .outputs(GT_Utility.copy(Materials.Fuel.mFluid, 16000), GT_Utility.copy(Materials.SulfuricAcid.mFluid, 16000), GT_Utility.copy(Materials.Glyceryl.mFluid, 1000), GT_Utility.copy(Materials.Methane.mGas, 15000))
+                .buildAndRegister();
+        }
+        if (Materials.Biomass.mFluid != null && Materials.Ethanol.mFluid != null && Materials.Water.mFluid != null) {
+            RecipeMaps.DISTILLATION.factory().EUt(64).duration(500)
+                .input(GT_Utility.copy(Materials.Biomass.mFluid, 3000))
+                .outputs(GT_Utility.copy(Materials.Ethanol.mFluid, 1000), GT_Utility.copy(Materials.Water.mFluid, 1000))
+                .output(GT_Items.IC2_Fertilizer.get(1L))
+                .buildAndRegister();
+        }
         
         RecipeMaps.ELECTROLYZER.factory().EUt(120).duration(215).input(GT_ModHandler.getIC2Item("electrolyzedWaterCell", 6L)).outputs(GT_OreDictUnificator.get(OrePrefixes.cell, Materials.Hydrogen, 4L), GT_Items.Cell_Air.get(1L), GT_Items.Cell_Empty.get(1L)).buildAndRegister();
         RecipeMaps.ELECTROLYZER.factory().EUt(120).duration(215).input(GT_Items.Cell_Empty.get(1L)).input(GT_ModHandler.getWater(1000)).output(GT_ModHandler.getIC2Item("electrolyzedWaterCell", 1L)).buildAndRegister();

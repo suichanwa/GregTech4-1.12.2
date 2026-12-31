@@ -73,6 +73,7 @@ public class GT_LiquidAndFuelLoader implements Runnable {
 		GT_FluidRegistry.addFluid("mercury"				, null					, Materials.Mercury			, OrePrefixes.cell, 1, GT_ModHandler.getEmptyCell(1));
 		GT_FluidRegistry.addFluid("nitrofuel"			, null					, Materials.NitroFuel		, OrePrefixes.cell, 1, GT_ModHandler.getEmptyCell(1));
 		GT_FluidRegistry.addFluid("sodiumpersulfate"	, null					, Materials.SodiumPersulfate, OrePrefixes.cell, 1, GT_ModHandler.getEmptyCell(1));
+		GT_FluidRegistry.addFluid("sulfuricacid"		, null					, Materials.SulfuricAcid	, OrePrefixes.cell, 1, GT_ModHandler.getEmptyCell(1));
 		GT_FluidRegistry.addFluid("calciumcarbonate"	, null					, Materials.Calcite			, OrePrefixes.cell, 0, GT_ModHandler.getEmptyCell(1));
 		GT_FluidRegistry.addFluid("glyceryl"			, null					, Materials.Glyceryl		, OrePrefixes.cell, 1, GT_ModHandler.getEmptyCell(1));
 		GT_FluidRegistry.addFluid("nitrocoalfuel"		, null					, Materials.NitroCoalFuel	, OrePrefixes.cell, 1, GT_ModHandler.getEmptyCell(1));
@@ -91,9 +92,26 @@ public class GT_LiquidAndFuelLoader implements Runnable {
         FluidStack steam = null;
         if ((steam = GT_ModHandler.getSteam(2)) != null) 	 RecipeMaps.STEAM_FUELS.factory().EUt(1).duration(1).input(steam).buildAndRegister();
         if ((steam = GT_ModHandler.getIC2Steam(2)) != null)  RecipeMaps.STEAM_FUELS.factory().EUt(1).duration(1).input(steam).buildAndRegister();
+
+        // BuildCraft 7.99 (1.12.2) fuel/oil fluids for Diesel Generator (EU per mB, matching Materials.Fuel = 128).
+        addDieselFuel("fuel_light", 128);
+        addDieselFuel("fuel_mixed_light", 64);
+        addDieselFuel("fuel_mixed_heavy", 160);
+        addDieselFuel("fuel_dense", 256);
+        addDieselFuel("fuel_gaseous", 24);
+        addDieselFuel("oil_distilled", 48);
+        addDieselFuel("oil_heavy", 64);
+        addDieselFuel("oil_dense", 96);
+        addDieselFuel("oil", 32);
         
 		GT_ModHandler.addBoilerFuel(GT_Utility.getFluidForFilledItem(GT_OreDictUnificator.get(OrePrefixes.cell, Materials.NitroCoalFuel)), 18000);
 		GT_ModHandler.addBoilerFuel(GT_Utility.getFluidForFilledItem(GT_OreDictUnificator.get(OrePrefixes.cell, Materials.Lithium)), 24000);
+	}
+
+	private static void addDieselFuel(String fluidName, int euPerMb) {
+		FluidStack fluid = FluidRegistry.getFluidStack(fluidName, 1);
+		if (fluid == null) return;
+		RecipeMaps.DIESEL_FUELS.factory().EUt(1).duration(euPerMb).input(fluid).buildAndRegister();
 	}
 
 	private static void adoptIC2CellFluid(Materials material, String ic2Item, String fluidName) {

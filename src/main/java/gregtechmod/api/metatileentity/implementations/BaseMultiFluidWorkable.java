@@ -12,6 +12,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import gregtechmod.compat.net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidTankInfo;
 
 /**
  * @author TheDarkDnKTv
@@ -45,16 +46,30 @@ public abstract class BaseMultiFluidWorkable extends BaseMultiWorkable {
 	
 	@Override
 	public boolean spaceForOutput(Recipe recipe) {
+		int[] simAmounts = new int[fluidOutputs.size()];
+		FluidStack[] simFluids = new FluidStack[fluidOutputs.size()];
+		for (int i = 0; i < fluidOutputs.size(); i++) {
+			FluidStack s = fluidOutputs.get(i);
+			simFluids[i] = s;
+			simAmounts[i] = s == null ? 0 : s.amount;
+		}
 		for (FluidStack fluid : recipe.getFluidOutputs()) {
 			int amount = fluid.amount;
-			for (int i = 0; amount > 0 && i < fluidOutputs.size(); i++) {
-				FluidStack stackInSlot = fluidOutputs.get(i);
+			for (int i = 0; amount > 0 && i < simFluids.length; i++) {
+				FluidStack stackInSlot = simFluids[i];
 				if (GT_Utility.isFluidStackValid(stackInSlot) && stackInSlot.isFluidEqual(fluid)) {
-					int tmp = Math.min(MAX_FLUID_STACK, stackInSlot.amount + fluid.amount);
-					amount -= tmp - stackInSlot.amount;
-				} else if (stackInSlot == null) amount = 0;
+					int space = MAX_FLUID_STACK - simAmounts[i];
+					int put = Math.min(space, amount);
+					if (put > 0) {
+						simAmounts[i] += put;
+						amount -= put;
+					}
+				} else if (stackInSlot == null && amount <= MAX_FLUID_STACK) {
+					simFluids[i] = fluid;
+					simAmounts[i] = amount;
+					amount = 0;
+				}
 			}
-			
 			if (amount > 0)
 				return false;
 		}
@@ -69,22 +84,18 @@ public abstract class BaseMultiFluidWorkable extends BaseMultiWorkable {
 			NBTTagCompound data = new NBTTagCompound();
 			for (int i = 0; i < fluidInputs.size(); i++) {
 				FluidStack fluid = fluidInputs.get(i);
-				NBTTagCompound flTag = fluid == null ? null : fluid.writeToNBT(new NBTTagCompound());
-				data.setTag("fluid." + i, flTag);
+				if (fluid != null) data.setTag("fluid." + i, fluid.writeToNBT(new NBTTagCompound()));
 			}
-			
-			aNBT.setTag("FluidInputs", data);
+			if (!data.hasNoTags()) aNBT.setTag("FluidInputs", data);
 		}
 		
 		if (!fluidOutputs.isEmpty()) {
 			NBTTagCompound data = new NBTTagCompound();
 			for (int i = 0; i < fluidOutputs.size(); i++) {
 				FluidStack fluid = fluidOutputs.get(i);
-				NBTTagCompound flTag = fluid == null ? null : fluid.writeToNBT(new NBTTagCompound());
-				data.setTag("fluid." + i, flTag);
+				if (fluid != null) data.setTag("fluid." + i, fluid.writeToNBT(new NBTTagCompound()));
 			}
-			
-			aNBT.setTag("FluidOutputs", data);
+			if (!data.hasNoTags()) aNBT.setTag("FluidOutputs", data);
 		}
 	}
 	
@@ -124,13 +135,44 @@ public abstract class BaseMultiFluidWorkable extends BaseMultiWorkable {
 	}
 	
 	@Override
+	public int getCapacity() {
+		return MAX_FLUID_STACK;
+	}
+
+	@Override
+	public FluidTankInfo[] getTankInfo(ForgeDirection aSide) {
+		int cap = getCapacity();
+		int total = fluidInputs.size() + fluidOutputs.size();
+		FluidTankInfo[] infos = new FluidTankInfo[total];
+		int idx = 0;
+		for (int i = 0; i < fluidInputs.size(); i++) {
+			FluidStack s = fluidInputs.get(i);
+			infos[idx++] = new FluidTankInfo(s == null ? null : s.copy(), cap);
+		}
+		for (int i = 0; i < fluidOutputs.size(); i++) {
+			FluidStack s = fluidOutputs.get(i);
+			infos[idx++] = new FluidTankInfo(s == null ? null : s.copy(), cap);
+		}
+		return infos;
+	}
+
+	@Override
 	public boolean canFill(ForgeDirection aSide, Fluid aFluid) {
-		return fluidInputs.isEmpty() || fluidInputs.contains(new FluidStack(aFluid, 0));
+		if (aFluid == null || fluidInputs.isEmpty()) return false;
+		for (int i = 0; i < fluidInputs.size(); i++) {
+			FluidStack s = fluidInputs.get(i);
+			if (s == null || (s.getFluid() == aFluid && s.amount < getCapacity())) return true;
+		}
+		return false;
 	}
 	
 	@Override
 	public boolean canDrain(ForgeDirection aSide, Fluid aFluid) {
-		return fluidOutputs.contains(new FluidStack(aFluid, 0));
+		for (int i = 0; i < fluidOutputs.size(); i++) {
+			FluidStack s = fluidOutputs.get(i);
+			if (GT_Utility.isFluidStackValid(s) && (aFluid == null || s.getFluid() == aFluid)) return true;
+		}
+		return false;
 	}
 	
 	@Override

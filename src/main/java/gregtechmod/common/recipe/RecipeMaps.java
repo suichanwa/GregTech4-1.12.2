@@ -29,7 +29,7 @@ public class RecipeMaps {
 	public static final RecipeMap<SimpleRecipeFactory> 			SAWMILL					= new RecipeMap<>(1, 2, 1, 3, 0, 1, 0, 0, new SimpleRecipeFactory());
 	public static final RecipeMap<SimpleRecipeFactory> 			VACUUM_FREEZER			= new RecipeMap<>(1, 1, 1, 1, new SimpleRecipeFactory());
 	public static final RecipeMap<SimpleRecipeFactory> 			CHEMICAL				= new RecipeMap<>(1, 2, 1, 1, new SimpleRecipeFactory());
-	public static final RecipeMap<SimpleRecipeFactory> 			DISTILLATION			= new RecipeMap<>(1, 2, 1, 4, new SimpleRecipeFactory());
+	public static final RecipeMap<SimpleRecipeFactory> 			DISTILLATION			= new RecipeMap<>(0, 2, 0, 4, 0, 1, 0, 4, new SimpleRecipeFactory());
 	public static final RecipeMap<SimpleRecipeFactory> 			WIREMILL				= new RecipeMap<>(1, 2, 1, 2, new SimpleRecipeFactory());
 	public static final RecipeMap<SimpleRecipeFactory> 			BENDING					= new RecipeMap<>(1, 2, 1, 2, new SimpleRecipeFactory());
 	public static final RecipeMap<SimpleRecipeFactory> 			ALLOY_SMELTING			= new RecipeMap<>(1, 2, 1, 2, new SimpleRecipeFactory());

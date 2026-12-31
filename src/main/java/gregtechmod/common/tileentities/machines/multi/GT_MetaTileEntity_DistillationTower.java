@@ -5,7 +5,7 @@ import java.util.List;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
-import gregtechmod.api.metatileentity.implementations.BaseMultiWorkable;
+import gregtechmod.api.metatileentity.implementations.BaseMultiFluidWorkable;
 import gregtechmod.api.util.GT_ModHandler;
 import gregtechmod.api.util.GT_Utility;
 import gregtechmod.api.util.ListAdapter;
@@ -17,14 +17,18 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import gregtechmod.compat.net.minecraftforge.common.util.ForgeDirection;
 
-public class GT_MetaTileEntity_DistillationTower extends BaseMultiWorkable {
+public class GT_MetaTileEntity_DistillationTower extends BaseMultiFluidWorkable {
 
 	public GT_MetaTileEntity_DistillationTower(int aID, String mName) {
-		super(aID, mName, RecipeMaps.DISTILLATION);
+		super(aID, mName, RecipeMaps.DISTILLATION, 1, 4);
+		this.MAX_FLUID_STACK = 64_000;
+		this.recipeLogic.MAX_FLUID_STACK = 64_000;
 	}
 	
 	public GT_MetaTileEntity_DistillationTower() {
-		super(RecipeMaps.DISTILLATION);
+		super(RecipeMaps.DISTILLATION, 1, 4);
+		this.MAX_FLUID_STACK = 64_000;
+		this.recipeLogic.MAX_FLUID_STACK = 64_000;
 	}
 	
 	@Override public int getInvSize()								{return 6;}

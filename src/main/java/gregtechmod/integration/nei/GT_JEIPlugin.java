@@ -393,7 +393,7 @@ public class GT_JEIPlugin implements IModPlugin {
 			new SlotPos[] { s(61, 40), s(61, 58) },
 			new SlotPos[] { s(97, 58), s(97, 40), s(97, 22), s(97, 4) },
 			new SlotPos[] { s(61, 40) },
-			new SlotPos[] { s(97, 58) },
+			new SlotPos[] { s(97, 58), s(97, 40), s(97, 22), s(97, 4) },
 			new ArrowDef[] { new ArrowDef(176, 4, 16, 72, 80, 4, IDrawableAnimated.StartDirection.BOTTOM) },
 			false, false, false, false));
 
