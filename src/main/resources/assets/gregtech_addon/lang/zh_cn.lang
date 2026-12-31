@@ -1650,6 +1650,7 @@ oreprefixes.pipe=%s管道
 oreprefixes.gearGt=%s齿轮
 
 nei.multiblocks=多方块结构
+nei.oregen=矿物生成
 advancement.gregtech_addon.root.title=GregTech 4
 advancement.gregtech_addon.root.description=开启从燧石到核聚变的工业进程。
 advancement.gregtech_addon.flint_tools.title=燧石时代

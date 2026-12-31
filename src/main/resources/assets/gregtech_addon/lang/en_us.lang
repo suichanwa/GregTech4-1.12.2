@@ -1649,6 +1649,7 @@ oreprefixes.pipe=%s Pipe
 oreprefixes.gearGt=%s Gear
 
 nei.multiblocks=Multiblock Structures
+nei.oregen=Ore Generation
 
 # Advancements
 advancement.gregtech_addon.root.title=GregTech 4

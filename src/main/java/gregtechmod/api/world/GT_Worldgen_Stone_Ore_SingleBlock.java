@@ -13,6 +13,10 @@ public class GT_Worldgen_Stone_Ore_SingleBlock extends GT_Worldgen_Ore {
 	
 	private final int[]mOreMetas, mOreChances;
 	private final Block[] mOres;
+
+	public Block[] getOres() { return mOres; }
+	public int[] getOreMetas() { return mOreMetas; }
+	public int[] getOreChances() { return mOreChances; }
 	
 	public GT_Worldgen_Stone_Ore_SingleBlock(String aName, boolean aDefault, Block aBlock, int aBlockMeta, int aDimensionType, int aAmount, int aSize, int aProbability, int aMinY, int aMaxY, Collection<String> aBiomeList, boolean aAllowToGenerateinVoid, Block[] aOres, int[] aOreMetas, int[] aOreChances) {
 		super(aName, aDefault, aBlock, aBlockMeta, aDimensionType, aAmount, aSize, aProbability, aMinY, aMaxY, aBiomeList, aAllowToGenerateinVoid);

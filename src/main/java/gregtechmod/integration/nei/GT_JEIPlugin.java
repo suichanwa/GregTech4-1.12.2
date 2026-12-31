@@ -158,6 +158,7 @@ public class GT_JEIPlugin implements IModPlugin {
 		}
 		registration.addRecipeCategories(categories.toArray(new IRecipeCategory[categories.size()]));
 		GT_MultiblockJEI.registerCategories(registration);
+		GT_OreGenJEI.registerCategories(registration);
 	}
 
 	@Override
@@ -228,6 +229,7 @@ public class GT_JEIPlugin implements IModPlugin {
 		registry.addRecipeClickArea(GT_GUIContainer_BasicMachine_Extruder.class, 78, 24, 20, 18, "gregtech_addon.extruder");
 
 		GT_MultiblockJEI.register(registry);
+		GT_OreGenJEI.register(registry);
 		GT_Log.log.info("GT4 phase8 nei recipes maps={} recipes={} handler={}", Integer.valueOf(handlers.length), Integer.valueOf(recipes), handlers[0].getClass().getSimpleName());
 	}
 

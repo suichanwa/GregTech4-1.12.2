@@ -2041,6 +2041,7 @@ oreprefixes.pipe=Труба (%s)
 oreprefixes.gearGt=Шестерня (%s) 
 
 nei.multiblocks=Многоблочные структуры
+nei.oregen=Генерация руд
 advancement.gregtech_addon.root.title=GregTech 4
 advancement.gregtech_addon.root.description=Начните индустриальный путь от кремня до термоядерного синтеза.
 advancement.gregtech_addon.flint_tools.title=Кремневый век
