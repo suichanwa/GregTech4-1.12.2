@@ -77,7 +77,7 @@ public class GT_MetaTileEntity_IDSU extends MetaTileEntity {
 				}
 			} catch (FileNotFoundException e) {
 			} catch (Throwable e) {
-				e.printStackTrace();
+				gregtechmod.api.util.GT_Log.log.catching(e);
 			}
 		}
 	}
@@ -102,7 +102,7 @@ public class GT_MetaTileEntity_IDSU extends MetaTileEntity {
 				}
 			} catch (FileNotFoundException e) {
 			} catch (Throwable e) {
-				e.printStackTrace();
+				gregtechmod.api.util.GT_Log.log.catching(e);
 			}
 		}
 		

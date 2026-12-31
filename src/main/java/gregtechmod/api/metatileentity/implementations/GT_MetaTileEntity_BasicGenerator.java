@@ -59,18 +59,16 @@ public abstract class GT_MetaTileEntity_BasicGenerator extends BasicFluidWorkabl
 	@Override public boolean isFluidInputAllowed(FluidStack aFluid) {
 		if (GT_Utility.isFluidStackValid(aFluid)) {
 			Set<Integer> allowedValues = ALLOWED_FLUIDS.get(this.getClass());
-			if (allowedValues != null) {
-				return allowedValues.contains(GT_Utility.fluidStackToInt(aFluid));
-			} else {
+			if (allowedValues == null) {
 				allowedValues = new HashSet<>();
 				for (Recipe recipe : recipeLogic.recipeMap.getRecipes()) {
 					 for (FluidStack fluid : recipe.getFluidInputs()) {
 						 allowedValues.add(GT_Utility.fluidStackToInt(fluid));
 					 }
 				}
-				
 				ALLOWED_FLUIDS.put(this.getClass(), allowedValues);
 			}
+			return allowedValues.contains(GT_Utility.fluidStackToInt(aFluid));
 		}
 		
 		return false;

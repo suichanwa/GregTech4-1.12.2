@@ -101,7 +101,7 @@ public class GT_MetaTileEntity_Microwave extends GT_MetaTileEntity_BasicMachine 
 					foamSprayer.getItem().onItemUse(foamPlayer, ent.getWorld(), new net.minecraft.util.math.BlockPos(ent.getXCoord(), ent.getYCoord(), ent.getZCoord()), net.minecraft.util.EnumHand.MAIN_HAND, net.minecraft.util.EnumFacing.VALUES[i], 0, 0, 0);
 				}
 			} catch (Throwable e) {
-				e.printStackTrace();
+				gregtechmod.api.util.GT_Log.log.catching(e);
 			}
 			
 			return null;

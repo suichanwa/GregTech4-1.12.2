@@ -443,14 +443,6 @@ public class GT_Tool_Item extends GT_Generic_Item {
 	public boolean canHarvestBlock(net.minecraft.block.state.IBlockState state, ItemStack stack) {
 		return canHarvestBlock(state) && (!GT_ModHandler.isElectricItem(stack) || GT_ModHandler.canUseElectricItem(stack, mEUperBrokenBlock < 0 ? getDamagePerBlockBreak() * 1000 : mEUperBrokenBlock));
 	}
-	
-    public final boolean canHarvestBlock(Block aBlock, ItemStack aStack) {
-		return canHarvestBlock(aBlock.getDefaultState(), aStack);
-    }
-	
-    public final boolean func_150897_b(Block aBlock) {
-		return canHarvestBlock(aBlock.getDefaultState());
-    }
 
 	@Override
 	public float getDestroySpeed(ItemStack aStack, net.minecraft.block.state.IBlockState state) {

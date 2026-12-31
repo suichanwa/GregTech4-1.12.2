@@ -313,10 +313,6 @@ public class GT_BlockMetaID_Ore extends Block {
 		return mIconsStone[aMeta*6+aSide];
 	}
 	
-    public int getDamageValue(World par1World, int par2, int par3, int par4) {
-        return gregtechmod.api.util.GT112.meta(par1World, par2, par3, par4);
-    }
-	
 	@Override 
 	@SuppressWarnings({ "rawtypes", "unchecked" })
     public void getSubBlocks(CreativeTabs par2CreativeTabs, net.minecraft.util.NonNullList<ItemStack> par3List) {

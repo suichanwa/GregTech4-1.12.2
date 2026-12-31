@@ -5,19 +5,21 @@ import gregtechmod.api.gui.GT_Container_BasicTank;
 import gregtechmod.api.gui.GT_GUIContainerMetaTile_Machine;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.util.GT_Utility;
+import gregtechmod.common.containers.GT_Container_ThermalGenerator;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.InventoryPlayer;
 
 public class GT_GUIContainer_ThermalGenerator extends GT_GUIContainerMetaTile_Machine {
 	
     public GT_GUIContainer_ThermalGenerator(InventoryPlayer aInventoryPlayer, IGregTechTileEntity aTileEntity) {
-        super(new GT_Container_BasicTank(aInventoryPlayer, aTileEntity), GregTech_API.GUI_PATH + "BasicTank.png");
+        super(new GT_Container_ThermalGenerator(aInventoryPlayer, aTileEntity), GregTech_API.GUI_PATH + "BasicTank.png");
     }
     
     @Override
     protected void drawGuiContainerForegroundLayer(int par1, int par2) {
         fontRenderer.drawString(I18n.format("container.inventory"), 8, ySize - 96 + 2, 4210752);
         fontRenderer.drawString(I18n.format("metatileentity.GT_ThermalGenerator.name"), 8, 6, 4210752);
+        fontRenderer.drawString("Out", 107, 32, 4210752);
         if (mContainer != null) {
         	fontRenderer.drawString(I18n.format("metatileentity.HACTHES.amount"), 10, 20, 16448255);
         	fontRenderer.drawString(GT_Utility.parseNumberToString(((GT_Container_BasicTank)mContainer).mContent.get()), 10, 30, 16448255);

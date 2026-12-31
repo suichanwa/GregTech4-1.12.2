@@ -417,7 +417,8 @@ public class GT_JEIPlugin implements IModPlugin {
 		SlotPos[] fuelIn = new SlotPos[] { s(60, 34) };
 		SlotPos[] fuelOut = new SlotPos[] { s(79, 34) };
 		SlotPos[] fuelFluidIn = new SlotPos[] { s(60, 54) };
-		m.put("thermal_generator", new Layout("neifuel.png", 5, 18, 166, 84, 62, new int[] { 35 }, fuelIn, fuelOut, fuelFluidIn, new SlotPos[0], new ArrowDef[0], true, false, false, false));
+		SlotPos[] fuelFluidOut = new SlotPos[] { s(79, 54) };
+		m.put("thermal_generator", new Layout("neifuel.png", 5, 18, 166, 84, 62, new int[] { 35 }, fuelIn, fuelOut, fuelFluidIn, fuelFluidOut, new ArrowDef[0], true, false, false, false));
 		m.put("diesel_generator", new Layout("neifuel.png", 5, 18, 166, 84, 62, new int[] { 33 }, fuelIn, fuelOut, fuelFluidIn, new SlotPos[0], new ArrowDef[0], true, false, false, false));
 		m.put("gas_turbine", new Layout("neifuel.png", 5, 18, 166, 84, 62, new int[] { 34 }, fuelIn, fuelOut, fuelFluidIn, new SlotPos[0], new ArrowDef[0], true, false, false, false));
 		m.put("semifluid_generator", new Layout("neifuel.png", 5, 18, 166, 84, 62, new int[] { 36 }, fuelIn, fuelOut, fuelFluidIn, new SlotPos[0], new ArrowDef[0], true, false, false, false));

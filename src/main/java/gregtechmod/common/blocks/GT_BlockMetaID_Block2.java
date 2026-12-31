@@ -274,10 +274,6 @@ public class GT_BlockMetaID_Block2 extends Block {
         return state.getBlock().getMetaFromState(state);
     }
 	
-    public int getDamageValue(World par1World, int par2, int par3, int par4) {
-        return gregtechmod.api.util.GT112.meta(par1World, par2, par3, par4);
-    }
-	
 	@Override
     public int quantityDropped(Random par1Random) {
         return 1;

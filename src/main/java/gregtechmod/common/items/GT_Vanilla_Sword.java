@@ -34,10 +34,6 @@ public class GT_Vanilla_Sword extends ItemSword {
 		setHarvestLevel("sword", mHarvestLevel);
 	}
 	
-    public float func_150931_i() {
-        return damageVsEntity - 3.0F;
-    }
-    
     public int getItemEnchantability() {
         return mEnchantability;
     }

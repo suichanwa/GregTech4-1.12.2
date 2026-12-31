@@ -66,10 +66,6 @@ public class GT_BlockMetaID_Stone1 extends Block {
         return par1%8==0?par1+1:par1;
     }
 	
-    public int getDamageValue(World par1World, int par2, int par3, int par4) {
-        return gregtechmod.api.util.GT112.meta(par1World, par2, par3, par4);
-    }
-	
 	@Override
     public int quantityDropped(Random par1Random) {
         return 1;
