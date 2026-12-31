@@ -128,9 +128,29 @@ public class GregTech_API {
 	public static final Set<String> sHiddenMaterials = new HashSet<String>();
 
 	private static final Set<String> UNUSED_MATERIALS = new HashSet<String>(java.util.Arrays.asList(
+		// Unused rare earths / actinides
 		"americium", "cerium", "dysprosium", "erbium", "europium", "gadolinium",
 		"holmium", "lanthanum", "lutetium", "neodymium", "praseodymium", "promethium",
-		"samarium", "scandium", "terbium", "thulium", "ytterbium", "yttrium"
+		"samarium", "scandium", "terbium", "thulium", "ytterbium", "yttrium",
+		// Unused cross-mod placeholder materials with no recipes/consumers in this pack
+		"adamantium", "alunite", "amethyst", "astralsilver", "barite", "basalticmineralsand",
+		"bastnasite", "bentonite", "blacksteel", "bluealloy", "bluestone", "bluetopaz",
+		"borax", "cadmium", "cassiteritesand", "celestine", "chalcopyrite", "chalk",
+		"chert", "chrysotile", "cobalthexahydrate", "cobaltite", "coffee", "crudeoil",
+		"crystalflux", "damascussteel", "darkiron", "deepiron", "desh", "diatomite",
+		"dilithium", "dolomite", "duranium", "electrotine", "electrotinealloy",
+		"electrumflux", "emery", "epidote", "force", "forcicium", "forcillium",
+		"fullersearth", "garnetsand", "graniticmineralsand", "graphite", "greenstone",
+		"greywacke", "gypsum", "hsla", "indium", "infusedgold", "jade", "jasper",
+		"kaolinite", "kyanite", "lepidolite", "magnesite", "malachite", "meteoriciron",
+		"meteoricsteel", "mica", "midasium", "mirabilite", "mithril", "molybdenite",
+		"monazite", "naquadah", "naquadahalloy", "netherbrick", "neutronium", "nikolite",
+		"niobium", "niter", "opal", "osmiridium", "pentlandite", "perlite", "pigiron",
+		"pollucite", "powellite", "pumice", "pyrolusite", "quartzsand", "refinedglowstone",
+		"refinedobsidian", "rocksalt", "rubidium", "shadowiron", "shadowsteel", "siltstone",
+		"spodumene", "stibnite", "talc", "tantalite", "tanzanite", "tellurium", "topaz",
+		"tritanium", "trona", "ultimet", "vanadiummagnetite", "vermiculite", "volcanicash",
+		"wollastonite", "wroughtiron", "wulfenite", "zeolite"
 	));
 
 	public static boolean isMetaItemHidden(gregtechmod.api.enums.OrePrefixes aPrefix, Materials aMaterial) {
