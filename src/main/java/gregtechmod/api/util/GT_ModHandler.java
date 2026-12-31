@@ -104,6 +104,20 @@ public class GT_ModHandler {
 	public static ItemStack getEmptyCell(long aAmount) {
 		return GT_Items.Cell_Empty.get(aAmount);
 	}
+
+	public static ItemStack getUniversalEmptyCell(long aAmount) {
+		return getIC2Item("fluid_cell", aAmount);
+	}
+
+	public static boolean isEmptyCell(ItemStack aStack) {
+		if (GT_Utility.isStackInvalid(aStack) || !GregTech_API.sPreloadStarted) return false;
+		ItemStack emptyCell = getIC2Item("cell", 1);
+		if (emptyCell != null && aStack.getItem() == emptyCell.getItem() && aStack.getItemDamage() == emptyCell.getItemDamage()
+				&& (aStack.getTagCompound() == null || aStack.getTagCompound().hasNoTags())) return true;
+		ItemStack univCell = getUniversalEmptyCell(1);
+		return univCell != null && aStack.getItem() == univCell.getItem() && aStack.getItemDamage() == univCell.getItemDamage()
+				&& (aStack.getTagCompound() == null || aStack.getTagCompound().hasNoTags());
+	}
 	
 	public static ItemStack getAirCell(long aAmount) {
 		return GT_Items.Cell_Air.get(aAmount);

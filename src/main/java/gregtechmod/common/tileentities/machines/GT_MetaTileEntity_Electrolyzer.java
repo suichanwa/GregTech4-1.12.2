@@ -53,7 +53,7 @@ public class GT_MetaTileEntity_Electrolyzer extends BasicFluidWorkable {
 	
 	@Override
 	public boolean allowPutStack(int aIndex, byte aSide, ItemStack aStack) {
-		return GT_Utility.areStacksEqual(aStack, GT_ModHandler.getEmptyCell(1))?aIndex==1:aIndex==0;
+		return GT_ModHandler.isEmptyCell(aStack) ? aIndex == 1 : aIndex == 0;
 	}
 	
 	@Override

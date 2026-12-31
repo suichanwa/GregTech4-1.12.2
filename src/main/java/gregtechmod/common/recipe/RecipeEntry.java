@@ -20,6 +20,7 @@ import gregtechmod.api.util.GT_Utility;
 import gregtechmod.api.util.ItemStackKey;
 import ic2.api.recipe.IRecipeInput;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.oredict.OreDictionary;
 
 /** An implementation of Ingredient interface
@@ -180,8 +181,12 @@ public class RecipeEntry implements Ingredient, IRecipeInput {
 	}
 	
 	private boolean matchNBT(ItemStack stack1, ItemStack stack2) {
-		return (stack1.getTagCompound() == null && stack2.getTagCompound() == null) ||
-				(stack1.getTagCompound() != null && stack1.getTagCompound().equals(stack2.getTagCompound()));
+		NBTTagCompound tag1 = stack1.getTagCompound();
+		NBTTagCompound tag2 = stack2.getTagCompound();
+		boolean empty1 = tag1 == null || tag1.hasNoTags();
+		boolean empty2 = tag2 == null || tag2.hasNoTags();
+		if (empty1 && empty2) return true;
+		return !empty1 && !empty2 && tag1.equals(tag2);
 	}
 	
 	@Override

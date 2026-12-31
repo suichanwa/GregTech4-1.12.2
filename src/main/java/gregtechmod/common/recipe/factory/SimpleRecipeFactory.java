@@ -1,6 +1,7 @@
 package gregtechmod.common.recipe.factory;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -10,7 +11,9 @@ import gregtechmod.api.enums.OrePrefixes;
 import gregtechmod.api.recipe.Recipe;
 import gregtechmod.api.recipe.RecipeFactory;
 import gregtechmod.api.recipe.RecipeMap;
+import gregtechmod.api.util.GT_ModHandler;
 import gregtechmod.api.util.GT_RecipeException;
+import gregtechmod.api.util.GT_Utility;
 import gregtechmod.common.recipe.ChancedStack;
 import gregtechmod.common.recipe.RecipeEntry;
 import gregtechmod.common.recipe.RecipeEntry.Match;
@@ -40,6 +43,15 @@ public class SimpleRecipeFactory extends RecipeFactory<SimpleRecipeFactory> {
 	
 	@Override
 	public SimpleRecipeFactory input(ItemStack stack, boolean checkDamage, boolean checkNBT) {
+		if (GT_ModHandler.isEmptyCell(stack)) {
+			ItemStack emptyCell = GT_ModHandler.getEmptyCell(stack.getCount());
+			ItemStack univCell = GT_ModHandler.getUniversalEmptyCell(stack.getCount());
+			if (GT_Utility.isStackValid(emptyCell) && GT_Utility.isStackValid(univCell)) {
+				super.input(RecipeEntry.fromStacks(stack.getCount(), Arrays.asList(emptyCell, univCell), Match.STRICT));
+				return this;
+			}
+		}
+
 		@SuppressWarnings("serial")
 		List<Match> vals = new ArrayList<Match>() {{
 			if (checkDamage && (stack != null && stack.getItemDamage() != GregTech_API.ITEM_WILDCARD_DAMAGE)) add(Match.DAMAGE);
