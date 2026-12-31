@@ -153,6 +153,12 @@ public class GregTech_API {
 		"wollastonite", "wroughtiron", "wulfenite", "zeolite"
 	));
 
+	private static final Set<String> UNUSED_PLATE_MATERIALS = new HashSet<String>(java.util.Arrays.asList(
+		"paper", "redstone", "glowstone", "granitered", "graniteblack", "obsidian",
+		"lazurite", "sodalite", "ruby", "sapphire", "greensapphire", "quartzite",
+		"netherquartz", "certusquartz", "yellowgarnet", "redgarnet"
+	));
+
 	public static boolean isMetaItemHidden(gregtechmod.api.enums.OrePrefixes aPrefix, Materials aMaterial) {
 		if (sHideUnusedIngotVariants) {
 			if (aPrefix != null) {
@@ -170,6 +176,9 @@ public class GregTech_API {
 					case screw:
 					case lense:
 						return true;
+					case plate:
+						if (aMaterial != null && UNUSED_PLATE_MATERIALS.contains(aMaterial.name().toLowerCase(Locale.ROOT))) return true;
+						break;
 					case ring:
 						if (aMaterial != Materials.Steel) return true;
 						break;
