@@ -2,8 +2,6 @@ package gregtechmod.api.gui;
 
 import java.util.List;
 
-import org.lwjgl.opengl.GL11;
-
 import com.google.common.collect.Lists;
 
 import net.minecraftforge.fml.relauncher.Side;
@@ -45,25 +43,21 @@ public class GT_GUIContainer extends GuiContainer {
 			List<GT_FluidSlot> fluids = ((GT_Container)inventorySlots).fluidSlots;
 			for (GT_FluidSlot slot : fluids) {
 				if (this.isPointInRegion(slot.xPos, slot.yPos, 16, 16, posX, posY)) {
-			    	GL11.glPushAttrib(GL11.GL_COLOR_BUFFER_BIT);
-			    	{
-				    	List<String> tooltipData = Lists.newArrayList();
-				    	FluidStack fluid = slot.getFluid();
-				    	if (GT_Utility.isFluidStackValid(fluid)) {
-				    		tooltipData.add(fluid.getLocalizedName());
-				    		tooltipData.add(TextFormatting.GRAY + I18n.format("metatileentity.fluid.amount", GT_Utility.parseNumberToString(fluid.amount)));
-				    	} else {
-				    		tooltipData.add(I18n.format("metatileentity.fluid.empty"));
-				    	}
-				    	
-				    	if (slot.canFill)
-				    		tooltipData.add(TextFormatting.GRAY.toString() + TextFormatting.ITALIC.toString() + I18n.format("metatileentity.fluid.fill"));
-				    	if (slot.canDrain)
-				    		tooltipData.add(TextFormatting.GRAY.toString() + TextFormatting.ITALIC.toString() + I18n.format("metatileentity.fluid.drain"));
-				    	
-						this.drawHoveringText(tooltipData, posX, posY);
-			    	}
-			    	GL11.glPopAttrib();
+				    List<String> tooltipData = Lists.newArrayList();
+				    FluidStack fluid = slot.getFluid();
+				    if (GT_Utility.isFluidStackValid(fluid)) {
+				    	tooltipData.add(fluid.getLocalizedName());
+				    	tooltipData.add(TextFormatting.GRAY + I18n.format("metatileentity.fluid.amount", GT_Utility.parseNumberToString(fluid.amount)));
+				    } else {
+				    	tooltipData.add(I18n.format("metatileentity.fluid.empty"));
+				    }
+				    
+				    if (slot.canFill)
+				    	tooltipData.add(TextFormatting.GRAY.toString() + TextFormatting.ITALIC.toString() + I18n.format("metatileentity.fluid.fill"));
+				    if (slot.canDrain)
+				    	tooltipData.add(TextFormatting.GRAY.toString() + TextFormatting.ITALIC.toString() + I18n.format("metatileentity.fluid.drain"));
+				    
+					this.drawHoveringText(tooltipData, posX, posY);
 				}
 			}
 		}

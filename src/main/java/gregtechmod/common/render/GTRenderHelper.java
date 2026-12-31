@@ -6,7 +6,7 @@ import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.OpenGlHelper;
+import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.Tessellator;
 import gregtechmod.compat.net.minecraft.util.IIcon;
 import net.minecraft.util.ResourceLocation;
@@ -30,24 +30,34 @@ public class GTRenderHelper {
 	}
 	
 	public static void drawStackAmount(int posX, int posY, int color, String str) {
-        GL11.glDisable(GL11.GL_LIGHTING);
-        GL11.glDisable(GL11.GL_DEPTH_TEST);
-        GL11.glDisable(GL11.GL_BLEND);
-        mc.fontRenderer.drawStringWithShadow(str, posX + 19 - 2 - mc.fontRenderer.getStringWidth(str), posY + 6 + 3, color);
+		GlStateManager.disableLighting();
+		GlStateManager.disableDepth();
+		GlStateManager.disableBlend();
+		mc.fontRenderer.drawStringWithShadow(str, posX + 19 - 2 - mc.fontRenderer.getStringWidth(str), posY + 6 + 3, color);
+		GlStateManager.enableDepth();
+		GlStateManager.enableLighting();
+		GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
 	}
 	
 	public static void drawSlotDim(double posX, double posY, double zIndex, double width, double height) {
-		 GL11.glDisable(GL11.GL_LIGHTING);
-         GL11.glDisable(GL11.GL_TEXTURE_2D);
-         GL11.glDisable(GL11.GL_ALPHA_TEST);
-         GL11.glEnable(GL11.GL_BLEND);
-         GL11.glColorMask(true, true, true, false);
-         OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA, GL11.GL_ONE, GL11.GL_ZERO);
-         GL11.glShadeModel(GL11.GL_SMOOTH);
-         net.minecraft.client.renderer.BufferBuilder buf = tess.getBuffer();
-         buf.begin(GL11.GL_QUADS, net.minecraft.client.renderer.vertex.DefaultVertexFormats.POSITION_COLOR);
-         addQuad(posX, posY, zIndex, 16, 16, 1.0F, 1.0F, 1.0F, 128 / 255.0F);
-         tess.draw();
+		GlStateManager.disableLighting();
+		GlStateManager.disableTexture2D();
+		GlStateManager.disableAlpha();
+		GlStateManager.enableBlend();
+		GlStateManager.colorMask(true, true, true, false);
+		GlStateManager.tryBlendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
+		GlStateManager.shadeModel(GL11.GL_SMOOTH);
+		net.minecraft.client.renderer.BufferBuilder buf = tess.getBuffer();
+		buf.begin(GL11.GL_QUADS, net.minecraft.client.renderer.vertex.DefaultVertexFormats.POSITION_COLOR);
+		addQuad(posX, posY, zIndex, width, height, 1.0F, 1.0F, 1.0F, 128 / 255.0F);
+		tess.draw();
+		GlStateManager.shadeModel(GL11.GL_FLAT);
+		GlStateManager.colorMask(true, true, true, true);
+		GlStateManager.disableBlend();
+		GlStateManager.enableAlpha();
+		GlStateManager.enableTexture2D();
+		GlStateManager.enableLighting();
+		GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
 	}
 	
 	public static void bindTexture(ResourceLocation res) {

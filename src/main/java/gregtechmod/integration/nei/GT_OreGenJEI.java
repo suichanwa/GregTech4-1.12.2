@@ -411,12 +411,12 @@ public final class GT_OreGenJEI {
 		@Override
 		public void setRecipe(IRecipeLayout recipeLayout, final Wrapper wrapper, IIngredients ingredients) {
 			IGuiItemStackGroup items = recipeLayout.getItemStacks();
-			items.init(0, false, 5, 5);
+			items.init(0, false, 4, 4);
 			items.set(0, wrapper.primary);
 
 			final int extra = Math.min(3, wrapper.embedded.size());
 			for (int i = 0; i < extra; i++) {
-				items.init(i + 1, false, 105 + i * 19, 5);
+				items.init(i + 1, false, 104 + i * 19, 4);
 				items.set(i + 1, wrapper.embedded.get(i));
 			}
 

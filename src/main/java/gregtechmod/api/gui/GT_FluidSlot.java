@@ -3,8 +3,6 @@ package gregtechmod.api.gui;
 import java.util.List;
 import java.util.Objects;
 
-import org.lwjgl.opengl.GL11;
-
 import net.minecraftforge.fml.common.FMLCommonHandler;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -102,8 +100,11 @@ public class GT_FluidSlot extends Slot {
 		int posX = this.xPos + uiLeft;
         int posY = this.yPos + uiTop;
 		
-		GL11.glPushMatrix();
-		GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT);
+		net.minecraft.client.renderer.GlStateManager.pushMatrix();
+		net.minecraft.client.renderer.GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+		net.minecraft.client.renderer.GlStateManager.enableTexture2D();
+		net.minecraft.client.renderer.GlStateManager.enableAlpha();
+		net.minecraft.client.renderer.GlStateManager.enableBlend();
 
 		// Overlay render
 		if (renderOverlay) {
@@ -131,8 +132,11 @@ public class GT_FluidSlot extends Slot {
 		if (isMouseOver)
 			GTRenderHelper.drawSlotDim(posX, posY, 51, 16, 16);
 		
-		GL11.glPopAttrib();
-		GL11.glPopMatrix();
+		net.minecraft.client.renderer.GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+		net.minecraft.client.renderer.GlStateManager.enableTexture2D();
+		net.minecraft.client.renderer.GlStateManager.enableAlpha();
+		net.minecraft.client.renderer.GlStateManager.disableBlend();
+		net.minecraft.client.renderer.GlStateManager.popMatrix();
 	}
 	
 	/**

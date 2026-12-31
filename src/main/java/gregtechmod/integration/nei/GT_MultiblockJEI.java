@@ -517,8 +517,8 @@ public final class GT_MultiblockJEI {
 			IGuiItemStackGroup items = recipeLayout.getItemStacks();
 			int maxSlots = Math.min(16, wrapper.def.bom.size());
 			for (int i = 0; i < maxSlots; i++) {
-				int x = 4 + (i % 8) * 19;
-				int y = 128 + (i / 8) * 19;
+				int x = 3 + (i % 8) * 19;
+				int y = 127 + (i / 8) * 19;
 				items.init(i, true, x, y);
 				items.set(i, wrapper.def.bom.get(i));
 			}
