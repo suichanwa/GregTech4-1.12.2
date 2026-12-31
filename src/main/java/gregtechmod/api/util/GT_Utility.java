@@ -1474,13 +1474,33 @@ public class GT_Utility {
 	}
 
 	/** Item identity is final on 1.12.2. Java 8 still allows this reflective write. */
+	private static java.lang.reflect.Field sItemStackItemField;
+	private static java.lang.reflect.Field sItemStackDelegateField;
+	private static boolean sItemStackFieldsInit = false;
+
 	public static void changeItem(ItemStack stack, net.minecraft.item.Item item) {
 		if (stack == null || item == null) return;
+		if (!sItemStackFieldsInit) {
+			sItemStackFieldsInit = true;
+			try {
+				sItemStackItemField = ItemStack.class.getDeclaredField("field_151002_e");
+			} catch (NoSuchFieldException e) {
+				try {
+					sItemStackItemField = ItemStack.class.getDeclaredField("item");
+				} catch (NoSuchFieldException ignored) {}
+			}
+			if (sItemStackItemField != null) sItemStackItemField.setAccessible(true);
+			try {
+				sItemStackDelegateField = ItemStack.class.getDeclaredField("delegate");
+				sItemStackDelegateField.setAccessible(true);
+			} catch (NoSuchFieldException ignored) {}
+		}
 		try {
-			java.lang.reflect.Field field = ItemStack.class.getDeclaredField("item");
-			field.setAccessible(true);
-			field.set(stack, item);
-		} catch (Throwable ignored) {}
+			if (sItemStackItemField != null) sItemStackItemField.set(stack, item);
+			if (sItemStackDelegateField != null) sItemStackDelegateField.set(stack, item.delegate);
+		} catch (Throwable e) {
+			GT_Log.log.error("Failed to change ItemStack item to " + item, e);
+		}
 	}
 
 	public static void playNamedSound(World world, double x, double y, double z, String name, float volume, float pitch) {

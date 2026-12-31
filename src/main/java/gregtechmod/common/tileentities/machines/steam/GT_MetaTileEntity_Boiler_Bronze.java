@@ -40,9 +40,15 @@ public class GT_MetaTileEntity_Boiler_Bronze extends GT_MetaTileEntity_BasicTank
 	
 	@Override public void onRightclick(EntityPlayer aPlayer) {
 		if (aPlayer != null) {
-			if (GT_Utility.areStacksEqual(aPlayer.getHeldItemMainhand(), new ItemStack(Items.BUCKET, 1))) {
-				fill(GT_ModHandler.getWater(1000 * aPlayer.getHeldItemMainhand().getCount()), true);
-				aPlayer.setHeldItem(net.minecraft.util.EnumHand.MAIN_HAND, new ItemStack(Items.BUCKET));
+			ItemStack held = aPlayer.getHeldItemMainhand();
+			if (held != null && held.getItem() == Items.WATER_BUCKET) {
+				if (fill(GT_ModHandler.getWater(1000), false) == 1000) {
+					fill(GT_ModHandler.getWater(1000), true);
+					if (!aPlayer.capabilities.isCreativeMode) {
+						aPlayer.setHeldItem(net.minecraft.util.EnumHand.MAIN_HAND, new ItemStack(Items.BUCKET));
+					}
+					aPlayer.world.playSound(null, aPlayer.getPosition(), net.minecraft.init.SoundEvents.ITEM_BUCKET_EMPTY, net.minecraft.util.SoundCategory.BLOCKS, 1.0F, 1.0F);
+				}
 			} else {
 				getBaseMetaTileEntity().openGUI(aPlayer, 163);
 			}
@@ -96,6 +102,22 @@ public class GT_MetaTileEntity_Boiler_Bronze extends GT_MetaTileEntity_BasicTank
     @Override
     public void onPostTick() {
     	if (getBaseMetaTileEntity().isServerSide()) {
+    		if (mInventory[0] != null) {
+    			FluidStack contained = GT_Utility.getFluidForFilledItem(mInventory[0]);
+    			if (contained != null && GT_ModHandler.isWater(contained) && fill(contained, false) == contained.amount) {
+    				ItemStack empty = GT_Utility.getContainerForFilledItem(mInventory[0]);
+    				if (empty == null && mInventory[0].getItem() == Items.WATER_BUCKET) empty = new ItemStack(Items.BUCKET);
+    				boolean canStore = empty == null || mInventory[1] == null || (GT_Utility.areStacksEqual(mInventory[1], empty) && mInventory[1].getCount() + empty.getCount() <= mInventory[1].getMaxStackSize());
+    				if (canStore) {
+    					fill(contained, true);
+    					getBaseMetaTileEntity().decrStackSize(0, 1);
+    					if (empty != null) {
+    						if (mInventory[1] == null) mInventory[1] = empty.copy();
+    						else mInventory[1].grow(empty.getCount());
+    					}
+    				}
+    			}
+    		}
     		if (mTemperature <= 20) {
     			mTemperature = 20;
     			mLossTimer = 0;
@@ -202,7 +224,7 @@ public class GT_MetaTileEntity_Boiler_Bronze extends GT_MetaTileEntity_BasicTank
 	
 	@Override
 	public boolean allowPutStack(int aIndex, byte aSide, ItemStack aStack) {
-		return aIndex==2;
+		return aIndex == 0 || aIndex == 2;
 	}
 	
 	@Override

@@ -175,9 +175,19 @@ public class GT_TickHandler {
     			if (GregTech_API.sServerTickCounter % 120 == 0) {
 	            	int tCount = 64;
 	        		for (int i = 0; i < 36; i++) {
-	            		if (!event.player.inventory.getStackInSlot(i).isEmpty()) {
-	            			tCount+=(event.player.inventory.getStackInSlot(i).getCount() * 64) / Math.max(1, event.player.inventory.getStackInSlot(i).getMaxStackSize());
-	            			if (GT_Mod.sInventoryUnification) GT_OreDictUnificator.setStack(true, event.player.inventory.getStackInSlot(i));
+	            		ItemStack slotStack = event.player.inventory.getStackInSlot(i);
+	            		if (!slotStack.isEmpty()) {
+	            			tCount+=(slotStack.getCount() * 64) / Math.max(1, slotStack.getMaxStackSize());
+	            			if (GT_Mod.sInventoryUnification) GT_OreDictUnificator.setStack(true, slotStack);
+	            			if (event.player instanceof net.minecraft.entity.player.EntityPlayerMP && GT_OreDictUnificator.isItemStackInstanceOf(slotStack, "ingotBronze")) {
+	            				net.minecraft.entity.player.EntityPlayerMP mp = (net.minecraft.entity.player.EntityPlayerMP) event.player;
+	            				net.minecraft.advancements.Advancement adv = mp.mcServer.getAdvancementManager().getAdvancement(new net.minecraft.util.ResourceLocation("gregtech_addon", "bronze_ingot"));
+	            				if (adv != null && !mp.getAdvancements().getProgress(adv).isDone()) {
+	            					for (String criterion : mp.getAdvancements().getProgress(adv).getRemaningCriteria()) {
+	            						mp.getAdvancements().grantCriterion(adv, criterion);
+	            					}
+	            				}
+	            			}
 	            		}
 	        		}
 	            	for (int i = 0; i < 4; i++) {

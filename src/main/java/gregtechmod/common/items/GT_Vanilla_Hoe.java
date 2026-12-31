@@ -25,6 +25,11 @@ public class GT_Vanilla_Hoe extends GT_Vanilla_Tool {
 		setHarvestLevel("hoe", mHarvestLevel);
 	}
 	
+	@Override
+	protected double getAttackSpeedModifier() {
+		return -2.0D;
+	}
+
     @Override
     public EnumActionResult onItemUse(EntityPlayer player, World worldIn, BlockPos pos, EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ) {
         ItemStack stack = player.getHeldItem(hand);

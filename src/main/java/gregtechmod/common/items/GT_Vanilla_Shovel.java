@@ -11,6 +11,11 @@ public class GT_Vanilla_Shovel extends GT_Vanilla_Tool {
 		setHarvestLevel("shovel", mHarvestLevel);
 	}
 	
+	@Override
+	protected double getAttackSpeedModifier() {
+		return -3.0D;
+	}
+
     public boolean canHarvestBlock(net.minecraft.block.state.IBlockState state) {
         Block aBlock = state.getBlock();
         return aBlock == Blocks.SNOW_LAYER || aBlock == Blocks.SNOW;

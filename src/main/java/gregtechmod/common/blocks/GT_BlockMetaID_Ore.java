@@ -51,7 +51,7 @@ public class GT_BlockMetaID_Ore extends Block {
 		setHarvestLevel("pickaxe", 3, getStateFromMeta(10));
 		setHarvestLevel("pickaxe", 3, getStateFromMeta(11));
 		setHarvestLevel("pickaxe", 2, getStateFromMeta(12));
-		setHarvestLevel("pickaxe", 2, getStateFromMeta(13));
+		setHarvestLevel("pickaxe", 1, getStateFromMeta(13));
 		setHarvestLevel("pickaxe", 2, getStateFromMeta(14));
 		setHarvestLevel("pickaxe", 2, getStateFromMeta(15));
 	}

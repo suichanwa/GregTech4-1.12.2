@@ -12,6 +12,11 @@ public class GT_Vanilla_Axe extends GT_Vanilla_Tool {
 		setHarvestLevel("axe", mHarvestLevel);
 	}
 	
+	@Override
+	protected double getAttackSpeedModifier() {
+		return -3.1D;
+	}
+
     @Override
     public float getDestroySpeed(ItemStack aStack, net.minecraft.block.state.IBlockState state) {
         Block aBlock = state.getBlock();

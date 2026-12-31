@@ -11,6 +11,12 @@ import net.minecraft.item.ItemTool;
 
 import java.util.Set;
 
+import com.google.common.collect.HashMultimap;
+import com.google.common.collect.Multimap;
+
+import net.minecraft.entity.SharedMonsterAttributes;
+import net.minecraft.entity.ai.attributes.AttributeModifier;
+import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
@@ -25,11 +31,26 @@ public class GT_Vanilla_Tool extends ItemTool {
 		mEnchantability = aEnchantability;
 		efficiency = aEfficiency;
 		attackDamage = aEntityDamage;
+		attackSpeed = (float) getAttackSpeedModifier();
 		mMaterialName = aMaterialName;
 		setCreativeTab(CreativeTabs.TOOLS);
 		setUnlocalizedName(aUnlocalizedName);
 		setMaxDamage(aMaxDamage);
 		setMaxStackSize(1);
+	}
+
+	protected double getAttackSpeedModifier() {
+		return -2.8D;
+	}
+
+	@Override
+	public Multimap<String, AttributeModifier> getAttributeModifiers(EntityEquipmentSlot slot, ItemStack stack) {
+		Multimap<String, AttributeModifier> multimap = HashMultimap.create();
+		if (slot == EntityEquipmentSlot.MAINHAND) {
+			multimap.put(SharedMonsterAttributes.ATTACK_DAMAGE.getName(), new AttributeModifier(ATTACK_DAMAGE_MODIFIER, "Tool modifier", (double) this.attackDamage, 0));
+			multimap.put(SharedMonsterAttributes.ATTACK_SPEED.getName(), new AttributeModifier(ATTACK_SPEED_MODIFIER, "Tool modifier", getAttackSpeedModifier(), 0));
+		}
+		return multimap;
 	}
 	
     @SideOnly(Side.CLIENT)

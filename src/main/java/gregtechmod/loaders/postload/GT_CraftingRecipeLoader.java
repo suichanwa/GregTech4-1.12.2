@@ -83,8 +83,11 @@ public class GT_CraftingRecipeLoader implements Runnable {
     	GT_ModHandler.addCraftingRecipe(tStack, new Object[] {"XXX", "XDX", "XXX", 'X', new ItemStack(Items.NETHER_STAR, 1, GregTech_API.ITEM_WILDCARD_DAMAGE), 'D', new ItemStack(Blocks.DRAGON_EGG, 1, GregTech_API.ITEM_WILDCARD_DAMAGE)});
     	
     	GT_ModHandler.removeRecipe(new ItemStack[] {GT_OreDictUnificator.get(OrePrefixes.ingot, Materials.Copper, 1), GT_OreDictUnificator.get(OrePrefixes.ingot, Materials.Tin, 1), GT_OreDictUnificator.get(OrePrefixes.ingot, Materials.Copper, 1)});
-    	if (null != GT_Utility.setStack(GT_ModHandler.getRecipeOutput(true, new ItemStack[] {GT_OreDictUnificator.get(OrePrefixes.ingot, Materials.Copper, 1), GT_OreDictUnificator.get(OrePrefixes.ingot, Materials.Copper, 1), null, GT_OreDictUnificator.get(OrePrefixes.ingot, Materials.Copper, 1), GT_OreDictUnificator.get(OrePrefixes.ingot, Materials.Tin, 1)}), GT_OreDictUnificator.get(OrePrefixes.ingot, Materials.Bronze, GregTech_API.sRecipeFile.get(GT_ConfigCategories.Recipes.disabledrecipes, "bronzeingotcrafting", true) ? 1 : 2))) {
-			GT_Log.log.info("Changing Forestrys Bronze Recipe");
+    	GT_ModHandler.removeRecipe(new ItemStack[] {GT_OreDictUnificator.get(OrePrefixes.ingot, Materials.Copper, 1), GT_OreDictUnificator.get(OrePrefixes.ingot, Materials.Copper, 1), null, GT_OreDictUnificator.get(OrePrefixes.ingot, Materials.Copper, 1), GT_OreDictUnificator.get(OrePrefixes.ingot, Materials.Tin, 1)});
+    	ItemStack gtBronze = GT_OreDictUnificator.get(OrePrefixes.ingot, Materials.Bronze, GregTech_API.sRecipeFile.get(GT_ConfigCategories.Recipes.disabledrecipes, "bronzeingotcrafting", true) ? 1 : 2);
+    	if (gtBronze != null) {
+    		GT_ModHandler.addShapelessCraftingRecipe(gtBronze, false, new Object[] { OrePrefixes.ingot.get(Materials.Copper), OrePrefixes.ingot.get(Materials.Copper), OrePrefixes.ingot.get(Materials.Copper), OrePrefixes.ingot.get(Materials.Tin) });
+			GT_Log.log.info("Registered unified Bronze ingot recipe");
 		}
     	
 		if (GregTech_API.sRecipeFile.get(GT_ConfigCategories.Recipes.disabledrecipes, "enchantmenttable", false)) {

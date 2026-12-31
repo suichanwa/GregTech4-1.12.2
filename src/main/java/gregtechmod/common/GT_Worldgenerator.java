@@ -27,13 +27,7 @@ public class GT_Worldgenerator implements IWorldGenerator {
 	public static boolean sGeneratedOres[] = new boolean[] {true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true};
 	
 	public GT_Worldgenerator() {
-		MinecraftForge.EVENT_BUS.register(this);
-		GameRegistry.registerWorldGenerator(this,1);
-	}
-	
-	@SubscribeEvent
-	public void receiveWorldgenEvent(net.minecraftforge.event.terraingen.PopulateChunkEvent.Post aEvent) {
-		generate(aEvent.getRand(), aEvent.getChunkX(), aEvent.getChunkZ(), aEvent.getWorld(), aEvent.getGenerator(), aEvent.getWorld().getChunkProvider());
+		GameRegistry.registerWorldGenerator(this, 1);
 	}
 	
 	@Override
