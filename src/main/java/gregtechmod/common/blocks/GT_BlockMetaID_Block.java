@@ -162,6 +162,45 @@ public class GT_BlockMetaID_Block extends Block {
         }
     }
 	
+    // Connected-casing neighbor indices (matching GT4's side probe order)
+    private static final int NB_DOWN = 0, NB_UP = 1, NB_EAST = 2, NB_SOUTH = 3, NB_WEST = 4, NB_NORTH = 5;
+
+    // Connected-casing sprite offsets inside each 12-tile casing bank (std/reinf/adv)
+    private static final int TILE_LINE_H = 0, TILE_LINE_V = 1, TILE_CENTER = 6, TILE_SINGLE = 7;
+
+    private static final class FaceRule {
+        final int front;
+        final int[] sides;
+        final int[] oneMissing;
+        final int[] adjTwoMissing;
+        final int opp02Missing;
+        final int opp13Missing;
+
+        FaceRule(int front, int[] sides, int[] oneMissing, int[] adjTwoMissing, int opp02Missing, int opp13Missing) {
+            this.front = front;
+            this.sides = sides;
+            this.oneMissing = oneMissing;
+            this.adjTwoMissing = adjTwoMissing;
+            this.opp02Missing = opp02Missing;
+            this.opp13Missing = opp13Missing;
+        }
+    }
+
+    private static final FaceRule[] CASING_RULES = {
+        // case 0: DOWN
+        new FaceRule(NB_DOWN,  new int[]{NB_WEST, NB_NORTH, NB_EAST, NB_SOUTH}, new int[]{2, 3, 4, 5}, new int[]{ 8,  9, 10, 11}, TILE_LINE_V, TILE_LINE_H),
+        // case 1: UP
+        new FaceRule(NB_UP,    new int[]{NB_WEST, NB_NORTH, NB_EAST, NB_SOUTH}, new int[]{2, 3, 4, 5}, new int[]{ 8,  9, 10, 11}, TILE_LINE_V, TILE_LINE_H),
+        // case 2: NORTH
+        new FaceRule(NB_NORTH, new int[]{NB_EAST, NB_DOWN,  NB_WEST, NB_UP},    new int[]{2, 5, 4, 3}, new int[]{11, 10,  9,  8}, TILE_LINE_V, TILE_LINE_H),
+        // case 3: SOUTH
+        new FaceRule(NB_SOUTH, new int[]{NB_EAST, NB_DOWN,  NB_WEST, NB_UP},    new int[]{4, 5, 2, 3}, new int[]{10, 11,  8,  9}, TILE_LINE_V, TILE_LINE_H),
+        // case 4: WEST
+        new FaceRule(NB_WEST,  new int[]{NB_DOWN, NB_SOUTH, NB_UP,   NB_NORTH}, new int[]{5, 4, 3, 2}, new int[]{10,  9,  8, 11}, TILE_LINE_H, TILE_LINE_V),
+        // case 5: EAST
+        new FaceRule(NB_EAST,  new int[]{NB_DOWN, NB_SOUTH, NB_UP,   NB_NORTH}, new int[]{5, 2, 3, 4}, new int[]{11,  8,  9, 10}, TILE_LINE_H, TILE_LINE_V)
+    };
+
     public IIcon getIcon(IBlockAccess aWorld, int xCoord, int yCoord, int zCoord, int aSide) {
         int tMeta = gregtechmod.api.util.GT112.meta(aWorld, xCoord, yCoord, zCoord);
         if (tMeta < 13 || (xCoord == 0 && yCoord == 0 && zCoord == 0) || !mConnectedMachineTextures) return this.getIcon(aSide, tMeta);
@@ -175,7 +214,9 @@ public class GT_BlockMetaID_Block extends Block {
             if (turbineIcon != null) return turbineIcon;
         }
 
-        boolean[] c = {
+        if (aSide < 0 || aSide >= CASING_RULES.length) return mIcons[tStartIndex + TILE_SINGLE];
+
+        boolean[] connected = {
             sameMeta(aWorld, xCoord, yCoord - 1, zCoord, tMeta),
             sameMeta(aWorld, xCoord, yCoord + 1, zCoord, tMeta),
             sameMeta(aWorld, xCoord + 1, yCoord, zCoord, tMeta),
@@ -184,15 +225,7 @@ public class GT_BlockMetaID_Block extends Block {
             sameMeta(aWorld, xCoord, yCoord, zCoord - 1, tMeta)
         };
 
-        switch (aSide) {
-        case 0:  return getConnectedIcon(c, tStartIndex, 0, 4, 5, 2, 3, 2, 3, 4, 5,  8,  9, 10, 11, 1);
-        case 1:  return getConnectedIcon(c, tStartIndex, 1, 4, 5, 2, 3, 2, 3, 4, 5,  8,  9, 10, 11, 1);
-        case 2:  return getConnectedIcon(c, tStartIndex, 5, 2, 0, 4, 1, 2, 5, 4, 3, 11, 10,  9,  8, 1);
-        case 3:  return getConnectedIcon(c, tStartIndex, 3, 2, 0, 4, 1, 4, 5, 2, 3, 10, 11,  8,  9, 1);
-        case 4:  return getConnectedIcon(c, tStartIndex, 4, 0, 3, 1, 5, 5, 4, 3, 2, 10,  9,  8, 11, 0);
-        case 5:  return getConnectedIcon(c, tStartIndex, 2, 0, 3, 1, 5, 5, 2, 3, 4, 11,  8,  9, 10, 0);
-        default: return mIcons[tStartIndex + 7];
-        }
+        return mIcons[tStartIndex + resolveConnectedTile(connected, CASING_RULES[aSide])];
     }
 
     private boolean sameMeta(IBlockAccess world, int x, int y, int z, int meta) {
@@ -218,23 +251,31 @@ public class GT_BlockMetaID_Block extends Block {
         return null;
     }
 
-    private IIcon getConnectedIcon(boolean[] c, int s, int front, int i0, int i1, int i2, int i3,
-            int p0, int p1, int p2, int p3, int c0, int c1, int c2, int c3, int pair02) {
-        if (c[front]) return mIcons[s + 7];
-        boolean a = c[i0], b = c[i1], d = c[i2], e = c[i3];
-        if (a && b && d && e) return mIcons[s + 6];
-        if (!a && b && d && e) return mIcons[s + p0];
-        if (a && !b && d && e) return mIcons[s + p1];
-        if (a && b && !d && e) return mIcons[s + p2];
-        if (a && b && d && !e) return mIcons[s + p3];
-        if (!a && !b && d && e) return mIcons[s + c0];
-        if (a && !b && !d && e) return mIcons[s + c1];
-        if (a && b && !d && !e) return mIcons[s + c2];
-        if (!a && b && d && !e) return mIcons[s + c3];
-        if (!a && !b && !d && !e) return mIcons[s + 7];
-        if (!a && !d) return mIcons[s + pair02];
-        if (!b && !e) return mIcons[s + (pair02 ^ 1)];
-        return mIcons[s + 7];
+    private static int resolveConnectedTile(boolean[] connected, FaceRule rule) {
+        if (connected[rule.front]) return TILE_SINGLE;
+
+        boolean s0 = connected[rule.sides[0]];
+        boolean s1 = connected[rule.sides[1]];
+        boolean s2 = connected[rule.sides[2]];
+        boolean s3 = connected[rule.sides[3]];
+
+        // All 4 neighbors connected -> flat interior tile
+        if (s0 && s1 && s2 && s3) return TILE_CENTER;
+        // 1 edge exposed
+        if (!s0 &&  s1 &&  s2 &&  s3) return rule.oneMissing[0];
+        if ( s0 && !s1 &&  s2 &&  s3) return rule.oneMissing[1];
+        if ( s0 &&  s1 && !s2 &&  s3) return rule.oneMissing[2];
+        if ( s0 &&  s1 &&  s2 && !s3) return rule.oneMissing[3];
+        // 2 adjacent edges exposed (outer corners)
+        if (!s0 && !s1 &&  s2 &&  s3) return rule.adjTwoMissing[0];
+        if ( s0 && !s1 && !s2 &&  s3) return rule.adjTwoMissing[1];
+        if ( s0 &&  s1 && !s2 && !s3) return rule.adjTwoMissing[2];
+        if (!s0 &&  s1 &&  s2 && !s3) return rule.adjTwoMissing[3];
+        // Isolated face or 2 opposite edges exposed (line/strip)
+        if (!s0 && !s1 && !s2 && !s3) return TILE_SINGLE;
+        if (!s0 && !s2) return rule.opp02Missing;
+        if (!s1 && !s3) return rule.opp13Missing;
+        return TILE_SINGLE;
     }
 
 	public static final net.minecraft.block.properties.PropertyInteger META = net.minecraft.block.properties.PropertyInteger.create("meta", 0, 15);
