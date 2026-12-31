@@ -295,8 +295,6 @@ public class GT_CraftingRecipeLoader implements Runnable {
 	    GT_ModHandler.addCraftingRecipe(GT_Items.Component_Turbine_TungstenSteel.getUndamaged(1), new Object[] {"TTT", "TBT", "TTT", 'T', GT_OreDictNames.craftingTurbineBladeTungstenSteel, 'B', OrePrefixes.gearGt.get(Materials.TungstenSteel)});
 	    GT_ModHandler.addCraftingRecipe(GT_Items.Component_Turbine_Carbon		.getUndamaged(1), new Object[] {"TTT", "TBT", "TTT", 'T', GT_OreDictNames.craftingTurbineBladeCarbon, 'B', OrePrefixes.gearGt.get(Materials.Iron)});
 	    
-	    GT_ModHandler.addShapelessCraftingRecipe(GT_OreDictUnificator.get(OrePrefixes.gearGt, Materials.Iron, 1), new Object[] {GT_Items.Component_Turbine_Carbon.getWildcard(1)});
-	    
 	    GT_ModHandler.addShapelessCraftingRecipe(GT_Items.Component_Turbine_Bronze			.getUndamaged(1), new Object[] {GT_Items.Component_Turbine_Bronze		.getWildcard(1), GT_ToolDictNames.craftingToolHardHammer, GT_ToolDictNames.craftingToolWrench, GT_ToolDictNames.craftingToolFile});
 	    GT_ModHandler.addShapelessCraftingRecipe(GT_Items.Component_Turbine_Steel			.getUndamaged(1), new Object[] {GT_Items.Component_Turbine_Steel		.getWildcard(1), GT_ToolDictNames.craftingToolHardHammer, GT_ToolDictNames.craftingToolWrench, GT_ToolDictNames.craftingToolFile});
 	    GT_ModHandler.addShapelessCraftingRecipe(GT_Items.Component_Turbine_Magnalium		.getUndamaged(1), new Object[] {GT_Items.Component_Turbine_Magnalium	.getWildcard(1), GT_ToolDictNames.craftingToolHardHammer, GT_ToolDictNames.craftingToolWrench, GT_ToolDictNames.craftingToolFile});
