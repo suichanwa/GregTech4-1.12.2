@@ -164,299 +164,77 @@ public class GT_BlockMetaID_Block extends Block {
 	
     public IIcon getIcon(IBlockAccess aWorld, int xCoord, int yCoord, int zCoord, int aSide) {
         int tMeta = gregtechmod.api.util.GT112.meta(aWorld, xCoord, yCoord, zCoord);
-		if (tMeta < 13 || (xCoord == 0 && yCoord == 0 && zCoord == 0) || !mConnectedMachineTextures) return this.getIcon(aSide, tMeta);
-        int tStartIndex=(tMeta==15?40:tMeta==14?28:16);
-        
-        if (tMeta == 13) {
-        	TileEntity tTileEntity;
-        	Object tMetaTileEntity;
-        	if (aSide == 2 || aSide == 3) {
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord + (aSide==3?+1:-1), yCoord - 1, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_SteamTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconSteamTurbineActive[0];  return mIconSteamTurbine[0];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord + (aSide==3?+1:-1), yCoord, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_SteamTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconSteamTurbineActive[3];  return mIconSteamTurbine[3];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord + (aSide==3?+1:-1), yCoord + 1, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_SteamTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconSteamTurbineActive[6];  return mIconSteamTurbine[6];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord - 1, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_SteamTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconSteamTurbineActive[1];  return mIconSteamTurbine[1];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord + 1, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_SteamTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconSteamTurbineActive[7];  return mIconSteamTurbine[7];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord + (aSide==2?+1:-1), yCoord + 1, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_SteamTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconSteamTurbineActive[8];  return mIconSteamTurbine[8];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord + (aSide==2?+1:-1), yCoord, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_SteamTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconSteamTurbineActive[5];  return mIconSteamTurbine[5];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord + (aSide==2?+1:-1), yCoord - 1, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_SteamTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconSteamTurbineActive[2];  return mIconSteamTurbine[2];
-        		}
-        	} else if (aSide == 4 || aSide == 5) {
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord - 1, zCoord + (aSide==4?+1:-1)))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_SteamTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconSteamTurbineActive[0];  return mIconSteamTurbine[0];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord, zCoord + (aSide==4?+1:-1)))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_SteamTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconSteamTurbineActive[3];  return mIconSteamTurbine[3];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord + 1, zCoord + (aSide==4?+1:-1)))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_SteamTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconSteamTurbineActive[6];  return mIconSteamTurbine[6];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord - 1, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_SteamTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconSteamTurbineActive[1];  return mIconSteamTurbine[1];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord + 1, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_SteamTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconSteamTurbineActive[7];  return mIconSteamTurbine[7];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord + 1, zCoord + (aSide==5?+1:-1)))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_SteamTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconSteamTurbineActive[8];  return mIconSteamTurbine[8];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord, zCoord + (aSide==5?+1:-1)))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_SteamTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconSteamTurbineActive[5];  return mIconSteamTurbine[5];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord - 1, zCoord + (aSide==5?+1:-1)))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_SteamTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconSteamTurbineActive[2];  return mIconSteamTurbine[2];
-        		}
-        	}
+        if (tMeta < 13 || (xCoord == 0 && yCoord == 0 && zCoord == 0) || !mConnectedMachineTextures) return this.getIcon(aSide, tMeta);
+        int tStartIndex = (tMeta == 15 ? 40 : tMeta == 14 ? 28 : 16);
+
+        if (aSide >= 2 && aSide <= 5) {
+            IIcon turbineIcon = null;
+            if (tMeta == 13)      turbineIcon = getTurbineIcon(aWorld, xCoord, yCoord, zCoord, aSide, GT_MetaTileEntity_Multi_SteamTurbine.class, mIconSteamTurbine, mIconSteamTurbineActive);
+            else if (tMeta == 14) turbineIcon = getTurbineIcon(aWorld, xCoord, yCoord, zCoord, aSide, GT_MetaTileEntity_Multi_GasTurbine.class, mIconGasTurbine, mIconGasTurbineActive);
+            else if (tMeta == 15) turbineIcon = getTurbineIcon(aWorld, xCoord, yCoord, zCoord, aSide, MultiPlasmaTurbine.class, mIconPlasmaTurbine, mIconPlasmaTurbineActive);
+            if (turbineIcon != null) return turbineIcon;
         }
-        
-        if (tMeta == 14) {
-        	TileEntity tTileEntity;
-        	Object tMetaTileEntity;
-        	if (aSide == 2 || aSide == 3) {
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord + (aSide==3?+1:-1), yCoord - 1, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_GasTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconGasTurbineActive[0];  return mIconGasTurbine[0];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord + (aSide==3?+1:-1), yCoord, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_GasTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconGasTurbineActive[3];  return mIconGasTurbine[3];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord + (aSide==3?+1:-1), yCoord + 1, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_GasTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconGasTurbineActive[6];  return mIconGasTurbine[6];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord - 1, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_GasTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconGasTurbineActive[1];  return mIconGasTurbine[1];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord + 1, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_GasTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconGasTurbineActive[7];  return mIconGasTurbine[7];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord + (aSide==2?+1:-1), yCoord + 1, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_GasTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconGasTurbineActive[8];  return mIconGasTurbine[8];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord + (aSide==2?+1:-1), yCoord, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_GasTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconGasTurbineActive[5];  return mIconGasTurbine[5];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord + (aSide==2?+1:-1), yCoord - 1, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_GasTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconGasTurbineActive[2];  return mIconGasTurbine[2];
-        		}
-        	} else if (aSide == 4 || aSide == 5) {
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord - 1, zCoord + (aSide==4?+1:-1)))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_GasTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconGasTurbineActive[0];  return mIconGasTurbine[0];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord, zCoord + (aSide==4?+1:-1)))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_GasTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconGasTurbineActive[3];  return mIconGasTurbine[3];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord + 1, zCoord + (aSide==4?+1:-1)))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_GasTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconGasTurbineActive[6];  return mIconGasTurbine[6];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord - 1, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_GasTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconGasTurbineActive[1];  return mIconGasTurbine[1];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord + 1, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_GasTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconGasTurbineActive[7];  return mIconGasTurbine[7];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord + 1, zCoord + (aSide==5?+1:-1)))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_GasTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconGasTurbineActive[8];  return mIconGasTurbine[8];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord, zCoord + (aSide==5?+1:-1)))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_GasTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconGasTurbineActive[5];  return mIconGasTurbine[5];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord - 1, zCoord + (aSide==5?+1:-1)))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof GT_MetaTileEntity_Multi_GasTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconGasTurbineActive[2];  return mIconGasTurbine[2];
-        		}
-        	}
+
+        boolean[] c = {
+            sameMeta(aWorld, xCoord, yCoord - 1, zCoord, tMeta),
+            sameMeta(aWorld, xCoord, yCoord + 1, zCoord, tMeta),
+            sameMeta(aWorld, xCoord + 1, yCoord, zCoord, tMeta),
+            sameMeta(aWorld, xCoord, yCoord, zCoord + 1, tMeta),
+            sameMeta(aWorld, xCoord - 1, yCoord, zCoord, tMeta),
+            sameMeta(aWorld, xCoord, yCoord, zCoord - 1, tMeta)
+        };
+
+        switch (aSide) {
+        case 0:  return getConnectedIcon(c, tStartIndex, 0, 4, 5, 2, 3, 2, 3, 4, 5,  8,  9, 10, 11, 1);
+        case 1:  return getConnectedIcon(c, tStartIndex, 1, 4, 5, 2, 3, 2, 3, 4, 5,  8,  9, 10, 11, 1);
+        case 2:  return getConnectedIcon(c, tStartIndex, 5, 2, 0, 4, 1, 2, 5, 4, 3, 11, 10,  9,  8, 1);
+        case 3:  return getConnectedIcon(c, tStartIndex, 3, 2, 0, 4, 1, 4, 5, 2, 3, 10, 11,  8,  9, 1);
+        case 4:  return getConnectedIcon(c, tStartIndex, 4, 0, 3, 1, 5, 5, 4, 3, 2, 10,  9,  8, 11, 0);
+        case 5:  return getConnectedIcon(c, tStartIndex, 2, 0, 3, 1, 5, 5, 2, 3, 4, 11,  8,  9, 10, 0);
+        default: return mIcons[tStartIndex + 7];
         }
-        
-        if (tMeta == 15) {
-        	TileEntity tTileEntity;
-        	Object tMetaTileEntity;
-        	if (aSide == 2 || aSide == 3) {
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord + (aSide==3?+1:-1), yCoord - 1, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof MultiPlasmaTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconPlasmaTurbineActive[0];  return mIconPlasmaTurbine[0];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord + (aSide==3?+1:-1), yCoord, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof MultiPlasmaTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconPlasmaTurbineActive[3];  return mIconPlasmaTurbine[3];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord + (aSide==3?+1:-1), yCoord + 1, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof MultiPlasmaTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconPlasmaTurbineActive[6];  return mIconPlasmaTurbine[6];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord - 1, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof MultiPlasmaTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconPlasmaTurbineActive[1];  return mIconPlasmaTurbine[1];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord + 1, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof MultiPlasmaTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconPlasmaTurbineActive[7];  return mIconPlasmaTurbine[7];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord + (aSide==2?+1:-1), yCoord + 1, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof MultiPlasmaTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconPlasmaTurbineActive[8];  return mIconPlasmaTurbine[8];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord + (aSide==2?+1:-1), yCoord, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof MultiPlasmaTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconPlasmaTurbineActive[5];  return mIconPlasmaTurbine[5];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord + (aSide==2?+1:-1), yCoord - 1, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof MultiPlasmaTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconPlasmaTurbineActive[2];  return mIconPlasmaTurbine[2];
-        		}
-        	} else if (aSide == 4 || aSide == 5) {
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord - 1, zCoord + (aSide==4?+1:-1)))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof MultiPlasmaTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconPlasmaTurbineActive[0];  return mIconPlasmaTurbine[0];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord, zCoord + (aSide==4?+1:-1)))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof MultiPlasmaTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconPlasmaTurbineActive[3];  return mIconPlasmaTurbine[3];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord + 1, zCoord + (aSide==4?+1:-1)))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof MultiPlasmaTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconPlasmaTurbineActive[6];  return mIconPlasmaTurbine[6];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord - 1, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof MultiPlasmaTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconPlasmaTurbineActive[1];  return mIconPlasmaTurbine[1];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord + 1, zCoord))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof MultiPlasmaTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconPlasmaTurbineActive[7];  return mIconPlasmaTurbine[7];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord + 1, zCoord + (aSide==5?+1:-1)))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof MultiPlasmaTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconPlasmaTurbineActive[8];  return mIconPlasmaTurbine[8];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord, zCoord + (aSide==5?+1:-1)))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof MultiPlasmaTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconPlasmaTurbineActive[5];  return mIconPlasmaTurbine[5];
-        		}
-        		if (null != (tTileEntity = aWorld.getTileEntity(new net.minecraft.util.math.BlockPos(xCoord, yCoord - 1, zCoord + (aSide==5?+1:-1)))) && tTileEntity instanceof IGregTechTileEntity && ((IGregTechTileEntity)tTileEntity).getFrontFacing() == aSide && null != (tMetaTileEntity = ((IGregTechTileEntity)tTileEntity).getMetaTileEntity()) && tMetaTileEntity instanceof MultiPlasmaTurbine) {
-        			if (((IGregTechTileEntity)tTileEntity).isActive()) return mIconPlasmaTurbineActive[2];  return mIconPlasmaTurbine[2];
-        		}
-        	}
+    }
+
+    private boolean sameMeta(IBlockAccess world, int x, int y, int z, int meta) {
+        return gregtechmod.api.util.GT112.block(world, x, y, z) == this && gregtechmod.api.util.GT112.meta(world, x, y, z) == meta;
+    }
+
+    private IIcon getTurbineIcon(IBlockAccess world, int x, int y, int z, int side, Class<?> turbineClass, IIcon[] idle, IIcon[] active) {
+        for (int dy = -1; dy <= 1; dy++) {
+            for (int h = -1; h <= 1; h++) {
+                if (h == 0 && dy == 0) continue;
+                int ox = (side == 2) ? h : (side == 3) ? -h : 0;
+                int oz = (side == 4) ? -h : (side == 5) ? h : 0;
+                TileEntity te = world.getTileEntity(new net.minecraft.util.math.BlockPos(x + ox, y + dy, z + oz));
+                if (te instanceof IGregTechTileEntity && ((IGregTechTileEntity) te).getFrontFacing() == side) {
+                    Object mte = ((IGregTechTileEntity) te).getMetaTileEntity();
+                    if (turbineClass.isInstance(mte)) {
+                        int idx = (dy + 1) * 3 + (h + 1);
+                        return ((IGregTechTileEntity) te).isActive() ? active[idx] : idle[idx];
+                    }
+                }
+            }
         }
-        
-    	boolean[] tConnectedSides = {
-    		gregtechmod.api.util.GT112.block(aWorld, xCoord, yCoord-1, zCoord) == this && gregtechmod.api.util.GT112.meta(aWorld, xCoord, yCoord-1, zCoord) == tMeta,
-    		gregtechmod.api.util.GT112.block(aWorld, xCoord, yCoord+1, zCoord) == this && gregtechmod.api.util.GT112.meta(aWorld, xCoord, yCoord+1, zCoord) == tMeta,
-    		gregtechmod.api.util.GT112.block(aWorld, xCoord+1, yCoord, zCoord) == this && gregtechmod.api.util.GT112.meta(aWorld, xCoord+1, yCoord, zCoord) == tMeta,
-    		gregtechmod.api.util.GT112.block(aWorld, xCoord, yCoord, zCoord+1) == this && gregtechmod.api.util.GT112.meta(aWorld, xCoord, yCoord, zCoord+1) == tMeta,
-    		gregtechmod.api.util.GT112.block(aWorld, xCoord-1, yCoord, zCoord) == this && gregtechmod.api.util.GT112.meta(aWorld, xCoord-1, yCoord, zCoord) == tMeta,
-    		gregtechmod.api.util.GT112.block(aWorld, xCoord, yCoord, zCoord-1) == this && gregtechmod.api.util.GT112.meta(aWorld, xCoord, yCoord, zCoord-1) == tMeta
-    	};
-    	
-    	switch (aSide) {
-    	case 0:
-    		if (tConnectedSides[0]) return mIcons[tStartIndex+7];
-    		
-    		if (tConnectedSides[4]&&tConnectedSides[5]&&tConnectedSides[2]&&tConnectedSides[3]) return mIcons[tStartIndex+6];
+        return null;
+    }
 
-    		if (!tConnectedSides[4]&&tConnectedSides[5]&&tConnectedSides[2]&&tConnectedSides[3]) return mIcons[tStartIndex+2];
-    		if (tConnectedSides[4]&&!tConnectedSides[5]&&tConnectedSides[2]&&tConnectedSides[3]) return mIcons[tStartIndex+3];
-    		if (tConnectedSides[4]&&tConnectedSides[5]&&!tConnectedSides[2]&&tConnectedSides[3]) return mIcons[tStartIndex+4];
-    		if (tConnectedSides[4]&&tConnectedSides[5]&&tConnectedSides[2]&&!tConnectedSides[3]) return mIcons[tStartIndex+5];
-
-    		if (!tConnectedSides[4]&&!tConnectedSides[5]&&tConnectedSides[2]&&tConnectedSides[3]) return mIcons[tStartIndex+8];
-    		if (tConnectedSides[4]&&!tConnectedSides[5]&&!tConnectedSides[2]&&tConnectedSides[3]) return mIcons[tStartIndex+9];
-    		if (tConnectedSides[4]&&tConnectedSides[5]&&!tConnectedSides[2]&&!tConnectedSides[3]) return mIcons[tStartIndex+10];
-    		if (!tConnectedSides[4]&&tConnectedSides[5]&&tConnectedSides[2]&&!tConnectedSides[3]) return mIcons[tStartIndex+11];
-    		
-    		if (!tConnectedSides[4]&&!tConnectedSides[5]&&!tConnectedSides[2]&&!tConnectedSides[3]) return mIcons[tStartIndex+7];
-    		
-    		if (!tConnectedSides[4]&&!tConnectedSides[2]) return mIcons[tStartIndex+1];
-    		if (!tConnectedSides[5]&&!tConnectedSides[3]) return mIcons[tStartIndex+0];
-    	case 1:
-    		if (tConnectedSides[1]) return mIcons[tStartIndex+7];
-    		
-    		if (tConnectedSides[4]&&tConnectedSides[5]&&tConnectedSides[2]&&tConnectedSides[3]) return mIcons[tStartIndex+6];
-
-    		if (!tConnectedSides[4]&&tConnectedSides[5]&&tConnectedSides[2]&&tConnectedSides[3]) return mIcons[tStartIndex+2];
-    		if (tConnectedSides[4]&&!tConnectedSides[5]&&tConnectedSides[2]&&tConnectedSides[3]) return mIcons[tStartIndex+3];
-    		if (tConnectedSides[4]&&tConnectedSides[5]&&!tConnectedSides[2]&&tConnectedSides[3]) return mIcons[tStartIndex+4];
-    		if (tConnectedSides[4]&&tConnectedSides[5]&&tConnectedSides[2]&&!tConnectedSides[3]) return mIcons[tStartIndex+5];
-    		
-    		if (!tConnectedSides[4]&&!tConnectedSides[5]&&tConnectedSides[2]&&tConnectedSides[3]) return mIcons[tStartIndex+8];
-    		if (tConnectedSides[4]&&!tConnectedSides[5]&&!tConnectedSides[2]&&tConnectedSides[3]) return mIcons[tStartIndex+9];
-    		if (tConnectedSides[4]&&tConnectedSides[5]&&!tConnectedSides[2]&&!tConnectedSides[3]) return mIcons[tStartIndex+10];
-    		if (!tConnectedSides[4]&&tConnectedSides[5]&&tConnectedSides[2]&&!tConnectedSides[3]) return mIcons[tStartIndex+11];
-    		
-    		if (!tConnectedSides[4]&&!tConnectedSides[5]&&!tConnectedSides[2]&&!tConnectedSides[3]) return mIcons[tStartIndex+7];
-    		
-    		if (!tConnectedSides[2]&&!tConnectedSides[4]) return mIcons[tStartIndex+1];
-    		if (!tConnectedSides[3]&&!tConnectedSides[5]) return mIcons[tStartIndex+0];
-    	case 2:
-    		if (tConnectedSides[5]) return mIcons[tStartIndex+7];
-    		if (tConnectedSides[2]&&tConnectedSides[0]&&tConnectedSides[4]&&tConnectedSides[1]) return mIcons[tStartIndex+6];
-
-    		if (!tConnectedSides[2]&&tConnectedSides[0]&&tConnectedSides[4]&&tConnectedSides[1]) return mIcons[tStartIndex+2];
-    		if (tConnectedSides[2]&&!tConnectedSides[0]&&tConnectedSides[4]&&tConnectedSides[1]) return mIcons[tStartIndex+5];
-    		if (tConnectedSides[2]&&tConnectedSides[0]&&!tConnectedSides[4]&&tConnectedSides[1]) return mIcons[tStartIndex+4];
-    		if (tConnectedSides[2]&&tConnectedSides[0]&&tConnectedSides[4]&&!tConnectedSides[1]) return mIcons[tStartIndex+3];
-    		
-    		if (!tConnectedSides[2]&&!tConnectedSides[0]&&tConnectedSides[4]&&tConnectedSides[1]) return mIcons[tStartIndex+11];
-    		if (tConnectedSides[2]&&!tConnectedSides[0]&&!tConnectedSides[4]&&tConnectedSides[1]) return mIcons[tStartIndex+10];
-    		if (tConnectedSides[2]&&tConnectedSides[0]&&!tConnectedSides[4]&&!tConnectedSides[1]) return mIcons[tStartIndex+9];
-    		if (!tConnectedSides[2]&&tConnectedSides[0]&&tConnectedSides[4]&&!tConnectedSides[1]) return mIcons[tStartIndex+8];
-    		
-    		if (!tConnectedSides[2]&&!tConnectedSides[0]&&!tConnectedSides[4]&&!tConnectedSides[1]) return mIcons[tStartIndex+7];
-    		
-    		if (!tConnectedSides[2]&&!tConnectedSides[4]) return mIcons[tStartIndex+1];
-    		if (!tConnectedSides[0]&&!tConnectedSides[1]) return mIcons[tStartIndex+0];
-    	case 3:
-    		if (tConnectedSides[3]) return mIcons[tStartIndex+7];
-    		if (tConnectedSides[2]&&tConnectedSides[0]&&tConnectedSides[4]&&tConnectedSides[1]) return mIcons[tStartIndex+6];
-
-    		if (!tConnectedSides[2]&&tConnectedSides[0]&&tConnectedSides[4]&&tConnectedSides[1]) return mIcons[tStartIndex+4];
-    		if (tConnectedSides[2]&&!tConnectedSides[0]&&tConnectedSides[4]&&tConnectedSides[1]) return mIcons[tStartIndex+5];
-    		if (tConnectedSides[2]&&tConnectedSides[0]&&!tConnectedSides[4]&&tConnectedSides[1]) return mIcons[tStartIndex+2];
-    		if (tConnectedSides[2]&&tConnectedSides[0]&&tConnectedSides[4]&&!tConnectedSides[1]) return mIcons[tStartIndex+3];
-    		
-    		if (!tConnectedSides[2]&&!tConnectedSides[0]&&tConnectedSides[4]&&tConnectedSides[1]) return mIcons[tStartIndex+10];
-    		if (tConnectedSides[2]&&!tConnectedSides[0]&&!tConnectedSides[4]&&tConnectedSides[1]) return mIcons[tStartIndex+11];
-    		if (tConnectedSides[2]&&tConnectedSides[0]&&!tConnectedSides[4]&&!tConnectedSides[1]) return mIcons[tStartIndex+8];
-    		if (!tConnectedSides[2]&&tConnectedSides[0]&&tConnectedSides[4]&&!tConnectedSides[1]) return mIcons[tStartIndex+9];
-    		
-    		if (!tConnectedSides[2]&&!tConnectedSides[0]&&!tConnectedSides[4]&&!tConnectedSides[1]) return mIcons[tStartIndex+7];
-    		
-    		if (!tConnectedSides[2]&&!tConnectedSides[4]) return mIcons[tStartIndex+1];
-    		if (!tConnectedSides[0]&&!tConnectedSides[1]) return mIcons[tStartIndex+0];
-    	case 4:
-    		if (tConnectedSides[4]) return mIcons[tStartIndex+7];
-    		if (tConnectedSides[0]&&tConnectedSides[3]&&tConnectedSides[1]&&tConnectedSides[5]) return mIcons[tStartIndex+6];
-
-    		if (!tConnectedSides[0]&&tConnectedSides[3]&&tConnectedSides[1]&&tConnectedSides[5]) return mIcons[tStartIndex+5];
-    		if (tConnectedSides[0]&&!tConnectedSides[3]&&tConnectedSides[1]&&tConnectedSides[5]) return mIcons[tStartIndex+4];
-    		if (tConnectedSides[0]&&tConnectedSides[3]&&!tConnectedSides[1]&&tConnectedSides[5]) return mIcons[tStartIndex+3];
-    		if (tConnectedSides[0]&&tConnectedSides[3]&&tConnectedSides[1]&&!tConnectedSides[5]) return mIcons[tStartIndex+2];
-    		
-    		if (!tConnectedSides[0]&&!tConnectedSides[3]&&tConnectedSides[1]&&tConnectedSides[5]) return mIcons[tStartIndex+10];
-    		if (tConnectedSides[0]&&!tConnectedSides[3]&&!tConnectedSides[1]&&tConnectedSides[5]) return mIcons[tStartIndex+9];
-    		if (tConnectedSides[0]&&tConnectedSides[3]&&!tConnectedSides[1]&&!tConnectedSides[5]) return mIcons[tStartIndex+8];
-    		if (!tConnectedSides[0]&&tConnectedSides[3]&&tConnectedSides[1]&&!tConnectedSides[5]) return mIcons[tStartIndex+11];
-    		
-    		if (!tConnectedSides[0]&&!tConnectedSides[3]&&!tConnectedSides[1]&&!tConnectedSides[5]) return mIcons[tStartIndex+7];
-    		
-    		if (!tConnectedSides[0]&&!tConnectedSides[1]) return mIcons[tStartIndex+0];
-    		if (!tConnectedSides[3]&&!tConnectedSides[5]) return mIcons[tStartIndex+1];
-    	case 5:
-    		if (tConnectedSides[2]) return mIcons[tStartIndex+7];
-    		if (tConnectedSides[0]&&tConnectedSides[3]&&tConnectedSides[1]&&tConnectedSides[5]) return mIcons[tStartIndex+6];
-
-    		if (!tConnectedSides[0]&&tConnectedSides[3]&&tConnectedSides[1]&&tConnectedSides[5]) return mIcons[tStartIndex+5];
-    		if (tConnectedSides[0]&&!tConnectedSides[3]&&tConnectedSides[1]&&tConnectedSides[5]) return mIcons[tStartIndex+2];
-    		if (tConnectedSides[0]&&tConnectedSides[3]&&!tConnectedSides[1]&&tConnectedSides[5]) return mIcons[tStartIndex+3];
-    		if (tConnectedSides[0]&&tConnectedSides[3]&&tConnectedSides[1]&&!tConnectedSides[5]) return mIcons[tStartIndex+4];
-    		
-    		if (!tConnectedSides[0]&&!tConnectedSides[3]&&tConnectedSides[1]&&tConnectedSides[5]) return mIcons[tStartIndex+11];
-    		if (tConnectedSides[0]&&!tConnectedSides[3]&&!tConnectedSides[1]&&tConnectedSides[5]) return mIcons[tStartIndex+8];
-    		if (tConnectedSides[0]&&tConnectedSides[3]&&!tConnectedSides[1]&&!tConnectedSides[5]) return mIcons[tStartIndex+9];
-    		if (!tConnectedSides[0]&&tConnectedSides[3]&&tConnectedSides[1]&&!tConnectedSides[5]) return mIcons[tStartIndex+10];
-    		
-    		if (!tConnectedSides[0]&&!tConnectedSides[3]&&!tConnectedSides[1]&&!tConnectedSides[5]) return mIcons[tStartIndex+7];
-    		
-    		if (!tConnectedSides[0]&&!tConnectedSides[1]) return mIcons[tStartIndex+0];
-    		if (!tConnectedSides[3]&&!tConnectedSides[5]) return mIcons[tStartIndex+1];
-    	default: return mIcons[tStartIndex+7];
-    	}
+    private IIcon getConnectedIcon(boolean[] c, int s, int front, int i0, int i1, int i2, int i3,
+            int p0, int p1, int p2, int p3, int c0, int c1, int c2, int c3, int pair02) {
+        if (c[front]) return mIcons[s + 7];
+        boolean a = c[i0], b = c[i1], d = c[i2], e = c[i3];
+        if (a && b && d && e) return mIcons[s + 6];
+        if (!a && b && d && e) return mIcons[s + p0];
+        if (a && !b && d && e) return mIcons[s + p1];
+        if (a && b && !d && e) return mIcons[s + p2];
+        if (a && b && d && !e) return mIcons[s + p3];
+        if (!a && !b && d && e) return mIcons[s + c0];
+        if (a && !b && !d && e) return mIcons[s + c1];
+        if (a && b && !d && !e) return mIcons[s + c2];
+        if (!a && b && d && !e) return mIcons[s + c3];
+        if (!a && !b && !d && !e) return mIcons[s + 7];
+        if (!a && !d) return mIcons[s + pair02];
+        if (!b && !e) return mIcons[s + (pair02 ^ 1)];
+        return mIcons[s + 7];
     }
 
 	public static final net.minecraft.block.properties.PropertyInteger META = net.minecraft.block.properties.PropertyInteger.create("meta", 0, 15);
