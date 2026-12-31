@@ -198,7 +198,10 @@ public class GT_JEIPlugin implements IModPlugin {
 			VanillaRecipeCategoryUid.CRAFTING, 21, 9, 36, 36);
 
 		// Recipe click areas matching every GT4 machine GUI progress bar.
-		registry.addRecipeClickArea(GT_GUIContainer_Centrifuge.class, 74, 11, 18, 12, "gregtech_addon.centrifuge");
+		registry.addRecipeClickArea(GT_GUIContainer_Centrifuge.class, 83, 23, 10, 10, "gregtech_addon.centrifuge"); // up arrow
+		registry.addRecipeClickArea(GT_GUIContainer_Centrifuge.class, 68, 38, 10, 10, "gregtech_addon.centrifuge"); // left arrow
+		registry.addRecipeClickArea(GT_GUIContainer_Centrifuge.class, 83, 53, 10, 10, "gregtech_addon.centrifuge"); // down arrow
+		registry.addRecipeClickArea(GT_GUIContainer_Centrifuge.class, 98, 38, 10, 10, "gregtech_addon.centrifuge"); // right arrow
 		registry.addRecipeClickArea(GT_GUIContainer_Electrolyzer.class, 73, 34, 30, 10, "gregtech_addon.electrolyzer");
 		registry.addRecipeClickArea(GT_GUIContainer_ChemicalReactor.class, 73, 34, 30, 10, "gregtech_addon.chemical");
 		registry.addRecipeClickArea(GT_GUIContainer_VacuumFreezer.class, 58, 28, 20, 11, "gregtech_addon.vacuum_freezer");
