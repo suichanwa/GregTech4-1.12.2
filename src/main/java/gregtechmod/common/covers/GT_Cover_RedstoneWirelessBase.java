@@ -9,7 +9,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.text.translation.I18n;
 
-public abstract class GT_Cover_RedstoneWirelessBase extends GT_CoverBehavior {
+public abstract class GT_Cover_RedstoneWirelessBase extends GT_Cover_Passthrough {
 	
 	public GT_Cover_RedstoneWirelessBase(ItemStack aStack) {
 		super(aStack);
@@ -76,36 +76,6 @@ public abstract class GT_Cover_RedstoneWirelessBase extends GT_CoverBehavior {
 		}
 		GT_Utility.sendChatToPlayer(aPlayer, new TextComponentTranslation("metatileentity.GT_Tesseract.message.1", aCoverVariable));
 		return aCoverVariable;
-	}
-	
-	@Override
-	public boolean letsEnergyIn(byte aSide, int aCoverID, int aCoverVariable, ICoverable aTileEntity) {
-		return true;
-	}
-	
-	@Override
-	public boolean letsEnergyOut(byte aSide, int aCoverID, int aCoverVariable, ICoverable aTileEntity) {
-		return true;
-	}
-	
-	@Override
-	public boolean letsLiquidIn(byte aSide, int aCoverID, int aCoverVariable, ICoverable aTileEntity) {
-		return true;
-	}
-	
-	@Override
-	public boolean letsLiquidOut(byte aSide, int aCoverID, int aCoverVariable, ICoverable aTileEntity) {
-		return true;
-	}
-	
-	@Override
-	public boolean letsItemsIn(byte aSide, int aCoverID, int aCoverVariable, ICoverable aTileEntity) {
-		return true;
-	}
-	
-	@Override
-	public boolean letsItemsOut(byte aSide, int aCoverID, int aCoverVariable, ICoverable aTileEntity) {
-		return true;
 	}
 	
 	@Override

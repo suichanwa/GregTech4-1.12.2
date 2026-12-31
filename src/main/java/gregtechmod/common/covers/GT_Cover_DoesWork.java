@@ -8,7 +8,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.text.TextComponentTranslation;
 
-public class GT_Cover_DoesWork extends GT_CoverBehavior {
+public class GT_Cover_DoesWork extends GT_Cover_Passthrough {
 	
 	public GT_Cover_DoesWork(ItemStack aStack) {
 		super(aStack);
@@ -39,36 +39,6 @@ public class GT_Cover_DoesWork extends GT_CoverBehavior {
 		if (aCoverVariable < 2) GT_Utility.sendChatToPlayer(aPlayer, new TextComponentTranslation("metatileentity.cover.work." + aCoverVariable));
 		else 					GT_Utility.sendChatToPlayer(aPlayer, new TextComponentTranslation("metatileentity.cover.work_1." + aCoverVariable));
 		return aCoverVariable;
-	}
-	
-	@Override
-	public boolean letsEnergyIn(byte aSide, int aCoverID, int aCoverVariable, ICoverable aTileEntity) {
-		return true;
-	}
-	
-	@Override
-	public boolean letsEnergyOut(byte aSide, int aCoverID, int aCoverVariable, ICoverable aTileEntity) {
-		return true;
-	}
-	
-	@Override
-	public boolean letsLiquidIn(byte aSide, int aCoverID, int aCoverVariable, ICoverable aTileEntity) {
-		return true;
-	}
-	
-	@Override
-	public boolean letsLiquidOut(byte aSide, int aCoverID, int aCoverVariable, ICoverable aTileEntity) {
-		return true;
-	}
-	
-	@Override
-	public boolean letsItemsIn(byte aSide, int aCoverID, int aCoverVariable, ICoverable aTileEntity) {
-		return true;
-	}
-	
-	@Override
-	public boolean letsItemsOut(byte aSide, int aCoverID, int aCoverVariable, ICoverable aTileEntity) {
-		return true;
 	}
 	
 	@Override

@@ -11,7 +11,7 @@ import gregtechmod.compat.net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.FluidStack;
 import gregtechmod.compat.net.minecraftforge.fluids.IFluidHandler;
 
-public class GT_Cover_Valve extends GT_CoverBehavior {
+public class GT_Cover_Valve extends GT_Cover_Passthrough {
 	
 	public GT_Cover_Valve(ItemStack aStack) {
 		super(aStack);
@@ -76,26 +76,6 @@ public class GT_Cover_Valve extends GT_CoverBehavior {
 	
 	@Override
 	public boolean letsRedstoneGoOut(byte aSide, int aCoverID, int aCoverVariable, ICoverable aTileEntity) {
-		return true;
-	}
-	
-	@Override
-	public boolean letsEnergyIn(byte aSide, int aCoverID, int aCoverVariable, ICoverable aTileEntity) {
-		return true;
-	}
-	
-	@Override
-	public boolean letsEnergyOut(byte aSide, int aCoverID, int aCoverVariable, ICoverable aTileEntity) {
-		return true;
-	}
-	
-	@Override
-	public boolean letsItemsIn(byte aSide, int aCoverID, int aCoverVariable, ICoverable aTileEntity) {
-		return true;
-	}
-	
-	@Override
-	public boolean letsItemsOut(byte aSide, int aCoverID, int aCoverVariable, ICoverable aTileEntity) {
 		return true;
 	}
 	
