@@ -446,8 +446,41 @@ public class GT_Mod implements IGT_Mod {
         GT_LoadPhase.load();
         GT_LoadPhase.postload();
         GT_ModHandler.flushDeferredCraftingRecipes();
+        ensureBronzeArmorRecipes();
         if (Loader.isModLoaded(GTConsts.CT_MODID)) {
             GT_Log.log.info("GT4 phase8 ct centrifuge recipes={}", Integer.valueOf(gregtechmod.common.recipe.RecipeMaps.CENTRIFUGE.getRecipes().size()));
+        }
+    }
+
+    private static void ensureBronzeArmorRecipes() {
+        String[][] pieces = new String[][] {
+            { "bronze_helmet",     "PPP", "PHP" },
+            { "bronze_chestplate", "PHP", "PPP", "PPP" },
+            { "bronze_leggings",   "PPP", "PHP", "P P" },
+            { "bronze_boots",      "P P", "PHP" }
+        };
+        for (String[] p : pieces) {
+            String itemName = p[0];
+            ItemStack out = GT_ModHandler.findModItem("ic2", itemName, 1);
+            if (out == null || out.isEmpty()) continue;
+            int found = 0;
+            for (IRecipe r : net.minecraftforge.fml.common.registry.ForgeRegistries.RECIPES.getValuesCollection()) {
+                ItemStack res = r.getRecipeOutput();
+                if (res != null && !res.isEmpty() && res.getItem() == out.getItem()) {
+                    found++;
+                    GT_Log.log.info("GT4 bronze armor recipe present: {} -> {} ({})", r.getRegistryName(), res, r.getClass().getSimpleName());
+                }
+            }
+            if (found == 0) {
+                Object[] shaped;
+                if (p.length == 3) {
+                    shaped = new Object[] { p[1], p[2], 'P', "plateBronze", 'H', gregtechmod.api.enums.GT_ToolDictNames.craftingToolHardHammer.toString() };
+                } else {
+                    shaped = new Object[] { p[1], p[2], p[3], 'P', "plateBronze", 'H', gregtechmod.api.enums.GT_ToolDictNames.craftingToolHardHammer.toString() };
+                }
+                gregtechmod.api.util.GT_CraftingRegistry.add(new net.minecraftforge.oredict.ShapedOreRecipe(GT_ModHandler.nextRecipeName("bronze_armor"), out, shaped));
+                GT_Log.log.info("GT4 restored missing bronze armor recipe: ic2:{}", itemName);
+            }
         }
     }
 

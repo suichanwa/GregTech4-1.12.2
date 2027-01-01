@@ -108,17 +108,42 @@ public abstract class GT_MetaTileEntity_BasicMachine_Bronze extends GT_MetaTileE
 
 	@SuppressWarnings("unchecked")
 	protected void tryVentSteam() {
-		if (mNeedsSteamVenting && getBaseMetaTileEntity().getCoverIDAtSide(getBaseMetaTileEntity().getFrontFacing()) == 0 && !GT_Utility.hasBlockHitBox(getBaseMetaTileEntity().getWorld(), getBaseMetaTileEntity().getOffsetX(getBaseMetaTileEntity().getFrontFacing(), 1), getBaseMetaTileEntity().getOffsetY(getBaseMetaTileEntity().getFrontFacing(), 1), getBaseMetaTileEntity().getOffsetZ(getBaseMetaTileEntity().getFrontFacing(), 1))) {
-			sendSound((byte)9);
-			mNeedsSteamVenting = false;
-			try {
-				for (EntityLivingBase tLiving : (ArrayList<EntityLivingBase>)getBaseMetaTileEntity().getWorld().getEntitiesWithinAABB(EntityLivingBase.class, new AxisAlignedBB(getBaseMetaTileEntity().getOffsetX(getBaseMetaTileEntity().getFrontFacing(), 1), getBaseMetaTileEntity().getOffsetY(getBaseMetaTileEntity().getFrontFacing(), 1), getBaseMetaTileEntity().getOffsetZ(getBaseMetaTileEntity().getFrontFacing(), 1), getBaseMetaTileEntity().getOffsetX(getBaseMetaTileEntity().getFrontFacing(), 1)+1, getBaseMetaTileEntity().getOffsetY(getBaseMetaTileEntity().getFrontFacing(), 1)+1, getBaseMetaTileEntity().getOffsetZ(getBaseMetaTileEntity().getFrontFacing(), 1)+1))) {
-					tLiving.attackEntityFrom(DamageSource.GENERIC, getSteamDamage());
+		if (!mNeedsSteamVenting) return;
+		byte ventSide = getBaseMetaTileEntity().getFrontFacing();
+		if (!canVentOutSide(ventSide)) {
+			// Fall back to any open side so steam machines do not stall permanently if exhaust faces a wall or pipe.
+			byte fallback = -1;
+			if (canVentOutSide((byte) 1)) {
+				fallback = 1;
+			} else {
+				for (byte side = 0; side < 6; side++) {
+					if (side != mMainFacing && canVentOutSide(side)) {
+						fallback = side;
+						break;
+					}
 				}
-			} catch(Throwable e) {
-				if (GregTech_API.DEBUG_MODE) GT_Log.log.catching(e);
 			}
+			if (fallback < 0) return;
+			ventSide = fallback;
 		}
+		sendSound((byte)9);
+		mNeedsSteamVenting = false;
+		try {
+			int ox = getBaseMetaTileEntity().getOffsetX(ventSide, 1);
+			int oy = getBaseMetaTileEntity().getOffsetY(ventSide, 1);
+			int oz = getBaseMetaTileEntity().getOffsetZ(ventSide, 1);
+			for (EntityLivingBase tLiving : (ArrayList<EntityLivingBase>)getBaseMetaTileEntity().getWorld().getEntitiesWithinAABB(EntityLivingBase.class, new AxisAlignedBB(ox, oy, oz, ox + 1, oy + 1, oz + 1))) {
+				tLiving.attackEntityFrom(DamageSource.GENERIC, getSteamDamage());
+			}
+		} catch(Throwable e) {
+			if (GregTech_API.DEBUG_MODE) GT_Log.log.catching(e);
+		}
+	}
+
+	private boolean canVentOutSide(byte side) {
+		if (side < 0 || side > 5) return false;
+		return getBaseMetaTileEntity().getCoverIDAtSide(side) == 0
+			&& !GT_Utility.hasBlockHitBox(getBaseMetaTileEntity().getWorld(), getBaseMetaTileEntity().getOffsetX(side, 1), getBaseMetaTileEntity().getOffsetY(side, 1), getBaseMetaTileEntity().getOffsetZ(side, 1));
 	}
 	
 	@Override
