@@ -146,6 +146,7 @@ public enum GT_Items implements IItemContainer {
 	Tool_Hammer_Bronze,
 	Tool_Hammer_Steel,
 	Tool_Hammer_TungstenSteel,
+	Tool_Hammer_Diamond,
 	Tool_File_Iron,
 	Tool_File_Bronze,
 	Tool_File_Steel,

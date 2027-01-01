@@ -414,6 +414,7 @@ public class GT_ItemLoader implements Runnable {
 	    GT_Items.Tool_Screwdriver_Electric.set((GregTech_API.sItemList[140] = GregTech_API.constructElectricScrewdriverItem("GT_Screwdriver_Electric", 16, 0, 141)));
 	    GregTech_API.sItemList[141] = GregTech_API.constructEmptyElectricToolItem("Empty_Screwdriver_Electric", 16, 140);
 	    GT_Items.Tool_Hammer_Plastic.set((GregTech_API.sItemList[142] = new GT_SoftHammer_Item("GT_Hammer_Plastic", gregtechmod.common.config.GT_ToolBalanceConfig.hammerPlasticDurability, gregtechmod.common.config.GT_ToolBalanceConfig.hammerPlasticDamage)));
+	    GT_Items.Tool_Hammer_Diamond.set((GregTech_API.sItemList[143] = GregTech_API.constructHardHammerItem("GT_Hammer_Diamond", gregtechmod.common.config.GT_ToolBalanceConfig.hammerDiamondDurability, gregtechmod.common.config.GT_ToolBalanceConfig.hammerDiamondDamage)));
 
 		
 		GT_Log.log.info("Register items"); 
@@ -540,6 +541,7 @@ public class GT_ItemLoader implements Runnable {
 		GT_Mod.registerItem(GregTech_API.sItemList[140], "electric_screwdriver");
 		GT_Mod.registerItem(GregTech_API.sItemList[141], "empty_electric_screwdriver");
 		GT_Mod.registerItem(GregTech_API.sItemList[142], "plastic_mallet");
+		GT_Mod.registerItem(GregTech_API.sItemList[143], "diamond_hammer");
 		
 		GT_Log.log.info("Loading tools");
 		for (Item item : GregTech_API.sItemList) {

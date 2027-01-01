@@ -841,6 +841,7 @@ item.GT_Hammer_Rubber.tooltip_2=Can rotate some Blocks as well
 item.GT_Hammer_Rubber.tooltip_4=Can switch Redstone Lamps and Booster Tracks
 item.GT_Hammer_Steel.name=Steel Hammer
 item.GT_Hammer_Tungstensteel.name=Tungstensteel Hammer
+item.GT_Hammer_Diamond.name=Diamond Hammer
 item.GT_Hammer.tooltip=To give a Machine a hard whack
 item.GT_Hammer.tooltip_1=Used to craft Plates from Ingots
 item.GT_Hammer.tooltip_2=Can rotate some Blocks as well

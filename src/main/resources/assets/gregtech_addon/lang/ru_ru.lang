@@ -907,6 +907,7 @@ item.GT_Hammer_Rubber.tooltip_2=Так же может поворачивать 
 item.GT_Hammer_Rubber.tooltip_4=Может переключать лампы и ускорющие рельсы
 item.GT_Hammer_Steel.name=Молот из стали
 item.GT_Hammer_Tungstensteel.name=Молот из вольфрамовой стали
+item.GT_Hammer_Diamond.name=Алмазный молот
 item.GT_Hammer.tooltip=Отличная вещь чтобы заставить машину работать
 item.GT_Hammer.tooltip_1=Используется для крафта пластин из слитков
 item.GT_Hammer.tooltip_2=Может перевернуть некоторые блоки

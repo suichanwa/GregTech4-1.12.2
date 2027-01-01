@@ -840,6 +840,7 @@ item.GT_Hammer_Rubber.tooltip_2=也可以旋转一些方块
 item.GT_Hammer_Rubber.tooltip_4=可以切换红石灯和动力铁轨的状态
 item.GT_Hammer_Steel.name=钢锻造锤
 item.GT_Hammer_Tungstensteel.name=钨钢锻造锤
+item.GT_Hammer_Diamond.name=钻石锻造锤
 item.GT_Hammer.tooltip=重重地敲向机器
 item.GT_Hammer.tooltip_1=可以用锭合成板
 item.GT_Hammer.tooltip_2=也可以旋转一些方块

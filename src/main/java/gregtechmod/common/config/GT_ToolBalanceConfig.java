@@ -35,6 +35,7 @@ public final class GT_ToolBalanceConfig {
 	public static int hammerBronzeDurability = 256, hammerBronzeDamage = 3;
 	public static int hammerSteelDurability = 750, hammerSteelDamage = 4;
 	public static int hammerTungstenSteelDurability = 2400, hammerTungstenSteelDamage = 5;
+	public static int hammerDiamondDurability = 1561, hammerDiamondDamage = 4;
 
 	public static int fileIronDurability = 128, fileIronDamage = 1;
 	public static int fileBronzeDurability = 256, fileBronzeDamage = 1;
@@ -128,6 +129,8 @@ public final class GT_ToolBalanceConfig {
 		hammerSteelDamage = cfg.get("utility", "hammer_steel.damage", hammerSteelDamage).getInt(hammerSteelDamage);
 		hammerTungstenSteelDurability = cfg.get("utility", "hammer_tungstensteel.durability", hammerTungstenSteelDurability).getInt(hammerTungstenSteelDurability);
 		hammerTungstenSteelDamage = cfg.get("utility", "hammer_tungstensteel.damage", hammerTungstenSteelDamage).getInt(hammerTungstenSteelDamage);
+		hammerDiamondDurability = cfg.get("utility", "hammer_diamond.durability", hammerDiamondDurability).getInt(hammerDiamondDurability);
+		hammerDiamondDamage = cfg.get("utility", "hammer_diamond.damage", hammerDiamondDamage).getInt(hammerDiamondDamage);
 
 		fileIronDurability = cfg.get("utility", "file_iron.durability", fileIronDurability).getInt(fileIronDurability);
 		fileIronDamage = cfg.get("utility", "file_iron.damage", fileIronDamage).getInt(fileIronDamage);

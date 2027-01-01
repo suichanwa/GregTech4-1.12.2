@@ -1076,6 +1076,7 @@ public class GT_CraftingRecipeLoader implements Runnable {
 		added += addToolHeadRecipe(GT_Items.Tool_Hammer_Plastic.getUndamaged(1), OrePrefixes.toolHeadHammer, Materials.Plastic, Materials.Iron, "H", "S");
 		added += addToolHeadRecipe(GT_Items.Tool_Hammer_Steel.getUndamaged(1), OrePrefixes.toolHeadHammer, Materials.Steel, Materials.Iron, "H", "S");
 		added += addToolHeadRecipe(GT_Items.Tool_Hammer_TungstenSteel.getUndamaged(1), OrePrefixes.toolHeadHammer, Materials.TungstenSteel, Materials.Steel, "H", "S");
+		added += addToolHeadRecipe(GT_Items.Tool_Hammer_Diamond.getUndamaged(1), OrePrefixes.toolHeadHammer, Materials.Diamond, Materials.Wood, "H", "S");
 
 		// Files (1 head + 1 stick)
 		added += addToolHeadRecipe(GT_Items.Tool_File_Iron.getUndamaged(1), OrePrefixes.toolHeadFile, Materials.Iron, Materials.Wood, "H", "S");
