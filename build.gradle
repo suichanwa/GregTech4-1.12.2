@@ -116,6 +116,7 @@ dependencies {
     // Optional-mod types used by name in phase 2. Compile only.
     // The jar is not on the run classpath. Missing mods stay behind try/catch.
     compileOnly files('libs/optional-api-stubs.jar')
+    compileOnly files('libs/waila-api-stubs.jar')
 }
 
 processResources {

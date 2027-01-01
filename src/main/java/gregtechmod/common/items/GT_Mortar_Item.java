@@ -18,7 +18,7 @@ public class GT_Mortar_Item extends GT_Generic_Item {
 	
 	@Override
     public ItemStack getContainerItem(ItemStack aStack) {
-        return aStack.getItemDamage() >= getMaxDamage() ? GT_Utility.copy(mBrokenItem) : new ItemStack(this, 1, aStack.getItemDamage() + 1);
+        return aStack.getItemDamage() >= getMaxDamage() ? ItemStack.EMPTY : new ItemStack(this, 1, aStack.getItemDamage() + 1);
     }
     
 	@Override

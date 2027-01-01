@@ -75,8 +75,8 @@ public abstract class GT_MetaTileEntity_BasicMachine_Bronze extends GT_MetaTileE
 	@Override public int getElectricTier()							{return 0;}
 	@Override public boolean isSteampowered()						{return true;}
 	@Override public boolean isFacingValid(byte aFacing)			{return super.isFacingValid(aFacing) && aFacing != mMainFacing;}
-	@Override public int getMinimumStoredEU()						{return 1000;}
-    @Override public int maxSteamStore()							{return 2000;}
+	@Override public int getMinimumStoredEU()						{return 256;}
+    @Override public int maxSteamStore()							{return 8000;}
 	@Override public boolean isLiquidInput (byte aSide)				{return aSide != mMainFacing;}
 	@Override public boolean isLiquidOutput(byte aSide)				{return aSide != mMainFacing;}
 	
@@ -93,8 +93,21 @@ public abstract class GT_MetaTileEntity_BasicMachine_Bronze extends GT_MetaTileE
 	}
 	
 	@Override
-	@SuppressWarnings("unchecked")
+	public void onPostTick() {
+		if (getBaseMetaTileEntity().isServerSide() && mNeedsSteamVenting) {
+			tryVentSteam();
+		}
+		super.onPostTick();
+	}
+
+	@Override
 	public boolean allowToCheckRecipe() {
+		tryVentSteam();
+		return !mNeedsSteamVenting;
+	}
+
+	@SuppressWarnings("unchecked")
+	protected void tryVentSteam() {
 		if (mNeedsSteamVenting && getBaseMetaTileEntity().getCoverIDAtSide(getBaseMetaTileEntity().getFrontFacing()) == 0 && !GT_Utility.hasBlockHitBox(getBaseMetaTileEntity().getWorld(), getBaseMetaTileEntity().getOffsetX(getBaseMetaTileEntity().getFrontFacing(), 1), getBaseMetaTileEntity().getOffsetY(getBaseMetaTileEntity().getFrontFacing(), 1), getBaseMetaTileEntity().getOffsetZ(getBaseMetaTileEntity().getFrontFacing(), 1))) {
 			sendSound((byte)9);
 			mNeedsSteamVenting = false;
@@ -106,7 +119,6 @@ public abstract class GT_MetaTileEntity_BasicMachine_Bronze extends GT_MetaTileE
 				if (GregTech_API.DEBUG_MODE) GT_Log.log.catching(e);
 			}
 		}
-		return !mNeedsSteamVenting;
 	}
 	
 	@Override

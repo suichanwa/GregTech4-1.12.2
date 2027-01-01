@@ -307,13 +307,13 @@ metatileentity.GT_BronzeMacerator.name=Sturdy Grinder
 metatileentity.GT_BronzeMacerator.tooltip=Grinding up Ores and also gives byproducts
 metatileentity.GT_BronzeFurnace.name=Steam Furnace
 metatileentity.GT_BronzeFurnace.tooltip=Just a Steam powered Furnace
-metatileentity.GT_BronzeAlloySmelter.name=Steam Smelter
+metatileentity.GT_BronzeAlloySmelter.name=Steam Alloy Smelter
 metatileentity.GT_BronzeAlloySmelter.tooltip=Steam powered combination Smelter
 metatileentity.GT_BronzeSteamHammer.name=Steam Powered Forge Hammer
 metatileentity.GT_BronzeSteamHammer.tooltip=Hammers Ingots into Plates
 metatileentity.GT_BronzeCompressor.name=Steam Compressor
 metatileentity.GT_BronzeCompressor.tooltip=Steam Powered Compressor
-metatileentity.GT_BronzeExtractor.name=Squeezing Extractor
+metatileentity.GT_BronzeExtractor.name=Steam Extractor
 metatileentity.GT_BronzeExtractor.tooltip=Steam Powered Extractor
 metatileentity.GT_BronzeBlastFurnace.name=Bronze Blast Furnace
 metatileentity.GT_BronzeBlastFurnace.tooltip=To get your first Steel
@@ -486,7 +486,7 @@ metatileentity.multiblock.thermalboiler.left_eu=Recipe EU: %s
 metatileentity.steam_extractor.gui=Steam Extractor
 metatileentity.steam_compressor.gui=Steam Compressor
 metatileentity.steam_hammerer.gui=Steam Forge Hammer
-metatileentity.steam_alloy_smelter.gui=Steam Smelter
+metatileentity.steam_alloy_smelter.gui=Steam Alloy Smelter
 
 
 item.180k_Helium_Coolantcell.name=180k Helium Coolant Cell

@@ -86,8 +86,12 @@ public class RecipeLogic {
 			if (progressTime == 0) {
 				if (base.hasInventoryBeenModified() || base.hasWorkJustBeenEnabled() || success || base.getTimer() % 600 == 0 || wasNoEnergy) {// || isInputNonEmpty()) {
 					if (base.isUniversalEnergyStored(getMachine().getMinimumStoredEU() - 100)) {
-						trySerachRecipe();
-						wasNoEnergy = false;
+						if (getMachine().allowToCheckRecipe()) {
+							trySerachRecipe();
+							wasNoEnergy = false;
+						} else {
+							wasNoEnergy = true;
+						}
 					} else {
 						previousRecipe = null;
 						wasNoEnergy = true;

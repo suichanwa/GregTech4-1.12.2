@@ -205,12 +205,16 @@ public class GT_MachineRecipeLoader implements Runnable
         RecipeMaps.ELECTROLYZER.factory().EUt(106).duration(24).input(new ItemStack(Items.DYE, 3, 15)).output(GT_OreDictUnificator.get(OrePrefixes.dust, Materials.Calcium, 1)).buildAndRegister();
         RecipeMaps.ELECTROLYZER.factory().EUt(25).duration(500).input("sand", 8).outputs(GT_OreDictUnificator.get(OrePrefixes.dust, Materials.SiliconDioxide, 1L)).buildAndRegister();
         ItemStack sphalerite2 = GT_OreDictUnificator.get(OrePrefixes.dust, Materials.Sphalerite, 2L);
-        if (sphalerite2 != null && RecipeMaps.ELECTROLYZER.findRecipe(java.util.Collections.singletonList(sphalerite2), java.util.Collections.emptyList(), r -> true) == null) {
-            ItemStack zinc1 = GT_OreDictUnificator.get(OrePrefixes.dust, Materials.Zinc, 1L);
-            ItemStack sulfur1 = GT_OreDictUnificator.get(OrePrefixes.dust, Materials.Sulfur, 1L);
-            if (zinc1 != null && sulfur1 != null) {
-                RecipeMaps.ELECTROLYZER.factory().EUt(60).duration(92).input(OrePrefixes.dust, Materials.Sphalerite, 2).outputs(zinc1, sulfur1).buildAndRegister();
+        if (sphalerite2 != null) {
+            boolean hasSphalerite = RecipeMaps.ELECTROLYZER.findRecipe(java.util.Collections.singletonList(sphalerite2), java.util.Collections.emptyList(), r -> true) != null;
+            if (!hasSphalerite) {
+                ItemStack zinc1 = GT_OreDictUnificator.get(OrePrefixes.dust, Materials.Zinc, 1L);
+                ItemStack sulfur1 = GT_OreDictUnificator.get(OrePrefixes.dust, Materials.Sulfur, 1L);
+                if (zinc1 != null && sulfur1 != null) {
+                    hasSphalerite = RecipeMaps.ELECTROLYZER.factory().EUt(60).duration(92).input(OrePrefixes.dust, Materials.Sphalerite, 2).outputs(zinc1, sulfur1).buildAndRegister();
+                }
             }
+            GT_Log.log.info("GT4 Sphalerite electrolyzer recipe registered={}", Boolean.valueOf(hasSphalerite));
         }
         
         if (Loader.isModLoaded("appliedenergistics2")) {

@@ -77,7 +77,7 @@ public class GT_JEIPlugin implements IModPlugin {
 	private static mezz.jei.api.ingredients.IIngredientBlacklist sBlacklist;
 
 	private static boolean active() {
-		return FMLCommonHandler.instance().getSide().isClient() && Loader.isModLoaded("nei");
+		return FMLCommonHandler.instance().getSide().isClient() && (Loader.isModLoaded("jei") || Loader.isModLoaded("nei"));
 	}
 
 	private static void addCatalysts(IModRegistry registry, String uid, int... ids) {

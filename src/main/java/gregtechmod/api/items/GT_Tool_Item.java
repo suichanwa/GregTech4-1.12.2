@@ -319,16 +319,31 @@ public class GT_Tool_Item extends GT_Generic_Item {
     public final ItemStack getContainerItem(ItemStack aStack) {
 		checkEnchantmentEffects(aStack);
 		aStack = GT_Utility.copy(aStack);
+		if (aStack == null || aStack.isEmpty()) return ItemStack.EMPTY;
 		boolean isElectric = GT_ModHandler.isElectricItem(aStack);
-		if (!isElectric && aStack.getItemDamage() > aStack.getMaxDamage()) {
-			GT_Utility.doSoundAtClient(mBreakingSound, 1, mBreakingSoundStrength);
-			if (mDisChargedGTID >= 0 && GregTech_API.sItemList[mDisChargedGTID] != null) {
-				return new ItemStack(GregTech_API.sItemList[mDisChargedGTID]);
+		if (!isElectric) {
+			if (aStack.getItemDamage() >= aStack.getMaxDamage()) {
+				GT_Utility.doSoundAtClient(mBreakingSound, 1, mBreakingSoundStrength);
+				if (mDisChargedGTID >= 0 && GregTech_API.sItemList[mDisChargedGTID] != null) {
+					return new ItemStack(GregTech_API.sItemList[mDisChargedGTID]);
+				}
+				return ItemStack.EMPTY;
 			}
-			return ItemStack.EMPTY;
-		} else {
 			GT_Utility.doSoundAtClient(mCraftingSound, 1, mCraftingSoundStrength);
 			GT_ModHandler.damageOrDechargeItem(aStack, getDamagePerContainerItemCraft(), getDamagePerContainerItemCraft()*1000, null);
+			if (aStack.getItemDamage() >= aStack.getMaxDamage()) {
+				GT_Utility.doSoundAtClient(mBreakingSound, 1, mBreakingSoundStrength);
+				if (mDisChargedGTID >= 0 && GregTech_API.sItemList[mDisChargedGTID] != null) {
+					return new ItemStack(GregTech_API.sItemList[mDisChargedGTID]);
+				}
+				return ItemStack.EMPTY;
+			}
+		} else {
+			GT_Utility.doSoundAtClient(mCraftingSound, 1, mCraftingSoundStrength);
+			boolean drained = GT_ModHandler.damageOrDechargeItem(aStack, getDamagePerContainerItemCraft(), getDamagePerContainerItemCraft()*1000, null);
+			if (!drained && mDisChargedGTID >= 0 && GregTech_API.sItemList[mDisChargedGTID] != null) {
+				return new ItemStack(GregTech_API.sItemList[mDisChargedGTID]);
+			}
 		}
 		checkEnchantmentEffects(aStack);
 		return aStack;

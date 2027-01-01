@@ -78,6 +78,8 @@ import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.FMLCommonHandler;
 import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.event.FMLConstructionEvent;
+import net.minecraftforge.fml.common.event.FMLInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLInterModComms;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.Mod.EventHandler;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
@@ -410,6 +412,13 @@ public class GT_Mod implements IGT_Mod {
             } catch (Throwable e) {
                 logger.error("GT item textures failed to register", e);
             }
+        }
+    }
+
+    @EventHandler
+    public void init(FMLInitializationEvent event) {
+        if (Loader.isModLoaded("waila")) {
+            FMLInterModComms.sendMessage("waila", "register", "gregtechmod.integration.waila.GT_WailaPlugin.register");
         }
     }
 

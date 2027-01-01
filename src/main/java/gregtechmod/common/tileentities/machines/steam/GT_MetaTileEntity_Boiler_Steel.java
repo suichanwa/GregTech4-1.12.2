@@ -147,8 +147,7 @@ public class GT_MetaTileEntity_Boiler_Steel extends GT_MetaTileEntity_BasicTank 
 	    				mHadNoWater = true;
 	    			} else {
 	    				if (mHadNoWater) {
-	        				getBaseMetaTileEntity().doExplosion(2048);
-	        				return;
+	    					mHadNoWater = false;
 	    				}
 	    				mFluid[0].amount--;
 		    			if (mSteam == null) {
