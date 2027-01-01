@@ -75,8 +75,8 @@ public abstract class GT_MetaTileEntity_BasicMachine_Bronze extends GT_MetaTileE
 	@Override public int getElectricTier()							{return 0;}
 	@Override public boolean isSteampowered()						{return true;}
 	@Override public boolean isFacingValid(byte aFacing)			{return super.isFacingValid(aFacing) && aFacing != mMainFacing;}
-	@Override public int getMinimumStoredEU()						{return 256;}
-    @Override public int maxSteamStore()							{return 8000;}
+	@Override public int getMinimumStoredEU()						{return 512;}
+    @Override public int maxSteamStore()							{return 16000;}
 	@Override public boolean isLiquidInput (byte aSide)				{return aSide != mMainFacing;}
 	@Override public boolean isLiquidOutput(byte aSide)				{return aSide != mMainFacing;}
 	

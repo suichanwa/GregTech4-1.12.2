@@ -131,9 +131,19 @@ public class GT_MetaTileEntity_Boiler_Bronze extends GT_MetaTileEntity_BasicTank
 	    	for (byte i = 1; mSteam != null && i < 6; i++) if (i != getBaseMetaTileEntity().getFrontFacing()) {
 	    		IFluidHandler tTileEntity = getBaseMetaTileEntity().getITankContainerAtSide(i);
 	    		if (tTileEntity != null) {
-		    		int tFilledAmount = tTileEntity.fill(ForgeDirection.getOrientation(i).getOpposite(), getBaseMetaTileEntity().drain(ForgeDirection.getOrientation(i), 1000, false), false);
+	    			ForgeDirection tSide = ForgeDirection.getOrientation(i);
+	    			FluidStack tSim = getBaseMetaTileEntity().drain(tSide, 1000, false);
+		    		int tFilledAmount = tSim == null ? 0 : tTileEntity.fill(tSide.getOpposite(), tSim, false);
 		    		if (tFilledAmount > 0) {
-		    			tTileEntity.fill(ForgeDirection.getOrientation(i).getOpposite(), getBaseMetaTileEntity().drain(ForgeDirection.getOrientation(i), tFilledAmount, true), true);
+		    			FluidStack tDrained = getBaseMetaTileEntity().drain(tSide, tFilledAmount, true);
+		    			if (tDrained != null && tDrained.amount > 0) {
+		    				int tActual = tTileEntity.fill(tSide.getOpposite(), tDrained, true);
+		    				if (tActual < tDrained.amount) {
+		    					int refund = tDrained.amount - tActual;
+		    					if (mSteam == null) mSteam = new FluidStack(tDrained, refund);
+		    					else mSteam.amount += refund;
+		    				}
+		    			}
 		    		}
 	    		}
 	    	}

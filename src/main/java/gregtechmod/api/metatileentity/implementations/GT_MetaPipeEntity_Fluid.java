@@ -96,17 +96,33 @@ public abstract class GT_MetaPipeEntity_Fluid extends MetaPipeEntity implements 
 			    if (tTanks.size() > 0) {
 			    	if (tAmount >= tTanks.size()) {
 			    		for (IFluidHandler tTileEntity : tTanks.keySet()) {
-					    	int tFilledAmount = tTileEntity.fill(tTanks.get(tTileEntity), drain(tAmount / tTanks.size(), false), false);
+			    			ForgeDirection tSide = tTanks.get(tTileEntity);
+			    			FluidStack tSim = drain(tAmount / tTanks.size(), false);
+					    	int tFilledAmount = tSim == null ? 0 : tTileEntity.fill(tSide, tSim, false);
 					    	if (tFilledAmount > 0) {
-					    		tTileEntity.fill(tTanks.get(tTileEntity), drain(tFilledAmount, true), true);
+					    		FluidStack tDrained = drain(tFilledAmount, true);
+					    		if (tDrained != null && tDrained.amount > 0) {
+					    			int tActual = tTileEntity.fill(tSide, tDrained, true);
+					    			if (tActual < tDrained.amount) {
+					    				fill_default(tSide.getOpposite(), new FluidStack(tDrained, tDrained.amount - tActual), true);
+					    			}
+					    		}
 					    	}
 				    	}
 				    } else {
 				    	if (mFluid != null && mFluid.amount > 0) {
 				    		for (IFluidHandler tTileEntity : tTanks.keySet()) {
-						    	int tFilledAmount = tTileEntity.fill(tTanks.get(tTileEntity), drain(mFluid.amount, false), false);
+				    			ForgeDirection tSide = tTanks.get(tTileEntity);
+				    			FluidStack tSim = drain(mFluid.amount, false);
+						    	int tFilledAmount = tSim == null ? 0 : tTileEntity.fill(tSide, tSim, false);
 						    	if (tFilledAmount > 0) {
-						    		tTileEntity.fill(tTanks.get(tTileEntity), drain(tFilledAmount, true), true);
+						    		FluidStack tDrained = drain(tFilledAmount, true);
+						    		if (tDrained != null && tDrained.amount > 0) {
+						    			int tActual = tTileEntity.fill(tSide, tDrained, true);
+						    			if (tActual < tDrained.amount) {
+						    				fill_default(tSide.getOpposite(), new FluidStack(tDrained, tDrained.amount - tActual), true);
+						    			}
+						    		}
 						    	}
 						    	if (mFluid == null || mFluid.amount <= 0) break;
 					    	}

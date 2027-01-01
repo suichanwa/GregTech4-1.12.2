@@ -49,7 +49,7 @@ public final class GT_WailaPlugin implements IWailaDataProvider {
             GT_MetaTileEntity_Boiler_Bronze b = (GT_MetaTileEntity_Boiler_Bronze) mte;
             tag.setInteger(KEY_STEAM, b.mSteam == null ? 0 : b.mSteam.amount);
             tag.setInteger(KEY_STEAM_MAX, 16000);
-            FluidStack water = b.getFluid();
+            FluidStack water = b.mFluid[0];
             tag.setInteger(KEY_WATER, water == null ? 0 : water.amount);
             tag.setInteger(KEY_WATER_MAX, b.getCapacity());
             tag.setInteger(KEY_TEMP, b.mTemperature);
@@ -57,7 +57,7 @@ public final class GT_WailaPlugin implements IWailaDataProvider {
             GT_MetaTileEntity_Boiler_Steel b = (GT_MetaTileEntity_Boiler_Steel) mte;
             tag.setInteger(KEY_STEAM, b.mSteam == null ? 0 : b.mSteam.amount);
             tag.setInteger(KEY_STEAM_MAX, 32000);
-            FluidStack water = b.getFluid();
+            FluidStack water = b.mFluid[0];
             tag.setInteger(KEY_WATER, water == null ? 0 : water.amount);
             tag.setInteger(KEY_WATER_MAX, b.getCapacity());
             tag.setInteger(KEY_TEMP, b.mTemperature);
