@@ -535,6 +535,10 @@ public class GT_MachineRecipeLoader implements Runnable
         RecipeMaps.ASSEMBLING.factory().EUt(16).duration( 100).input(OrePrefixes.toolHeadHammer, Materials.Steel, 1).input(OrePrefixes.stick, Materials.Iron, 1).output(GT_Items.Tool_Hammer_Steel.getUndamaged(1L)).buildAndRegister();
         RecipeMaps.ASSEMBLING.factory().EUt(16).duration( 100).input(OrePrefixes.toolHeadHammer, Materials.TungstenSteel, 1).input(OrePrefixes.stick, Materials.Steel, 1).output(GT_Items.Tool_Hammer_TungstenSteel.getUndamaged(1L)).buildAndRegister();
         RecipeMaps.ASSEMBLING.factory().EUt(16).duration( 100).input(OrePrefixes.toolHeadHammer, Materials.Diamond, 1).input(OrePrefixes.stick, Materials.Wood, 1).output(GT_Items.Tool_Hammer_Diamond.getUndamaged(1L)).buildAndRegister();
+        ItemStack diamondHammerHead = GT_OreDictUnificator.get(OrePrefixes.toolHeadHammer, Materials.Diamond, 1L);
+        if (diamondHammerHead != null && !diamondHammerHead.isEmpty()) {
+            RecipeMaps.EXTRUDING.factory().EUt(128).setShaped(true).duration(Math.max(Materials.Diamond.getMass() * 6, 1)).input(OrePrefixes.gem, Materials.Diamond, 6).nonConsumable(GT_Items.Shape_Extruder_Hammer.get(1)).output(diamondHammerHead).buildAndRegister();
+        }
         RecipeMaps.ASSEMBLING.factory().EUt(16).duration( 100).input(OrePrefixes.toolHeadFile, Materials.Iron, 1).input(OrePrefixes.stick, Materials.Wood, 1).output(GT_Items.Tool_File_Iron.getUndamaged(1L)).buildAndRegister();
         RecipeMaps.ASSEMBLING.factory().EUt(16).duration( 100).input(OrePrefixes.toolHeadFile, Materials.Bronze, 1).input(OrePrefixes.stick, Materials.Wood, 1).output(GT_Items.Tool_File_Bronze.getUndamaged(1L)).buildAndRegister();
         RecipeMaps.ASSEMBLING.factory().EUt(16).duration( 100).input(OrePrefixes.toolHeadFile, Materials.Steel, 1).input(OrePrefixes.stick, Materials.Iron, 1).output(GT_Items.Tool_File_Steel.getUndamaged(1L)).buildAndRegister();

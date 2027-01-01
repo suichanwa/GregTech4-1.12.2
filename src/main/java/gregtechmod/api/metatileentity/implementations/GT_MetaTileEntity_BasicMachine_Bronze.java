@@ -140,6 +140,15 @@ public abstract class GT_MetaTileEntity_BasicMachine_Bronze extends GT_MetaTileE
 		}
 	}
 
+	public boolean isExhaustBlocked() {
+		if (!mNeedsSteamVenting) return false;
+		if (canVentOutSide(getBaseMetaTileEntity().getFrontFacing())) return false;
+		for (byte side = 0; side < 6; side++) {
+			if (side != mMainFacing && canVentOutSide(side)) return false;
+		}
+		return true;
+	}
+
 	private boolean canVentOutSide(byte side) {
 		if (side < 0 || side > 5) return false;
 		return getBaseMetaTileEntity().getCoverIDAtSide(side) == 0
