@@ -21,7 +21,6 @@ public class ProcessingCircuit implements IOreRecipeRegistrator {
 		OrePrefixes.circuit.add(this);
 	}
 
-	// FIXME removing all circuits crafing recipe, then register new
 	public void registerOre(OrePrefixes aPrefix, List<OreDictEntry> entries) {
 		for (OreDictEntry entry : entries) {
 			Materials aMaterial = this.getMaterial(aPrefix, entry);

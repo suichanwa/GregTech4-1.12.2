@@ -450,6 +450,9 @@ public class GT_Mod implements IGT_Mod {
         if (GregTech_API.sRemoveIC2SimpleRecipes) {
             removeIC2SimpleRecipes();
         }
+        if (GregTech_API.sRecipeFile.get(GT_ConfigCategories.Recipes.harderrecipes, "circuitRedAlloy", true)) {
+            removeRedstoneCircuitRecipes();
+        }
         ensureBronzeArmorRecipes();
         if (Loader.isModLoaded(GTConsts.CT_MODID)) {
             GT_Log.log.info("GT4 phase8 ct centrifuge recipes={}", Integer.valueOf(gregtechmod.common.recipe.RecipeMaps.CENTRIFUGE.getRecipes().size()));
@@ -494,6 +497,38 @@ public class GT_Mod implements IGT_Mod {
                 if ("ic2".equals(irn.getResourceDomain()) && toolPath.equals(irn.getResourcePath())) {
                     return true;
                 }
+            }
+        }
+        return false;
+    }
+
+    private static void removeRedstoneCircuitRecipes() {
+        ItemStack basic = GT_Items.Circuit_Basic.get(1);
+        ItemStack adv = GT_Items.Circuit_Advanced.get(1);
+        net.minecraftforge.registries.IForgeRegistryModifiable<IRecipe> registry =
+            (net.minecraftforge.registries.IForgeRegistryModifiable<IRecipe>) net.minecraftforge.fml.common.registry.ForgeRegistries.RECIPES;
+        List<ResourceLocation> toRemove = new java.util.ArrayList<ResourceLocation>();
+        for (IRecipe r : registry.getValuesCollection()) {
+            ResourceLocation rn = r.getRegistryName();
+            if (rn == null || !"ic2".equals(rn.getResourceDomain())) continue;
+            ItemStack out = r.getRecipeOutput();
+            if (out == null || out.isEmpty()) continue;
+            boolean isCircuit = (basic != null && basic.isItemEqual(out)) || (adv != null && adv.isItemEqual(out));
+            if (isCircuit && recipeUsesItem(r, Items.REDSTONE)) {
+                toRemove.add(rn);
+            }
+        }
+        for (ResourceLocation rn : toRemove) {
+            registry.remove(rn);
+        }
+        GT_Log.log.info("GT4 removed {} IC2 redstone circuit recipes (circuitRedAlloy=true)", Integer.valueOf(toRemove.size()));
+    }
+
+    private static boolean recipeUsesItem(IRecipe r, Item target) {
+        for (net.minecraft.item.crafting.Ingredient ing : r.getIngredients()) {
+            if (ing == null) continue;
+            for (ItemStack st : ing.getMatchingStacks()) {
+                if (st != null && !st.isEmpty() && st.getItem() == target) return true;
             }
         }
         return false;
