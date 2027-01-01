@@ -61,7 +61,7 @@ public final class GT_WailaPlugin implements IWailaDataProvider {
             tag.setInteger(KEY_WATER, water == null ? 0 : water.amount);
             tag.setInteger(KEY_WATER_MAX, b.getCapacity());
             tag.setInteger(KEY_TEMP, b.mTemperature);
-        } else if (bmte.getSteamCapacity() > 0) {
+        } else if (bmte.getSteamCapacity() > 0 && (bmte.hasSteamEngineUpgrade() || bmte.getStoredSteam() > 0)) {
             tag.setInteger(KEY_STEAM, bmte.getStoredSteam());
             tag.setInteger(KEY_STEAM_MAX, bmte.getSteamCapacity());
         }
