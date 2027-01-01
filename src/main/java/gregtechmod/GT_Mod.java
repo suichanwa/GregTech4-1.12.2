@@ -281,6 +281,7 @@ public class GT_Mod implements IGT_Mod {
         GregTech_API.sHideUnusedIngotVariants = mainConfig.get("general", "hide_unused_ingot_variants", true, "Hide unused multi-ingot/multi-plate variants (ingotDouble..Quintuple, plateDouble..Quintuple) from creative and HEI/JEI.").getBoolean(true);
         GregTech_API.sDisableHiddenMetaItems = mainConfig.get("general", "disable_hidden_metaitems", false, "When true, skip generating items/OreDict entries matched by hide_unused_ingot_variants, hidden_metaitem_prefixes, and hidden_materials. Leave false for existing worlds.").getBoolean(false);
         GregTech_API.sHideZeroUseMetaItems = mainConfig.get("general", "hide_zero_use_metaitems", false, "When true, auto-hide any metaitem_1 variant with zero JEI/HEI recipe inputs and outputs at runtime.").getBoolean(false);
+        GregTech_API.sRemoveIC2SimpleRecipes = mainConfig.get("general", "remove_ic2_simple_recipes", false, "When true, remove IC2 simple crafting-grid shortcut recipes (1 ingot + forge hammer -> plate, plate + forge hammer -> item casing, plate + cutter -> uninsulated cable, crushed/purified bronze dust mix) so progression routes through GregTech tools and machines.").getBoolean(false);
         GregTech_API.sHiddenMetaItemPrefixes.clear();
         for (String s : mainConfig.get("general", "hidden_metaitem_prefixes", new String[0], "Case-insensitive OrePrefixes names to hide (e.g. ingotDouble, plateDense, round, bolt, screw, ring).").getStringList()) {
             String trimmed = s == null ? "" : s.trim().toLowerCase(java.util.Locale.ROOT);
@@ -446,10 +447,56 @@ public class GT_Mod implements IGT_Mod {
         GT_LoadPhase.load();
         GT_LoadPhase.postload();
         GT_ModHandler.flushDeferredCraftingRecipes();
+        if (GregTech_API.sRemoveIC2SimpleRecipes) {
+            removeIC2SimpleRecipes();
+        }
         ensureBronzeArmorRecipes();
         if (Loader.isModLoaded(GTConsts.CT_MODID)) {
             GT_Log.log.info("GT4 phase8 ct centrifuge recipes={}", Integer.valueOf(gregtechmod.common.recipe.RecipeMaps.CENTRIFUGE.getRecipes().size()));
         }
+    }
+
+    private static void removeIC2SimpleRecipes() {
+        net.minecraftforge.registries.IForgeRegistryModifiable<IRecipe> registry =
+            (net.minecraftforge.registries.IForgeRegistryModifiable<IRecipe>) net.minecraftforge.fml.common.registry.ForgeRegistries.RECIPES;
+        List<ResourceLocation> toRemove = new java.util.ArrayList<ResourceLocation>();
+        for (IRecipe r : registry.getValuesCollection()) {
+            ResourceLocation rn = r.getRegistryName();
+            if (rn == null || !"ic2".equals(rn.getResourceDomain())) continue;
+            ItemStack out = r.getRecipeOutput();
+            if (out == null || out.isEmpty() || out.getItem().getRegistryName() == null) continue;
+            String outPath = out.getItem().getRegistryName().getResourcePath();
+            boolean remove = false;
+            if ("plate".equals(outPath) || "casing".equals(outPath)) {
+                remove = true;
+            } else if ("cable".equals(outPath) && recipeUsesIC2Tool(r, "cutter")) {
+                remove = true;
+            } else if ("dust".equals(outPath)) {
+                String ul = out.getUnlocalizedName();
+                if (ul != null && ul.toLowerCase(java.util.Locale.ROOT).contains("bronze")) {
+                    remove = true;
+                }
+            }
+            if (remove) toRemove.add(rn);
+        }
+        for (ResourceLocation rn : toRemove) {
+            registry.remove(rn);
+        }
+        GT_Log.log.info("GT4 removed {} IC2 simple crafting recipes", Integer.valueOf(toRemove.size()));
+    }
+
+    private static boolean recipeUsesIC2Tool(IRecipe r, String toolPath) {
+        for (net.minecraft.item.crafting.Ingredient ing : r.getIngredients()) {
+            if (ing == null) continue;
+            for (ItemStack st : ing.getMatchingStacks()) {
+                if (st == null || st.isEmpty() || st.getItem().getRegistryName() == null) continue;
+                ResourceLocation irn = st.getItem().getRegistryName();
+                if ("ic2".equals(irn.getResourceDomain()) && toolPath.equals(irn.getResourcePath())) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     private static void ensureBronzeArmorRecipes() {

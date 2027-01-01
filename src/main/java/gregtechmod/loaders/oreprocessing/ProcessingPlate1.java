@@ -124,8 +124,10 @@ public class ProcessingPlate1 implements IOreRecipeRegistrator {
 						RecipeHandler.executeOnFinish(() -> {
 							GT_ModHandler.addCraftingRecipe(GT_Utility.copyAmount(1, aStack),
 									new Object[] { "H", "I", "I", 'H', GT_ToolDictNames.craftingToolHardHammer, 'I', OrePrefixes.ingot.get(aMaterial) });
-							GT_ModHandler.addShapelessCraftingRecipe(GT_Utility.copyAmount(1, aStack),
-									new Object[] { GT_ToolDictNames.craftingToolForgeHammer, OrePrefixes.ingot.get(aMaterial) });
+							if (!GregTech_API.sRemoveIC2SimpleRecipes) {
+								GT_ModHandler.addShapelessCraftingRecipe(GT_Utility.copyAmount(1, aStack),
+										new Object[] { GT_ToolDictNames.craftingToolForgeHammer, OrePrefixes.ingot.get(aMaterial) });
+							}
 						});
 					}
 
@@ -133,8 +135,10 @@ public class ProcessingPlate1 implements IOreRecipeRegistrator {
 						RecipeHandler.executeOnFinish(() -> {
 							GT_ModHandler.addCraftingRecipe(GT_Utility.copyAmount(1, aStack),
 									new Object[] { "H", "I", 'H', GT_ToolDictNames.craftingToolHardHammer, 'I', OrePrefixes.ingotDouble.get(aMaterial) });
-							GT_ModHandler.addShapelessCraftingRecipe(GT_Utility.copyAmount(2, aStack), new Object[] {
-									GT_ToolDictNames.craftingToolForgeHammer, OrePrefixes.ingotDouble.get(aMaterial) });
+							if (!GregTech_API.sRemoveIC2SimpleRecipes) {
+								GT_ModHandler.addShapelessCraftingRecipe(GT_Utility.copyAmount(2, aStack), new Object[] {
+										GT_ToolDictNames.craftingToolForgeHammer, OrePrefixes.ingotDouble.get(aMaterial) });
+							}
 						});
 					}
 				}
